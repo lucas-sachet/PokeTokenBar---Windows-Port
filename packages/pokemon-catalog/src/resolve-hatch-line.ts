@@ -1,5 +1,5 @@
 import type { HatchLine } from "@poketokenbar/token-progress"
-import { totalFormsForTree } from "./evolution.js"
+import { firstEvolutionPath, totalFormsForTree } from "./evolution.js"
 import { loadCatalog } from "./load-catalog.js"
 import { rarityFrom } from "./rarity.js"
 import type { CatalogBaseSpecies } from "./types.js"
@@ -17,9 +17,12 @@ export function getBaseSpecies(baseId: number): CatalogBaseSpecies | null {
 }
 
 export function hatchLineFromSpecies(species: CatalogBaseSpecies): HatchLine {
+  const pathIDs = firstEvolutionPath(species.evolutionTree)
   return {
     rarity: rarityFrom(species.captureRate, species.isLegendary, species.isMythical),
     totalForms: totalFormsForTree(species.evolutionTree),
+    baseID: species.id,
+    pathIDs,
   }
 }
 

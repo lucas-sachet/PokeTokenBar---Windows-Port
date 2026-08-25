@@ -3,6 +3,7 @@ import { test } from "node:test"
 import { eggHatchThreshold } from "../src/constants.js"
 import {
   applyGrowthUsage,
+  currentSpeciesID,
   hatch,
 } from "../src/growth-machine.js"
 import { calculateTokenProgress } from "../src/token-progress.js"
@@ -175,4 +176,28 @@ test("hatch and applyGrowthUsage are deterministic and do not mutate inputs", ()
   assert.deepEqual(applyGrowthUsage(hatched, 99), applyGrowthUsage(hatched, 99))
   assert.deepEqual(growth, frozen)
   assert.deepEqual(hatched, hatchedFrozen)
+})
+
+test("hatch with a species path keeps baseID and evolves along real IDs", () => {
+  const bulbasaurLine: HatchLine = {
+    rarity: "rare",
+    totalForms: 3,
+    baseID: 1,
+    pathIDs: [1, 2, 3],
+  }
+  const hatched = hatch(egg(eggHatchThreshold), bulbasaurLine)
+  assert.equal(hatched.active?.baseID, 1)
+  assert.deepEqual(hatched.active?.pathIDs, [1, 2, 3])
+  assert.equal(currentSpeciesID(hatched.active!), 1)
+
+  const ivysaur = applyGrowthUsage(hatched, phaseThreshold("rare", 3, 0))
+  assert.equal(ivysaur.active?.stageIndex, 1)
+  assert.equal(currentSpeciesID(ivysaur.active!), 2)
+  assert.deepEqual(ivysaur.active?.pathIDs, [1, 2, 3])
+
+  const venusaur = applyGrowthUsage(ivysaur, phaseThreshold("rare", 3, 1))
+  assert.equal(currentSpeciesID(venusaur.active!), 3)
+
+  const graduated = applyGrowthUsage(venusaur, phaseThreshold("rare", 3, 2))
+  assert.equal(graduated.active, null)
 })

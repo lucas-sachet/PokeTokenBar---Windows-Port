@@ -207,6 +207,32 @@ test("active companion round-trips in the same document", async () => {
   assert.deepEqual(await restarted.load(), state)
 })
 
+test("active companion with a species path round-trips", async () => {
+  const filePath = await tempStateFile()
+  const store = createJsonProgressStateStore(filePath)
+  const state: ProgressState = {
+    ledger: {
+      installBaselineSet: true,
+      periodKey: "2026-08-12T13:45:54.000Z",
+      claimedTokensByProvider: { cursor: 20_000_000 },
+    },
+    growth: {
+      usedSinceInstall: 20_000_000,
+      eggUsage: 0,
+      active: {
+        rarity: "rare",
+        totalForms: 3,
+        stageIndex: 1,
+        usedAtStage: 1,
+        baseID: 1,
+        pathIDs: [1, 2, 3],
+      },
+    },
+  }
+  await store.save(state)
+  assert.deepEqual(await store.load(), state)
+})
+
 test("invalid active becomes an egg without discarding the ledger", async () => {
   const filePath = await tempStateFile()
   await writeFile(

@@ -5,12 +5,21 @@ import type { CompanionGrowthState, HatchLine, MonState } from "./types.js"
 const evolveLoopGuardLimit = 50
 
 export function cloneMonState(mon: MonState): MonState {
-  return {
+  const cloned: MonState = {
     rarity: mon.rarity,
     totalForms: mon.totalForms,
     stageIndex: mon.stageIndex,
     usedAtStage: mon.usedAtStage,
   }
+  if (mon.baseID !== undefined) cloned.baseID = mon.baseID
+  if (mon.pathIDs !== undefined) cloned.pathIDs = [...mon.pathIDs]
+  return cloned
+}
+
+export function currentSpeciesID(mon: MonState): number | null {
+  if (mon.pathIDs === undefined || mon.pathIDs.length === 0) return null
+  const pathIndex = Math.min(Math.max(0, mon.stageIndex), mon.pathIDs.length - 1)
+  return mon.pathIDs[pathIndex] ?? null
 }
 
 export function cloneCompanionGrowthState(growth: CompanionGrowthState): CompanionGrowthState {
@@ -73,6 +82,7 @@ export function applyActiveUsage(
     usedSinceInstall: growth.usedSinceInstall,
     eggUsage: growth.eggUsage,
     active: {
+      ...cloneMonState(growth.active),
       rarity,
       totalForms,
       stageIndex,
@@ -104,14 +114,20 @@ export function hatch(growth: CompanionGrowthState, line: HatchLine): CompanionG
   }
 
   const overflow = growth.eggUsage - eggHatchThreshold
+  const pathIDs =
+    line.pathIDs !== undefined && line.pathIDs.length > 0 ? [...line.pathIDs] : undefined
+  const totalForms = pathIDs !== undefined ? pathIDs.length : normalizedFormCount(line.totalForms)
+  const baseID = line.baseID ?? pathIDs?.[0]
   const hatched: CompanionGrowthState = {
     usedSinceInstall: growth.usedSinceInstall,
     eggUsage: 0,
     active: {
       rarity: line.rarity,
-      totalForms: normalizedFormCount(line.totalForms),
+      totalForms,
       stageIndex: 0,
       usedAtStage: 0,
+      ...(baseID !== undefined ? { baseID } : {}),
+      ...(pathIDs !== undefined ? { pathIDs } : {}),
     },
   }
 

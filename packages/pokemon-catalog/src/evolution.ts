@@ -11,6 +11,16 @@ export function evolutionTreeDepth(node: CatalogEvolutionNode): number {
   return 1 + longestChildDepth
 }
 
+export function firstEvolutionPath(node: CatalogEvolutionNode): number[] {
+  const speciesPath = [node.id]
+  let current = node
+  while (current.evolvesTo[0] !== undefined) {
+    current = current.evolvesTo[0]
+    speciesPath.push(current.id)
+  }
+  return speciesPath
+}
+
 export function totalFormsForTree(node: CatalogEvolutionNode): number {
   return Math.max(1, evolutionTreeDepth(node))
 }

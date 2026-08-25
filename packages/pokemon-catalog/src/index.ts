@@ -5,7 +5,7 @@ export {
   rarityFrom,
   uncommonCaptureRateCeiling,
 } from "./rarity.js"
-export { evolutionTreeDepth, totalFormsForTree } from "./evolution.js"
+export { evolutionTreeDepth, firstEvolutionPath, totalFormsForTree } from "./evolution.js"
 export { loadCatalog } from "./load-catalog.js"
 export {
   getBaseSpecies,

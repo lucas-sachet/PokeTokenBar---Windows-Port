@@ -18,16 +18,19 @@ export interface MonState {
   totalForms: number
   stageIndex: number
   usedAtStage: number
+  baseID?: number
+  pathIDs?: number[]
 }
 
 export interface HatchLine {
   rarity: Rarity
   totalForms: number
+  baseID?: number
+  pathIDs?: number[]
 }
 
 /**
  * Growth meters. Omitted or null `active` is an egg (`active == nil` in Swift).
- * Species, Dex, and path IDs are out of this step.
  */
 export interface CompanionGrowthState {
   usedSinceInstall: number

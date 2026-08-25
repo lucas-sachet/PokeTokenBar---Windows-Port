@@ -1,6 +1,6 @@
 import assert from "node:assert/strict"
 import { test } from "node:test"
-import { evolutionTreeDepth, totalFormsForTree } from "../src/evolution.js"
+import { evolutionTreeDepth, firstEvolutionPath, totalFormsForTree } from "../src/evolution.js"
 import { getBaseSpecies, listBaseSpecies, loadCatalog } from "../src/index.js"
 import type { CatalogEvolutionNode } from "../src/types.js"
 
@@ -41,6 +41,13 @@ test("eevee branch depth is two not the number of evolutions", () => {
   const eevee = getBaseSpecies(133)
   assert.equal(evolutionTreeDepth(eevee!.evolutionTree), 2)
   assert.equal(eevee!.evolutionTree.evolvesTo.length, 3)
+})
+
+test("first evolution path is linear for bulbasaur and the first branch for wurmple", () => {
+  const bulbasaur = getBaseSpecies(1)
+  const wurmple = getBaseSpecies(265)
+  assert.deepEqual(firstEvolutionPath(bulbasaur!.evolutionTree), [1, 2, 3])
+  assert.deepEqual(firstEvolutionPath(wurmple!.evolutionTree), [265, 266, 267])
 })
 
 function countNodes(node: CatalogEvolutionNode): number {

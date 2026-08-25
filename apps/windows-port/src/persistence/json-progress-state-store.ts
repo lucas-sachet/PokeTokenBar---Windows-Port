@@ -20,12 +20,15 @@ function cloneProgressState(state: ProgressState): ProgressState {
 }
 
 function cloneMonState(mon: MonState): MonState {
-  return {
+  const cloned: MonState = {
     rarity: mon.rarity,
     totalForms: mon.totalForms,
     stageIndex: mon.stageIndex,
     usedAtStage: mon.usedAtStage,
   }
+  if (mon.baseID !== undefined) cloned.baseID = mon.baseID
+  if (mon.pathIDs !== undefined) cloned.pathIDs = [...mon.pathIDs]
+  return cloned
 }
 
 function isRecord(value: unknown): value is Record<string, unknown> {
@@ -68,6 +71,16 @@ function parseRarity(value: unknown): Rarity | null {
   return value as Rarity
 }
 
+function parseSpeciesIDList(value: unknown): number[] | null {
+  if (!Array.isArray(value) || value.length === 0) return null
+  const speciesIDs: number[] = []
+  for (const entry of value) {
+    if (typeof entry !== "number" || !Number.isInteger(entry) || entry < 1) return null
+    speciesIDs.push(entry)
+  }
+  return speciesIDs
+}
+
 function parseMonState(value: unknown): MonState | null {
   if (!isRecord(value)) return null
   const rarity = parseRarity(value.rarity)
@@ -75,7 +88,13 @@ function parseMonState(value: unknown): MonState | null {
   const stageIndex = parseNonNegativeNumber(value.stageIndex)
   const usedAtStage = parseNonNegativeNumber(value.usedAtStage)
   if (rarity === null || totalForms === null || stageIndex === null || usedAtStage === null) return null
-  return { rarity, totalForms, stageIndex, usedAtStage }
+  const mon: MonState = { rarity, totalForms, stageIndex, usedAtStage }
+  if (typeof value.baseID === "number" && Number.isInteger(value.baseID) && value.baseID >= 1) {
+    mon.baseID = value.baseID
+  }
+  const pathIDs = parseSpeciesIDList(value.pathIDs)
+  if (pathIDs !== null) mon.pathIDs = pathIDs
+  return mon
 }
 
 function parseGrowth(value: unknown): CompanionGrowthState | null {

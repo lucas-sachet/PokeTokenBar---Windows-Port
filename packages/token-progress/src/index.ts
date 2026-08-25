@@ -19,4 +19,4 @@ export {
   emptyCompanionGrowthState,
   toCompanionGrowthInput,
 } from "./apply-usage-delta.js"
-export { applyGrowthUsage, hatch } from "./growth-machine.js"
+export { applyGrowthUsage, currentSpeciesID, hatch } from "./growth-machine.js"
