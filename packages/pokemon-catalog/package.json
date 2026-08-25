@@ -1,0 +1,23 @@
+{
+  "name": "@poketokenbar/pokemon-catalog",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "build": "tsc",
+    "test": "tsc && node --test dist/tests/*.test.js"
+  },
+  "exports": {
+    ".": "./dist/src/index.js"
+  },
+  "dependencies": {
+    "@poketokenbar/token-progress": "file:../token-progress"
+  },
+  "devDependencies": {
+    "@types/node": "^22.20.1",
+    "typescript": "^5.9.3"
+  }
+}

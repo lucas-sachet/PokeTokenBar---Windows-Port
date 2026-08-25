@@ -1,0 +1,143 @@
+[
+  {
+    "id": 1,
+    "name": "bulbasaur",
+    "captureRate": 45,
+    "isLegendary": false,
+    "isMythical": false,
+    "evolutionTree": {
+      "id": 1,
+      "name": "bulbasaur",
+      "evolvesTo": [
+        {
+          "id": 2,
+          "name": "ivysaur",
+          "evolvesTo": [
+            {
+              "id": 3,
+              "name": "venusaur",
+              "evolvesTo": []
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": 10,
+    "name": "caterpie",
+    "captureRate": 255,
+    "isLegendary": false,
+    "isMythical": false,
+    "evolutionTree": {
+      "id": 10,
+      "name": "caterpie",
+      "evolvesTo": [
+        {
+          "id": 11,
+          "name": "metapod",
+          "evolvesTo": [
+            {
+              "id": 12,
+              "name": "butterfree",
+              "evolvesTo": []
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": 19,
+    "name": "rattata",
+    "captureRate": 255,
+    "isLegendary": false,
+    "isMythical": false,
+    "evolutionTree": {
+      "id": 19,
+      "name": "rattata",
+      "evolvesTo": [
+        {
+          "id": 20,
+          "name": "raticate",
+          "evolvesTo": []
+        }
+      ]
+    }
+  },
+  {
+    "id": 133,
+    "name": "eevee",
+    "captureRate": 45,
+    "isLegendary": false,
+    "isMythical": false,
+    "evolutionTree": {
+      "id": 133,
+      "name": "eevee",
+      "evolvesTo": [
+        { "id": 134, "name": "vaporeon", "evolvesTo": [] },
+        { "id": 135, "name": "jolteon", "evolvesTo": [] },
+        { "id": 136, "name": "flareon", "evolvesTo": [] }
+      ]
+    }
+  },
+  {
+    "id": 150,
+    "name": "mewtwo",
+    "captureRate": 3,
+    "isLegendary": true,
+    "isMythical": false,
+    "evolutionTree": {
+      "id": 150,
+      "name": "mewtwo",
+      "evolvesTo": []
+    }
+  },
+  {
+    "id": 201,
+    "name": "unown",
+    "captureRate": 225,
+    "isLegendary": false,
+    "isMythical": false,
+    "evolutionTree": {
+      "id": 201,
+      "name": "unown",
+      "evolvesTo": []
+    }
+  },
+  {
+    "id": 265,
+    "name": "wurmple",
+    "captureRate": 255,
+    "isLegendary": false,
+    "isMythical": false,
+    "evolutionTree": {
+      "id": 265,
+      "name": "wurmple",
+      "evolvesTo": [
+        {
+          "id": 266,
+          "name": "silcoon",
+          "evolvesTo": [
+            {
+              "id": 267,
+              "name": "beautifly",
+              "evolvesTo": []
+            }
+          ]
+        },
+        {
+          "id": 268,
+          "name": "cascoon",
+          "evolvesTo": [
+            {
+              "id": 269,
+              "name": "dustox",
+              "evolvesTo": []
+            }
+          ]
+        }
+      ]
+    }
+  }
+]

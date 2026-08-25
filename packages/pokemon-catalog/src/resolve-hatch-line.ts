@@ -1,0 +1,31 @@
+import type { HatchLine } from "@poketokenbar/token-progress"
+import { totalFormsForTree } from "./evolution.js"
+import { loadCatalog } from "./load-catalog.js"
+import { rarityFrom } from "./rarity.js"
+import type { CatalogBaseSpecies } from "./types.js"
+
+const catalogById = new Map<number, CatalogBaseSpecies>(
+  loadCatalog().map((species) => [species.id, species])
+)
+
+export function listBaseSpecies(): CatalogBaseSpecies[] {
+  return [...catalogById.values()]
+}
+
+export function getBaseSpecies(baseId: number): CatalogBaseSpecies | null {
+  return catalogById.get(baseId) ?? null
+}
+
+export function hatchLineFromSpecies(species: CatalogBaseSpecies): HatchLine {
+  return {
+    rarity: rarityFrom(species.captureRate, species.isLegendary, species.isMythical),
+    totalForms: totalFormsForTree(species.evolutionTree),
+  }
+}
+
+/** Fail closed: unknown base keeps the caller on an egg (Swift line-fetch miss). */
+export function resolveHatchLine(baseId: number): HatchLine | null {
+  const species = getBaseSpecies(baseId)
+  if (species === null) return null
+  return hatchLineFromSpecies(species)
+}
