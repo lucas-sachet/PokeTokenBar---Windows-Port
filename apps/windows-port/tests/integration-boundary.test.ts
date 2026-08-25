@@ -41,3 +41,15 @@ test("composition root only imports the package public fetch function", () => {
   assert.equal(source.includes("WindowsCursorUsageAdapter"), false)
   assert.equal(source.includes("ItemTable"), false)
 })
+
+test("production entry uses live hatch selection and does not mention the validation fixture", () => {
+  const main = readSource("main.ts")
+  const production = readSource("progress/create-production-companion-refresh.ts")
+  const companion = readSource("progress/refresh-companion.ts")
+  assert.equal(main.includes("createProductionCompanionRefresh"), true)
+  assert.equal(main.includes("validationHatchLine"), false)
+  assert.equal(production.includes("selectLiveHatchLine"), true)
+  assert.equal(production.includes("validationHatchLine"), false)
+  assert.equal(companion.includes("validationHatchLine"), false)
+  assert.equal(/hatchLine\s*:/.test(companion), false)
+})
