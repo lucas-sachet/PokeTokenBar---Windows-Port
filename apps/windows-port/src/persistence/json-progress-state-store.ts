@@ -1,7 +1,7 @@
 import { mkdir, readFile, rename, rm, writeFile } from "node:fs/promises"
 import { randomBytes } from "node:crypto"
 import path from "node:path"
-import type { ClaimedUsageLedger, CompanionGrowthState } from "@poketokenbar/token-progress"
+import type { ClaimedUsageLedger, CompanionGrowthState, MonState, Rarity } from "@poketokenbar/token-progress"
 import type { ProgressState, ProgressStateStore } from "./progress-state.js"
 
 function cloneProgressState(state: ProgressState): ProgressState {
@@ -14,7 +14,17 @@ function cloneProgressState(state: ProgressState): ProgressState {
     growth: {
       usedSinceInstall: state.growth.usedSinceInstall,
       eggUsage: state.growth.eggUsage,
+      active: state.growth.active == null ? null : cloneMonState(state.growth.active),
     },
+  }
+}
+
+function cloneMonState(mon: MonState): MonState {
+  return {
+    rarity: mon.rarity,
+    totalForms: mon.totalForms,
+    stageIndex: mon.stageIndex,
+    usedAtStage: mon.usedAtStage,
   }
 }
 
@@ -51,12 +61,34 @@ function parseLedger(value: unknown): ClaimedUsageLedger | null {
   }
 }
 
+const rarities: ReadonlySet<string> = new Set(["common", "uncommon", "rare", "legendary"])
+
+function parseRarity(value: unknown): Rarity | null {
+  if (typeof value !== "string" || !rarities.has(value)) return null
+  return value as Rarity
+}
+
+function parseMonState(value: unknown): MonState | null {
+  if (!isRecord(value)) return null
+  const rarity = parseRarity(value.rarity)
+  const totalForms = parseNonNegativeNumber(value.totalForms)
+  const stageIndex = parseNonNegativeNumber(value.stageIndex)
+  const usedAtStage = parseNonNegativeNumber(value.usedAtStage)
+  if (rarity === null || totalForms === null || stageIndex === null || usedAtStage === null) return null
+  return { rarity, totalForms, stageIndex, usedAtStage }
+}
+
 function parseGrowth(value: unknown): CompanionGrowthState | null {
   if (!isRecord(value)) return null
   const usedSinceInstall = parseNonNegativeNumber(value.usedSinceInstall)
   const eggUsage = parseNonNegativeNumber(value.eggUsage)
   if (usedSinceInstall === null || eggUsage === null) return null
-  return { usedSinceInstall, eggUsage }
+  if (!Object.hasOwn(value, "active") || value.active === null) {
+    return { usedSinceInstall, eggUsage, active: null }
+  }
+  const active = parseMonState(value.active)
+  if (active === null) return { usedSinceInstall, eggUsage, active: null }
+  return { usedSinceInstall, eggUsage, active }
 }
 
 function parseProgressState(value: unknown): ProgressState | null {
@@ -128,6 +160,7 @@ export function createJsonProgressStateStore(filePath: string): ProgressStateSto
           growth: {
             usedSinceInstall: snapshot.growth.usedSinceInstall,
             eggUsage: snapshot.growth.eggUsage,
+            active: snapshot.growth.active,
           },
         },
         null,

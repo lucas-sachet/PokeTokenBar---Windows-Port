@@ -24,6 +24,7 @@ function sampleState(): ProgressState {
     growth: {
       usedSinceInstall: 10_000_000,
       eggUsage: 10_000_000,
+      active: null,
     },
   }
 }
@@ -79,7 +80,7 @@ test("atomic save replaces previous contents", async () => {
       periodKey: "2026-09-12T13:45:54.000Z",
       claimedTokensByProvider: { cursor: 20_000_000 },
     },
-    growth: { usedSinceInstall: 30_000_000, eggUsage: 30_000_000 },
+    growth: { usedSinceInstall: 30_000_000, eggUsage: 30_000_000, active: null },
   }
   await store.save(next)
   assert.deepEqual(await store.load(), next)
@@ -164,3 +165,96 @@ test("production path uses APPDATA PokeTokenBar when PTB_STATE_DIR is absent", (
     path.join("C:\\Users\\nobody\\AppData\\Roaming", "PokeTokenBar", "progress-state.json")
   )
 })
+
+test("legacy growth without active loads as an egg and keeps the ledger", async () => {
+  const filePath = await tempStateFile()
+  await writeFile(
+    filePath,
+    JSON.stringify({
+      ledger: {
+        installBaselineSet: true,
+        periodKey: "2026-08-12T13:45:54.000Z",
+        claimedTokensByProvider: { cursor: 110_000_000 },
+      },
+      growth: { usedSinceInstall: 10_000_000, eggUsage: 10_000_000 },
+    }),
+    "utf8"
+  )
+  const loaded = await createJsonProgressStateStore(filePath).load()
+  assert.equal(loaded?.ledger.claimedTokensByProvider.cursor, 110_000_000)
+  assert.equal(loaded?.growth.eggUsage, 10_000_000)
+  assert.equal(loaded?.growth.active, null)
+})
+
+test("active companion round-trips in the same document", async () => {
+  const filePath = await tempStateFile()
+  const store = createJsonProgressStateStore(filePath)
+  const state: ProgressState = {
+    ledger: {
+      installBaselineSet: true,
+      periodKey: "2026-08-12T13:45:54.000Z",
+      claimedTokensByProvider: { cursor: 20_000_000 },
+    },
+    growth: {
+      usedSinceInstall: 20_000_000,
+      eggUsage: 0,
+      active: { rarity: "common", totalForms: 3, stageIndex: 1, usedAtStage: 40_000_000 },
+    },
+  }
+  await store.save(state)
+  assert.deepEqual(await store.load(), state)
+  const restarted = createJsonProgressStateStore(filePath)
+  assert.deepEqual(await restarted.load(), state)
+})
+
+test("invalid active becomes an egg without discarding the ledger", async () => {
+  const filePath = await tempStateFile()
+  await writeFile(
+    filePath,
+    JSON.stringify({
+      ledger: {
+        installBaselineSet: true,
+        periodKey: "2026-08-12T13:45:54.000Z",
+        claimedTokensByProvider: { cursor: 42 },
+      },
+      growth: {
+        usedSinceInstall: 7,
+        eggUsage: 7,
+        active: { rarity: "mythical", totalForms: 3, stageIndex: 0, usedAtStage: 1 },
+      },
+    }),
+    "utf8"
+  )
+  const loaded = await createJsonProgressStateStore(filePath).load()
+  assert.equal(loaded?.ledger.claimedTokensByProvider.cursor, 42)
+  assert.equal(loaded?.growth.active, null)
+  assert.equal(loaded?.growth.eggUsage, 7)
+})
+
+test("UsageLedgerStore save keeps a persisted companion", async () => {
+  const filePath = await tempStateFile()
+  const progressStore = createJsonProgressStateStore(filePath)
+  await progressStore.save({
+    ledger: {
+      installBaselineSet: true,
+      periodKey: "2026-08-12T13:45:54.000Z",
+      claimedTokensByProvider: { cursor: 10 },
+    },
+    growth: {
+      usedSinceInstall: 10,
+      eggUsage: 0,
+      active: { rarity: "rare", totalForms: 1, stageIndex: 0, usedAtStage: 4 },
+    },
+  })
+  const ledgerStore = createUsageLedgerStore(progressStore)
+  await ledgerStore.save({
+    installBaselineSet: true,
+    periodKey: "2026-08-12T13:45:54.000Z",
+    claimedTokensByProvider: { cursor: 11 },
+  })
+  const document = await progressStore.load()
+  assert.equal(document?.ledger.claimedTokensByProvider.cursor, 11)
+  assert.equal(document?.growth.active?.rarity, "rare")
+  assert.equal(document?.growth.active?.usedAtStage, 4)
+})
+

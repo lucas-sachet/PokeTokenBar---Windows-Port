@@ -148,3 +148,91 @@ test("refresh does not persist Cursor snapshot fields or secrets", async () => {
     assert.equal(raw.includes(token), false, `file must not contain ${token}`)
   }
 })
+
+const commonThreeForms = { rarity: "common" as const, totalForms: 3 }
+
+test("hatchLine null does not hatch when eggUsage reaches 5M", async () => {
+  const { progressStateStore } = await storeOnDisk()
+  await refreshProgress({
+    fetchSnapshot: async () => snapshot(0, periodA),
+    progressStateStore,
+    hatchLine: null,
+  })
+  const progress = await refreshProgress({
+    fetchSnapshot: async () => snapshot(5_000_000, periodA),
+    progressStateStore,
+    hatchLine: null,
+  })
+  assert.equal(progress.level, 0)
+  assert.equal(progress.xp, 5_000_000)
+  const document = await progressStateStore.load()
+  assert.equal(document?.growth.active, null)
+  assert.equal(document?.growth.eggUsage, 5_000_000)
+})
+
+test("hatchLine fixture hatches at 5M and persists MonState", async () => {
+  const { filePath, progressStateStore } = await storeOnDisk()
+  await refreshProgress({
+    fetchSnapshot: async () => snapshot(0, periodA),
+    progressStateStore,
+    hatchLine: commonThreeForms,
+  })
+  const progress = await refreshProgress({
+    fetchSnapshot: async () => snapshot(5_000_000, periodA),
+    progressStateStore,
+    hatchLine: commonThreeForms,
+  })
+  assert.equal(progress.level, 1)
+  assert.equal(progress.xp, 0)
+  const document = await progressStateStore.load()
+  assert.equal(document?.growth.eggUsage, 0)
+  assert.deepEqual(document?.growth.active, {
+    rarity: "common",
+    totalForms: 3,
+    stageIndex: 0,
+    usedAtStage: 0,
+  })
+  const restarted = createJsonProgressStateStore(filePath)
+  assert.deepEqual((await restarted.load())?.growth.active, document?.growth.active)
+})
+
+test("hatch overflow persist usedAtStage and can evolve", async () => {
+  const { progressStateStore } = await storeOnDisk()
+  await refreshProgress({
+    fetchSnapshot: async () => snapshot(0, periodA),
+    progressStateStore,
+    hatchLine: commonThreeForms,
+  })
+  const progress = await refreshProgress({
+    fetchSnapshot: async () => snapshot(5_000_000 + 125_000_000 + 40, periodA),
+    progressStateStore,
+    hatchLine: commonThreeForms,
+  })
+  assert.equal(progress.level, 2)
+  assert.equal(progress.xp, 40)
+  const document = await progressStateStore.load()
+  assert.equal(document?.growth.active?.stageIndex, 1)
+  assert.equal(document?.growth.active?.usedAtStage, 40)
+})
+
+test("graduation persists a new egg and keeps usedSinceInstall", async () => {
+  const { progressStateStore } = await storeOnDisk()
+  await refreshProgress({
+    fetchSnapshot: async () => snapshot(0, periodA),
+    progressStateStore,
+    hatchLine: commonThreeForms,
+  })
+  const lineTotal = 125_000_000 + 250_000_000 + 375_000_000
+  const progress = await refreshProgress({
+    fetchSnapshot: async () => snapshot(5_000_000 + lineTotal, periodA),
+    progressStateStore,
+    hatchLine: commonThreeForms,
+  })
+  assert.equal(progress.level, 0)
+  assert.equal(progress.xp, 0)
+  const document = await progressStateStore.load()
+  assert.equal(document?.growth.active, null)
+  assert.equal(document?.growth.eggUsage, 0)
+  assert.equal(document?.growth.usedSinceInstall, 5_000_000 + lineTotal)
+})
+
