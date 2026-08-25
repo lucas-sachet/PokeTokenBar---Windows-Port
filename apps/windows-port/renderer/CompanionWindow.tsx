@@ -10,6 +10,7 @@ export interface CompanionWindowProps {
 export function CompanionWindow(props: CompanionWindowProps) {
   return (
     <Box
+      aria-label={props.model.isEgg ? "egg" : "hatched companion"}
       sx={{
         width: 320,
         minHeight: 420,

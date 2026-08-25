@@ -15,11 +15,12 @@ function formatCount(value: number): string {
 }
 
 export function presentCompanion(snapshot: CompanionSnapshot): CompanionWindowModel {
-  const isEgg = snapshot.growth.active == null
+  const active = snapshot.growth.active
+  const isEgg = active == null
   const progressPercent = Math.min(100, Math.max(0, snapshot.progress.progressPercent))
   return {
     glyph: isEgg ? "🥚" : "◆",
-    title: isEgg ? "EGG" : `STAGE ${snapshot.progress.level}`,
+    title: isEgg ? "EGG" : active.rarity.toUpperCase(),
     progressPercent,
     xpText: `${formatCount(snapshot.progress.xp)} XP`,
     remainingText: isEgg

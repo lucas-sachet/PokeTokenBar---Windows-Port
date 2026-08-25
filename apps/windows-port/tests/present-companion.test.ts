@@ -32,8 +32,8 @@ test("presenter maps TokenProgress onto the egg window copy", () => {
   assert.equal(view.tokensText, "209,379,466 tokens")
 })
 
-test("presenter does not invent XP when a companion is active", () => {
-  const view = presentCompanion({
+test("hatch visual follows growth.active not TokenProgress.level", () => {
+  const eggDespiteLevel = presentCompanion({
     progress: {
       totalTokens: 10,
       xp: 40,
@@ -44,21 +44,42 @@ test("presenter does not invent XP when a companion is active", () => {
       tokensToNext: 249_999_960,
     },
     growth: {
-      usedSinceInstall: 130_000_000,
+      usedSinceInstall: 0,
+      eggUsage: 0,
+    },
+  })
+  assert.equal(eggDespiteLevel.isEgg, true)
+  assert.equal(eggDespiteLevel.glyph, "🥚")
+  assert.equal(eggDespiteLevel.title, "EGG")
+  assert.equal(eggDespiteLevel.remainingText, "249,999,960 to hatch")
+
+  const hatched = presentCompanion({
+    progress: {
+      totalTokens: 5_000_000,
+      xp: 0,
+      level: 0,
+      currentLevelXp: 0,
+      nextLevelXp: 125_000_000,
+      progressPercent: 0,
+      tokensToNext: 125_000_000,
+    },
+    growth: {
+      usedSinceInstall: 5_000_000,
       eggUsage: 0,
       active: {
-        rarity: "common",
+        rarity: "rare",
         totalForms: 3,
-        stageIndex: 1,
-        usedAtStage: 40,
-        baseID: 10,
-        pathIDs: [10, 11],
-        plannedPathIDs: [10, 11, 12],
+        stageIndex: 0,
+        usedAtStage: 0,
+        baseID: 1,
+        pathIDs: [1],
+        plannedPathIDs: [1, 2, 3],
       },
     },
   })
-  assert.equal(view.isEgg, false)
-  assert.equal(view.title, "STAGE 2")
-  assert.equal(view.remainingText, "249,999,960 to next")
-  assert.equal(view.xpText, "40 XP")
+  assert.equal(hatched.isEgg, false)
+  assert.equal(hatched.glyph, "◆")
+  assert.equal(hatched.title, "RARE")
+  assert.equal(hatched.remainingText, "125,000,000 to next")
+  assert.equal(hatched.xpText, "0 XP")
 })

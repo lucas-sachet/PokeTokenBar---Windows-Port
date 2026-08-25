@@ -13,7 +13,7 @@ const theme = createTheme({
   palette: { mode: "dark" },
 })
 
-const demoSnapshot: CompanionSnapshot = {
+const demoEggSnapshot: CompanionSnapshot = {
   progress: {
     totalTokens: 209_379_466,
     xp: 2_319_668,
@@ -26,8 +26,39 @@ const demoSnapshot: CompanionSnapshot = {
   growth: emptyCompanionGrowthState(),
 }
 
+const demoHatchedSnapshot: CompanionSnapshot = {
+  progress: {
+    totalTokens: 5_000_000,
+    xp: 0,
+    level: 1,
+    currentLevelXp: 0,
+    nextLevelXp: 125_000_000,
+    progressPercent: 0,
+    tokensToNext: 125_000_000,
+  },
+  growth: {
+    usedSinceInstall: 5_000_000,
+    eggUsage: 0,
+    active: {
+      rarity: "rare",
+      totalForms: 3,
+      stageIndex: 0,
+      usedAtStage: 0,
+      baseID: 1,
+      pathIDs: [1],
+      plannedPathIDs: [1, 2, 3],
+    },
+  },
+}
+
+function demoSnapshot(): CompanionSnapshot {
+  const params = new URLSearchParams(window.location.search)
+  if (params.get("hatched") === "1") return demoHatchedSnapshot
+  return demoEggSnapshot
+}
+
 async function loadSnapshot(): Promise<CompanionSnapshot> {
-  if (!isTauri()) return demoSnapshot
+  if (!isTauri()) return demoSnapshot()
   return invoke<CompanionSnapshot>("refresh_companion")
 }
 
