@@ -12,7 +12,8 @@
     "fetch-usage": "tsc && node dist/src/main.js"
   },
   "dependencies": {
-    "@poketokenbar/cursor-usage": "file:../../packages/cursor-usage"
+    "@poketokenbar/cursor-usage": "file:../../packages/cursor-usage",
+    "@poketokenbar/token-progress": "file:../../packages/token-progress"
   },
   "devDependencies": {
     "@types/node": "^22.20.1",
