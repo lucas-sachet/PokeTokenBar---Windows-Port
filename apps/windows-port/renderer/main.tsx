@@ -1,11 +1,9 @@
 import { StrictMode } from "react"
 import { createRoot } from "react-dom/client"
 import CssBaseline from "@mui/material/CssBaseline"
-import Typography from "@mui/material/Typography"
 import { ThemeProvider, createTheme } from "@mui/material/styles"
 import { invoke, isTauri } from "@tauri-apps/api/core"
-import { CompanionWindow } from "./CompanionWindow.tsx"
-import { presentCompanion } from "../src/ui/present-companion.ts"
+import { CompanionApp } from "./CompanionApp.tsx"
 import type { CompanionSnapshot } from "../src/progress/refresh-companion.ts"
 import { emptyCompanionGrowthState } from "@poketokenbar/token-progress"
 
@@ -91,28 +89,11 @@ async function loadSnapshot(): Promise<CompanionSnapshot> {
 const rootElement = document.getElementById("root")
 if (rootElement === null) throw new Error("root element is missing")
 
-async function startCompanionWindow(): Promise<void> {
-  const snapshotResult = await loadSnapshot()
-    .then((snapshot) => ({ kind: "ok" as const, snapshot }))
-    .catch((error: unknown) => ({
-      kind: "error" as const,
-      message: error instanceof Error ? error.message : "companion refresh failed",
-    }))
-
-  createRoot(rootElement).render(
-    <StrictMode>
-      <ThemeProvider theme={theme}>
-        <CssBaseline />
-        {snapshotResult.kind === "ok" ? (
-          <CompanionWindow model={presentCompanion(snapshotResult.snapshot)} />
-        ) : (
-          <Typography sx={{ p: 3 }} role="alert">
-            {snapshotResult.message}
-          </Typography>
-        )}
-      </ThemeProvider>
-    </StrictMode>
-  )
-}
-
-void startCompanionWindow()
+createRoot(rootElement).render(
+  <StrictMode>
+    <ThemeProvider theme={theme}>
+      <CssBaseline />
+      <CompanionApp loadSnapshot={loadSnapshot} />
+    </ThemeProvider>
+  </StrictMode>
+)
