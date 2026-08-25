@@ -1,0 +1,21 @@
+{
+  "name": "@poketokenbar/windows-port",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "build": "tsc",
+    "test": "tsc && node --test dist/tests/*.test.js",
+    "fetch-usage": "tsc && node dist/src/main.js"
+  },
+  "dependencies": {
+    "@poketokenbar/cursor-usage": "file:../../packages/cursor-usage"
+  },
+  "devDependencies": {
+    "@types/node": "^22.20.1",
+    "typescript": "^5.9.3"
+  }
+}
