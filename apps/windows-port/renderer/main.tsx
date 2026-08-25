@@ -86,14 +86,30 @@ async function loadSnapshot(): Promise<CompanionSnapshot> {
   return invoke<CompanionSnapshot>("refresh_companion")
 }
 
+async function resolveSurface(): Promise<"detail" | "overlay"> {
+  if (new URLSearchParams(window.location.search).get("overlay") === "1") return "overlay"
+  if (!isTauri()) return "detail"
+  const { getCurrentWindow } = await import("@tauri-apps/api/window")
+  return getCurrentWindow().label === "overlay" ? "overlay" : "detail"
+}
+
 const rootElement = document.getElementById("root")
 if (rootElement === null) throw new Error("root element is missing")
 
-createRoot(rootElement).render(
-  <StrictMode>
-    <ThemeProvider theme={theme}>
-      <CssBaseline />
-      <CompanionApp loadSnapshot={loadSnapshot} />
-    </ThemeProvider>
-  </StrictMode>
-)
+async function startCompanionWindow(): Promise<void> {
+  const surface = await resolveSurface()
+  createRoot(rootElement).render(
+    <StrictMode>
+      <ThemeProvider theme={theme}>
+        <CssBaseline />
+        <CompanionApp
+          loadSnapshot={loadSnapshot}
+          surface={surface}
+          enablePoll={surface === "detail"}
+        />
+      </ThemeProvider>
+    </StrictMode>
+  )
+}
+
+void startCompanionWindow()

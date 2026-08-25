@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react"
 import Typography from "@mui/material/Typography"
+import { CompanionOverlay } from "./CompanionOverlay.tsx"
 import { CompanionWindow } from "./CompanionWindow.tsx"
 import { presentCompanion } from "../src/ui/present-companion.ts"
 import { startCompanionPoll } from "../src/ui/start-companion-poll.ts"
@@ -8,6 +9,8 @@ import type { CompanionWindowModel } from "../src/ui/present-companion.ts"
 
 export interface CompanionAppProps {
   loadSnapshot: () => Promise<CompanionSnapshot>
+  surface: "detail" | "overlay"
+  enablePoll: boolean
 }
 
 export function CompanionApp(props: CompanionAppProps) {
@@ -17,31 +20,37 @@ export function CompanionApp(props: CompanionAppProps) {
   useEffect(() => {
     let cancelled = false
 
-    void props
-      .loadSnapshot()
-      .then((snapshot) => {
-        if (cancelled) return
-        setErrorMessage(null)
-        setModel(presentCompanion(snapshot))
-      })
-      .catch((error: unknown) => {
-        if (cancelled) return
-        setErrorMessage(error instanceof Error ? error.message : "companion refresh failed")
-      })
+    function presentSnapshot(snapshot: CompanionSnapshot): void {
+      if (cancelled) return
+      setErrorMessage(null)
+      setModel(presentCompanion(snapshot))
+    }
 
-    const poll = startCompanionPoll({
-      refresh: props.loadSnapshot,
-      onSnapshot: (snapshot) => {
-        if (cancelled) return
-        setModel(presentCompanion(snapshot))
-      },
+    void props.loadSnapshot().then(presentSnapshot).catch((error: unknown) => {
+      if (cancelled) return
+      setErrorMessage(error instanceof Error ? error.message : "companion refresh failed")
     })
+
+    const poll = props.enablePoll
+      ? startCompanionPoll({
+          refresh: props.loadSnapshot,
+          onSnapshot: presentSnapshot,
+        })
+      : { stop: () => undefined }
+
+    function reloadOnFocus(): void {
+      void props.loadSnapshot().then(presentSnapshot).catch(() => undefined)
+    }
+    if (props.surface === "overlay") {
+      window.addEventListener("focus", reloadOnFocus)
+    }
 
     return () => {
       cancelled = true
       poll.stop()
+      window.removeEventListener("focus", reloadOnFocus)
     }
-  }, [props.loadSnapshot])
+  }, [props.enablePoll, props.loadSnapshot, props.surface])
 
   if (errorMessage !== null && model === null) {
     return (
@@ -52,5 +61,6 @@ export function CompanionApp(props: CompanionAppProps) {
   }
 
   if (model === null) return null
+  if (props.surface === "overlay") return <CompanionOverlay model={model} />
   return <CompanionWindow model={model} />
 }

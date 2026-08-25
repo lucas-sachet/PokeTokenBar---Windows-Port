@@ -1,7 +1,7 @@
 {
   "$schema": "../gen/schemas/desktop-schema.json",
   "identifier": "default",
-  "description": "Companion window",
-  "windows": ["main"],
-  "permissions": ["core:default"]
+  "description": "Companion window and tray overlay",
+  "windows": ["main", "overlay"],
+  "permissions": ["core:default", "core:tray:default", "core:menu:default", "core:window:default"]
 }
