@@ -10,16 +10,28 @@
     "build": "tsc",
     "test": "tsc && node --test dist/tests/*.test.js",
     "fetch-usage": "tsc && node dist/src/main.js",
-    "validate-progress": "tsc && node dist/src/validate-progress.js"
+    "validate-progress": "tsc && node dist/src/validate-progress.js",
+    "ui:dev": "vite --config vite.config.ts",
+    "desktop": "tsc && tsc -p tsconfig.desktop.json && vite build --config vite.config.ts && electron dist/src/desktop/electron-main.js"
   },
   "dependencies": {
+    "@emotion/react": "^11.14.0",
+    "@emotion/styled": "^11.14.1",
+    "@mui/material": "^7.3.2",
     "@poketokenbar/cursor-usage": "file:../../packages/cursor-usage",
     "@poketokenbar/pokemon-catalog": "file:../../packages/pokemon-catalog",
     "@poketokenbar/pokemon-selection": "file:../../packages/pokemon-selection",
-    "@poketokenbar/token-progress": "file:../../packages/token-progress"
+    "@poketokenbar/token-progress": "file:../../packages/token-progress",
+    "react": "^19.1.1",
+    "react-dom": "^19.1.1"
   },
   "devDependencies": {
     "@types/node": "^22.20.1",
-    "typescript": "^5.9.3"
+    "@types/react": "^19.1.13",
+    "@types/react-dom": "^19.1.9",
+    "@vitejs/plugin-react": "^5.0.2",
+    "electron": "^37.3.1",
+    "typescript": "^5.9.3",
+    "vite": "^7.1.5"
   }
 }
