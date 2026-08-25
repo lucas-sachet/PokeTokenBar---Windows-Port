@@ -2,10 +2,12 @@ import {
   applyGrowthUsage,
   calculateTokenProgress,
   computeUsageDelta,
+  eggHatchThreshold,
   emptyClaimedUsageLedger,
   emptyCompanionGrowthState,
   hatch,
   toCompanionGrowthInput,
+  type CompanionGrowthState,
   type HatchLine,
   type TokenProgress,
 } from "@poketokenbar/token-progress"
@@ -17,6 +19,21 @@ export interface RefreshProgressDependencies {
   fetchSnapshot: () => Promise<UsageSnapshot>
   progressStateStore: ProgressStateStore
   hatchLine?: HatchLine | null
+  selectHatchLine?: () => HatchLine | null
+}
+
+function canAttemptHatch(growth: CompanionGrowthState): boolean {
+  return growth.active == null && growth.eggUsage >= eggHatchThreshold
+}
+
+function hatchLineForRefresh(
+  dependencies: RefreshProgressDependencies,
+  growth: CompanionGrowthState
+): HatchLine | null {
+  if (!canAttemptHatch(growth)) return null
+  if (Object.hasOwn(dependencies, "hatchLine")) return dependencies.hatchLine ?? null
+  if (dependencies.selectHatchLine === undefined) return null
+  return dependencies.selectHatchLine()
 }
 
 export async function refreshProgress(
@@ -30,7 +47,8 @@ export async function refreshProgress(
 
   const { delta, nextLedger } = computeUsageDelta(toUsageObservation(snapshot), existing.ledger)
   let nextGrowth = applyGrowthUsage(existing.growth, delta)
-  if (dependencies.hatchLine != null) nextGrowth = hatch(nextGrowth, dependencies.hatchLine)
+  const hatchLine = hatchLineForRefresh(dependencies, nextGrowth)
+  if (hatchLine != null) nextGrowth = hatch(nextGrowth, hatchLine)
 
   await dependencies.progressStateStore.save({
     ledger: nextLedger,

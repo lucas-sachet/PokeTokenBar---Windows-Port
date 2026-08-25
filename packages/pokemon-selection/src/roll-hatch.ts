@@ -1,47 +1,78 @@
-import { hatchLineFromSpecies } from "@poketokenbar/pokemon-catalog"
+import { hatchLineFromSpecies, rarityFrom } from "@poketokenbar/pokemon-catalog"
 import type { CatalogBaseSpecies } from "@poketokenbar/pokemon-catalog"
-import type { HatchLine } from "@poketokenbar/token-progress"
+import type { HatchLine, Rarity } from "@poketokenbar/token-progress"
+import {
+  hatchEventKind,
+  hatchRarityRollOrder,
+  hatchRarityWeightsForEvent,
+  type HatchEventKind,
+} from "./rarity-economy.js"
+import { pickWeightedIndex } from "./weighted-pick.js"
 
-/** Swift `max(1, captureRate)` hatch weight (no collected-base half-weight yet). */
+/** Swift `max(1, captureRate)` — used only inside a rarity bucket. */
 export function hatchSelectionWeight(captureRate: number): number {
   if (!Number.isFinite(captureRate)) return 1
   return Math.max(1, Math.trunc(captureRate))
 }
 
-function pickWeightedIndex(weights: readonly number[], draw: number): number | null {
-  if (weights.length === 0) return null
-  let totalWeight = 0
-  for (const weight of weights) totalWeight += weight
-  if (totalWeight <= 0) return null
+export interface RollHatchOptions {
+  eventKind?: HatchEventKind
+}
 
-  let remaining = draw
-  if (!Number.isFinite(remaining)) remaining = 0
-  remaining = Math.trunc(remaining)
-  remaining %= totalWeight
-  if (remaining < 0) remaining += totalWeight
+function speciesRarity(species: CatalogBaseSpecies): Rarity {
+  return rarityFrom(species.captureRate, species.isLegendary, species.isMythical)
+}
 
-  for (let candidateIndex = 0; candidateIndex < weights.length; candidateIndex += 1) {
-    remaining -= weights[candidateIndex] ?? 0
-    if (remaining < 0) return candidateIndex
-  }
-  return weights.length - 1
+function candidatesForRarity(
+  candidates: readonly CatalogBaseSpecies[],
+  rarity: Rarity
+): CatalogBaseSpecies[] {
+  return candidates.filter((species) => speciesRarity(species) === rarity)
 }
 
 /**
- * One weighted pick from a base-species pool.
- * `randomIntegerExclusiveMax` is Swift `rng.next() % total` — inject a stub in tests.
+ * Two rolls, both injected: rarity economy first, then capture_rate inside that bucket.
+ * Empty rarity buckets are omitted so a missing tier does not keep the egg.
  */
 export function rollHatch(
   candidates: readonly CatalogBaseSpecies[],
-  randomIntegerExclusiveMax: (exclusiveMax: number) => number
+  randomIntegerExclusiveMax: (exclusiveMax: number) => number,
+  options?: RollHatchOptions
 ): HatchLine | null {
   if (candidates.length === 0) return null
-  const weights = candidates.map((species) => hatchSelectionWeight(species.captureRate))
-  const totalWeight = weights.reduce((sum, weight) => sum + weight, 0)
-  const drawn = randomIntegerExclusiveMax(totalWeight)
-  const pickedIndex = pickWeightedIndex(weights, drawn)
-  if (pickedIndex === null) return null
-  const species = candidates[pickedIndex]
+
+  const eventKind = options?.eventKind ?? hatchEventKind.standard
+  const rarityWeights = hatchRarityWeightsForEvent(eventKind)
+  const rarityBuckets = hatchRarityRollOrder
+    .map((rarity) => ({
+      rarity,
+      species: candidatesForRarity(candidates, rarity),
+      weight: rarityWeights[rarity],
+    }))
+    .filter((bucket) => bucket.species.length > 0 && bucket.weight > 0)
+
+  if (rarityBuckets.length === 0) return null
+
+  const rarityDraw = randomIntegerExclusiveMax(
+    rarityBuckets.reduce((sum, bucket) => sum + bucket.weight, 0)
+  )
+  const rarityIndex = pickWeightedIndex(
+    rarityBuckets.map((bucket) => bucket.weight),
+    rarityDraw
+  )
+  if (rarityIndex === null) return null
+  const pickedBucket = rarityBuckets[rarityIndex]
+  if (pickedBucket === undefined) return null
+
+  const speciesWeights = pickedBucket.species.map((species) =>
+    hatchSelectionWeight(species.captureRate)
+  )
+  const speciesDraw = randomIntegerExclusiveMax(
+    speciesWeights.reduce((sum, weight) => sum + weight, 0)
+  )
+  const speciesIndex = pickWeightedIndex(speciesWeights, speciesDraw)
+  if (speciesIndex === null) return null
+  const species = pickedBucket.species[speciesIndex]
   if (species === undefined) return null
   return hatchLineFromSpecies(species)
 }

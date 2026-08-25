@@ -1,12 +1,17 @@
 import type { CatalogBaseSpecies } from "@poketokenbar/pokemon-catalog"
 
-function stubSpecies(id: number, captureRate: number, name = `species-${id}`): CatalogBaseSpecies {
+function stubSpecies(
+  id: number,
+  captureRate: number,
+  name = `species-${id}`,
+  flags?: { isLegendary?: boolean; isMythical?: boolean }
+): CatalogBaseSpecies {
   return {
     id,
     name,
     captureRate,
-    isLegendary: false,
-    isMythical: false,
+    isLegendary: flags?.isLegendary ?? false,
+    isMythical: flags?.isMythical ?? false,
     evolutionTree: { id, name, evolvesTo: [] },
   }
 }
