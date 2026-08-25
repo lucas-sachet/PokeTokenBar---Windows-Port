@@ -13,6 +13,5 @@
     "verbatimModuleSyntax": true,
     "noUncheckedIndexedAccess": true
   },
-  "include": ["src/**/*.ts", "tests/**/*.ts"],
-  "exclude": ["src/desktop/**"]
+  "include": ["src/**/*.ts", "tests/**/*.ts"]
 }

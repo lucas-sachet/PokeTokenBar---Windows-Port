@@ -12,7 +12,9 @@
     "fetch-usage": "tsc && node dist/src/main.js",
     "validate-progress": "tsc && node dist/src/validate-progress.js",
     "ui:dev": "vite --config vite.config.ts",
-    "desktop": "tsc && tsc -p tsconfig.desktop.json && vite build --config vite.config.ts && electron dist/src/desktop/electron-main.js"
+    "desktop": "tsc && tauri dev",
+    "desktop:build": "tsc && tauri build",
+    "tauri": "tauri"
   },
   "dependencies": {
     "@emotion/react": "^11.14.0",
@@ -22,15 +24,16 @@
     "@poketokenbar/pokemon-catalog": "file:../../packages/pokemon-catalog",
     "@poketokenbar/pokemon-selection": "file:../../packages/pokemon-selection",
     "@poketokenbar/token-progress": "file:../../packages/token-progress",
+    "@tauri-apps/api": "^2.8.0",
     "react": "^19.1.1",
     "react-dom": "^19.1.1"
   },
   "devDependencies": {
+    "@tauri-apps/cli": "^2.8.0",
     "@types/node": "^22.20.1",
     "@types/react": "^19.1.13",
     "@types/react-dom": "^19.1.9",
     "@vitejs/plugin-react": "^5.0.2",
-    "electron": "^37.3.1",
     "typescript": "^5.9.3",
     "vite": "^7.1.5"
   }

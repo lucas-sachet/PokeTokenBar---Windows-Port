@@ -36,3 +36,6 @@ docs/*
 # Node packages (packages/*, apps/windows-port)
 node_modules/
 dist/
+
+# Rust / Tauri
+target/

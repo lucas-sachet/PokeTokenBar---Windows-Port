@@ -4,15 +4,29 @@ import path from "node:path"
 import { test } from "node:test"
 import { fileURLToPath } from "node:url"
 
-const rendererRoot = path.join(path.dirname(fileURLToPath(import.meta.url)), "..", "..", "renderer")
+const appRoot = path.join(path.dirname(fileURLToPath(import.meta.url)), "..", "..")
+const rendererRoot = path.join(appRoot, "renderer")
+
+function readRendererSources(): string[] {
+  return fs
+    .readdirSync(rendererRoot)
+    .filter((name) => name.endsWith(".tsx") || name.endsWith(".ts"))
+    .map((name) => fs.readFileSync(path.join(rendererRoot, name), "utf8"))
+}
 
 test("companion window does not recompute XP or hatch rules", () => {
-  const files = fs.readdirSync(rendererRoot).filter((name) => name.endsWith(".tsx") || name.endsWith(".ts"))
   const forbidden = ["phaseThreshold", "applyGrowthUsage", "eggHatchThreshold", "rollHatch", "ItemTable"]
-  for (const file of files) {
-    const source = fs.readFileSync(path.join(rendererRoot, file), "utf8")
+  for (const source of readRendererSources()) {
     for (const token of forbidden) {
-      assert.equal(source.includes(token), false, `${file} must not contain ${token}`)
+      assert.equal(source.includes(token), false, `renderer must not contain ${token}`)
     }
   }
+})
+
+test("companion window uses Tauri invoke instead of Electron", () => {
+  const sources = readRendererSources().join("\n")
+  assert.equal(sources.includes("electron"), false)
+  assert.equal(sources.includes("ipcRenderer"), false)
+  assert.equal(sources.includes("@tauri-apps/api/core"), true)
+  assert.equal(sources.includes("refresh_companion"), true)
 })
