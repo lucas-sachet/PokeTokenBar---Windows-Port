@@ -30,6 +30,15 @@
         "visible": false,
         "skipTaskbar": true,
         "alwaysOnTop": true
+      },
+      {
+        "label": "settings",
+        "title": "PokeTokenBar Settings",
+        "width": 360,
+        "height": 360,
+        "resizable": false,
+        "visible": false,
+        "skipTaskbar": true
       }
     ],
     "security": {

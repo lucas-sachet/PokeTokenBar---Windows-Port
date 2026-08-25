@@ -18,7 +18,9 @@ test("companion window does not recompute XP or hatch rules", () => {
   const forbidden = ["phaseThreshold", "applyGrowthUsage", "eggHatchThreshold", "rollHatch", "ItemTable"]
   const presenter = fs.readFileSync(path.join(appRoot, "src", "ui", "present-companion.ts"), "utf8")
   const traySummary = fs.readFileSync(path.join(appRoot, "src", "ui", "present-tray-summary.ts"), "utf8")
-  for (const source of [...readRendererSources(), presenter, traySummary]) {
+  const refreshStatus = fs.readFileSync(path.join(appRoot, "src", "ui", "present-refresh-status.ts"), "utf8")
+  const companionSettings = fs.readFileSync(path.join(appRoot, "src", "ui", "companion-settings.ts"), "utf8")
+  for (const source of [...readRendererSources(), presenter, traySummary, refreshStatus, companionSettings]) {
     for (const token of forbidden) {
       assert.equal(source.includes(token), false, `UI must not contain ${token}`)
     }
@@ -32,6 +34,7 @@ test("companion window uses Tauri invoke instead of Electron", () => {
   assert.equal(sources.includes("@tauri-apps/api/core"), true)
   assert.equal(sources.includes("refresh_companion"), true)
   assert.equal(sources.includes("@tauri-apps/plugin-notification"), true)
+  assert.equal(sources.includes("@tauri-apps/plugin-autostart"), true)
 })
 
 test("UI does not call the PokéAPI species JSON API", () => {

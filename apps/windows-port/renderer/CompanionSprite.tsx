@@ -2,18 +2,42 @@ import { useState } from "react"
 import Box from "@mui/material/Box"
 import Typography from "@mui/material/Typography"
 
+export type CompanionCelebration = "hatch" | "evolve" | "graduate"
+
 export interface CompanionSpriteProps {
   spriteUrl: string
   glyph: string
   label: string
   size: number
+  celebration?: CompanionCelebration | null
 }
 
 export function CompanionSprite(props: CompanionSpriteProps) {
   const [hasFailed, setHasFailed] = useState(false)
-  if (props.spriteUrl.length === 0 || hasFailed) {
+  const shouldShowGlyph = props.spriteUrl.length === 0 || hasFailed
+  const isCelebrating = props.celebration != null
+  const motionSx = {
+    "@keyframes companionBob": {
+      "0%, 100%": { transform: "translateY(0)" },
+      "50%": { transform: "translateY(-6px)" },
+    },
+    "@keyframes companionCelebrate": {
+      "0%": { transform: "scale(1)" },
+      "35%": { transform: "scale(1.18)" },
+      "100%": { transform: "scale(1)" },
+    },
+    animation: isCelebrating
+      ? "companionCelebrate 0.7s ease-out, companionBob 1.6s ease-in-out 0.7s infinite"
+      : "companionBob 1.6s ease-in-out infinite",
+    filter: isCelebrating ? "drop-shadow(0 0 10px #ffd54f)" : "none",
+  }
+
+  if (shouldShowGlyph) {
     return (
-      <Typography aria-hidden="true" sx={{ fontSize: props.size, lineHeight: 1 }}>
+      <Typography
+        aria-hidden="true"
+        sx={{ fontSize: props.size, lineHeight: 1, ...motionSx }}
+      >
         {props.glyph}
       </Typography>
     )
@@ -29,6 +53,7 @@ export function CompanionSprite(props: CompanionSpriteProps) {
         height: props.size,
         objectFit: "contain",
         imageRendering: "pixelated",
+        ...motionSx,
       }}
     />
   )

@@ -4,6 +4,7 @@ import CssBaseline from "@mui/material/CssBaseline"
 import { ThemeProvider, createTheme } from "@mui/material/styles"
 import { invoke, isTauri } from "@tauri-apps/api/core"
 import { CompanionApp } from "./CompanionApp.tsx"
+import { CompanionSettings } from "./CompanionSettings.tsx"
 import type { CompanionSnapshot } from "../src/progress/refresh-companion.ts"
 import { emptyCompanionGrowthState } from "@poketokenbar/token-progress"
 
@@ -76,8 +77,20 @@ const demoEvolvedSnapshot: CompanionSnapshot = {
 
 function demoSnapshot(): CompanionSnapshot {
   const params = new URLSearchParams(window.location.search)
-  if (params.get("evolved") === "1") return demoEvolvedSnapshot
-  if (params.get("hatched") === "1") return demoHatchedSnapshot
+  if (params.get("offline") === "1") throw new Error("getaddrinfo ENOTFOUND")
+  if (params.get("error") === "1") throw new Error("sqlite is locked")
+  if (params.get("evolved") === "1") {
+    return {
+      ...demoEvolvedSnapshot,
+      events: [{ kind: "evolve", speciesId: 11, shiny: false }],
+    }
+  }
+  if (params.get("hatched") === "1") {
+    return {
+      ...demoHatchedSnapshot,
+      events: [{ kind: "hatch", speciesId: 1, shiny: false }],
+    }
+  }
   return demoEggSnapshot
 }
 
@@ -86,11 +99,16 @@ async function loadSnapshot(): Promise<CompanionSnapshot> {
   return invoke<CompanionSnapshot>("refresh_companion")
 }
 
-async function resolveSurface(): Promise<"detail" | "overlay"> {
-  if (new URLSearchParams(window.location.search).get("overlay") === "1") return "overlay"
+async function resolveSurface(): Promise<"detail" | "overlay" | "settings"> {
+  const params = new URLSearchParams(window.location.search)
+  if (params.get("settings") === "1") return "settings"
+  if (params.get("overlay") === "1") return "overlay"
   if (!isTauri()) return "detail"
   const { getCurrentWindow } = await import("@tauri-apps/api/window")
-  return getCurrentWindow().label === "overlay" ? "overlay" : "detail"
+  const label = getCurrentWindow().label
+  if (label === "overlay") return "overlay"
+  if (label === "settings") return "settings"
+  return "detail"
 }
 
 const rootElement = document.getElementById("root")
@@ -102,11 +120,15 @@ async function startCompanionWindow(): Promise<void> {
     <StrictMode>
       <ThemeProvider theme={theme}>
         <CssBaseline />
-        <CompanionApp
-          loadSnapshot={loadSnapshot}
-          surface={surface}
-          enablePoll={surface === "detail"}
-        />
+        {surface === "settings" ? (
+          <CompanionSettings />
+        ) : (
+          <CompanionApp
+            loadSnapshot={loadSnapshot}
+            surface={surface}
+            enablePoll={surface === "detail"}
+          />
+        )}
       </ThemeProvider>
     </StrictMode>
   )

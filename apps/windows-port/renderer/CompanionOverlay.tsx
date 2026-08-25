@@ -6,6 +6,7 @@ import { presentTraySummary } from "../src/ui/present-tray-summary.ts"
 
 export interface CompanionOverlayProps {
   model: CompanionWindowModel
+  statusMessage?: string | null
 }
 
 export function CompanionOverlay(props: CompanionOverlayProps) {
@@ -25,7 +26,13 @@ export function CompanionOverlay(props: CompanionOverlayProps) {
         color: "#f5f5f5",
       }}
     >
+      {props.statusMessage != null && props.statusMessage.length > 0 ? (
+        <Typography variant="caption" color="warning" role="status">
+          {props.statusMessage}
+        </Typography>
+      ) : null}
       <CompanionSprite
+        key={props.model.spriteUrl}
         spriteUrl={props.model.spriteUrl}
         glyph={props.model.glyph}
         label={props.model.title}

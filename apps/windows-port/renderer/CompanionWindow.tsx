@@ -6,6 +6,8 @@ import type { CompanionWindowModel } from "../src/ui/present-companion.ts"
 
 export interface CompanionWindowProps {
   model: CompanionWindowModel
+  statusMessage?: string | null
+  celebration?: "hatch" | "evolve" | "graduate" | null
 }
 
 export function CompanionWindow(props: CompanionWindowProps) {
@@ -25,11 +27,18 @@ export function CompanionWindow(props: CompanionWindowProps) {
         color: "#f5f5f5",
       }}
     >
+      {props.statusMessage != null && props.statusMessage.length > 0 ? (
+        <Typography variant="body2" color="warning" role="status" sx={{ textAlign: "center" }}>
+          {props.statusMessage}
+        </Typography>
+      ) : null}
       <CompanionSprite
+        key={props.model.spriteUrl}
         spriteUrl={props.model.spriteUrl}
         glyph={props.model.glyph}
         label={props.model.title}
         size={96}
+        celebration={props.celebration}
       />
       <Typography variant="h5" component="h1" sx={{ letterSpacing: 4, fontWeight: 700 }}>
         {props.model.title}

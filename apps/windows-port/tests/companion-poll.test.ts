@@ -85,6 +85,29 @@ test("poll skips a tick while a refresh is in flight", async () => {
   assert.equal(refreshCount, 1)
 })
 
+test("poll reports refresh failures without dropping later ticks", async () => {
+  const errors: unknown[] = []
+  let tick: (() => Promise<void>) | undefined
+  startCompanionPoll({
+    refresh: async () => {
+      throw new Error("getaddrinfo ENOTFOUND")
+    },
+    onSnapshot: () => {
+      throw new Error("must not present a failed refresh")
+    },
+    onError: (error) => {
+      errors.push(error)
+    },
+    schedule: (scheduledTick) => {
+      tick = scheduledTick
+      return () => undefined
+    },
+  })
+  await tick?.()
+  await tick?.()
+  assert.equal(errors.length, 2)
+})
+
 test("polling refreshCompanion does not double XP when usage is unchanged", async () => {
   const directory = await mkdtemp(path.join(os.tmpdir(), "ptb-poll-"))
   const progressStateStore = createJsonProgressStateStore(path.join(directory, "progress-state.json"))
