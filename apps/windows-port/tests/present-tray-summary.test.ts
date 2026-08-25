@@ -1,26 +1,30 @@
 import assert from "node:assert/strict"
 import { test } from "node:test"
+import { getSpeciesName } from "@poketokenbar/pokemon-catalog"
 import { presentCompanion } from "../src/ui/present-companion.js"
 import { presentTraySummary } from "../src/ui/present-tray-summary.js"
 import type { CompanionSnapshot } from "../src/progress/refresh-companion.js"
 
 test("tray summary maps the egg presenter without new XP rules", () => {
   const summary = presentTraySummary(
-    presentCompanion({
-      progress: {
-        totalTokens: 209_379_466,
-        xp: 2_319_668,
-        level: 0,
-        currentLevelXp: 2_319_668,
-        nextLevelXp: 5_000_000,
-        progressPercent: 46,
-        tokensToNext: 2_680_332,
+    presentCompanion(
+      {
+        progress: {
+          totalTokens: 209_379_466,
+          xp: 2_319_668,
+          level: 0,
+          currentLevelXp: 2_319_668,
+          nextLevelXp: 5_000_000,
+          progressPercent: 46,
+          tokensToNext: 2_680_332,
+        },
+        growth: {
+          usedSinceInstall: 2_319_668,
+          eggUsage: 2_319_668,
+        },
       },
-      growth: {
-        usedSinceInstall: 2_319_668,
-        eggUsage: 2_319_668,
-      },
-    })
+      { speciesName: getSpeciesName }
+    )
   )
   assert.equal(summary.tooltip, "EGG 46%")
   assert.equal(summary.headline, "🥚 EGG")
@@ -52,8 +56,8 @@ test("tray summary follows hatched MonState title and stage text", () => {
       },
     },
   }
-  const summary = presentTraySummary(presentCompanion(snapshot))
-  assert.equal(summary.tooltip, "COMMON 2 / 3")
-  assert.equal(summary.headline, "◆ COMMON")
+  const summary = presentTraySummary(presentCompanion(snapshot, { speciesName: getSpeciesName }))
+  assert.equal(summary.tooltip, "Metapod 2 / 3")
+  assert.equal(summary.headline, "◆ Metapod")
   assert.equal(summary.detail, "249,999,960 to next")
 })

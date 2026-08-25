@@ -1,6 +1,9 @@
+import path from "node:path"
+import { fileURLToPath } from "node:url"
 import { defineConfig } from "vite"
 import react from "@vitejs/plugin-react"
 
+const windowsPortRoot = path.dirname(fileURLToPath(import.meta.url))
 const tauriDevHost = process.env.TAURI_DEV_HOST
 
 export default defineConfig({
@@ -17,6 +20,9 @@ export default defineConfig({
       ? { protocol: "ws", host: tauriDevHost, port: 1421 }
       : undefined,
     watch: { ignored: ["**/src-tauri/**"] },
+    fs: {
+      allow: [windowsPortRoot, path.join(windowsPortRoot, "../..")],
+    },
   },
   build: {
     outDir: "../dist/renderer",

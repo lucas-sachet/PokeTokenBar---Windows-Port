@@ -2,6 +2,7 @@ import type { HatchLine } from "@poketokenbar/token-progress"
 import { firstEvolutionPath, totalFormsForTree } from "./evolution.js"
 import { loadCatalog } from "./load-catalog.js"
 import { rarityFrom } from "./rarity.js"
+import { speciesNameFromCatalog } from "./species-names.js"
 import type { CatalogBaseSpecies } from "./types.js"
 
 const catalogById = new Map<number, CatalogBaseSpecies>(
@@ -14,6 +15,10 @@ export function listBaseSpecies(): CatalogBaseSpecies[] {
 
 export function getBaseSpecies(baseId: number): CatalogBaseSpecies | null {
   return catalogById.get(baseId) ?? null
+}
+
+export function getSpeciesName(speciesId: number): string | null {
+  return speciesNameFromCatalog([...catalogById.values()], speciesId)
 }
 
 export function hatchLineFromSpecies(species: CatalogBaseSpecies): HatchLine {

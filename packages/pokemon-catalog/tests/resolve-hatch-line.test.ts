@@ -1,7 +1,14 @@
 import assert from "node:assert/strict"
 import { test } from "node:test"
 import { graduationTotal } from "@poketokenbar/token-progress"
-import { getBaseSpecies, hatchLineFromSpecies, resolveHatchLine } from "../src/resolve-hatch-line.js"
+import { getBaseSpecies, getSpeciesName, hatchLineFromSpecies, resolveHatchLine } from "../src/resolve-hatch-line.js"
+
+test("getSpeciesName resolves evolved forms from the catalog tree", () => {
+  assert.equal(getSpeciesName(1), "bulbasaur")
+  assert.equal(getSpeciesName(11), "metapod")
+  assert.equal(getSpeciesName(3), "venusaur")
+  assert.equal(getSpeciesName(99_999), null)
+})
 
 test("bulbasaur hatch line uses Swift rarity and tree depth", () => {
   assert.deepEqual(resolveHatchLine(1), {

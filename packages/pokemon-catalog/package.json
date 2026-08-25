@@ -11,7 +11,8 @@
     "test": "tsc && node --test dist/tests/*.test.js"
   },
   "exports": {
-    ".": "./dist/src/index.js"
+    ".": "./dist/src/index.js",
+    "./species-names": "./dist/src/species-names.js"
   },
   "dependencies": {
     "@poketokenbar/token-progress": "file:../token-progress"

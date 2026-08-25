@@ -32,3 +32,13 @@ test("companion window uses Tauri invoke instead of Electron", () => {
   assert.equal(sources.includes("@tauri-apps/api/core"), true)
   assert.equal(sources.includes("refresh_companion"), true)
 })
+
+test("UI does not call the PokéAPI species JSON API", () => {
+  const presenter = fs.readFileSync(path.join(appRoot, "src", "ui", "present-companion.ts"), "utf8")
+  const spriteUrls = fs.readFileSync(path.join(appRoot, "src", "ui", "pokeapi-sprite-url.ts"), "utf8")
+  const combined = [...readRendererSources(), presenter, spriteUrls].join("\n")
+  assert.equal(combined.includes("pokeapi.co/api"), false)
+  assert.equal(combined.includes("graphql.pokeapi.co"), false)
+  assert.equal(combined.includes("node:fs"), false)
+  assert.equal(combined.includes("load-catalog"), false)
+})

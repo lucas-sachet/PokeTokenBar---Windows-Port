@@ -7,8 +7,10 @@ export {
 } from "./rarity.js"
 export { evolutionTreeDepth, firstEvolutionPath, totalFormsForTree } from "./evolution.js"
 export { loadCatalog } from "./load-catalog.js"
+export { speciesNameFromCatalog } from "./species-names.js"
 export {
   getBaseSpecies,
+  getSpeciesName,
   hatchLineFromSpecies,
   listBaseSpecies,
   resolveHatchLine,

@@ -1,9 +1,12 @@
 import type { CompanionSnapshot } from "../progress/refresh-companion.js"
+import { currentSpeciesID } from "@poketokenbar/token-progress"
+import { eggSpriteUrl, pokemonSpriteUrl } from "./pokeapi-sprite-url.js"
 
 export interface CompanionWindowModel {
   glyph: string
   title: string
   stageText: string
+  spriteUrl: string
   progressPercent: number
   xpText: string
   remainingText: string
@@ -11,18 +14,38 @@ export interface CompanionWindowModel {
   isEgg: boolean
 }
 
+export interface PresentCompanionOptions {
+  speciesName?: (speciesId: number) => string | null
+}
+
 function formatCount(value: number): string {
   return Math.max(0, Math.trunc(value)).toLocaleString("en-US")
 }
 
-export function presentCompanion(snapshot: CompanionSnapshot): CompanionWindowModel {
+function formatCatalogName(slug: string): string {
+  const firstLetter = slug.slice(0, 1)
+  return firstLetter.toUpperCase() + slug.slice(1)
+}
+
+export function presentCompanion(
+  snapshot: CompanionSnapshot,
+  options: PresentCompanionOptions = {}
+): CompanionWindowModel {
   const active = snapshot.growth.active
   const isEgg = active == null
   const progressPercent = Math.min(100, Math.max(0, snapshot.progress.progressPercent))
+  const speciesId = isEgg ? null : currentSpeciesID(active)
+  const catalogName = speciesId == null ? null : (options.speciesName?.(speciesId) ?? null)
+  const title = isEgg ? "EGG" : catalogName == null ? active.rarity.toUpperCase() : formatCatalogName(catalogName)
   return {
     glyph: isEgg ? "🥚" : "◆",
-    title: isEgg ? "EGG" : active.rarity.toUpperCase(),
+    title,
     stageText: isEgg ? "" : `${active.stageIndex + 1} / ${active.totalForms}`,
+    spriteUrl: isEgg
+      ? eggSpriteUrl()
+      : speciesId == null
+        ? ""
+        : pokemonSpriteUrl(speciesId, active.shiny === true),
     progressPercent,
     xpText: `${formatCount(snapshot.progress.xp)} XP`,
     remainingText: isEgg

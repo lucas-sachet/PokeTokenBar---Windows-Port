@@ -1,5 +1,6 @@
 import Box from "@mui/material/Box"
 import Typography from "@mui/material/Typography"
+import { CompanionSprite } from "./CompanionSprite.tsx"
 import type { CompanionWindowModel } from "../src/ui/present-companion.ts"
 import { presentTraySummary } from "../src/ui/present-tray-summary.ts"
 
@@ -24,6 +25,12 @@ export function CompanionOverlay(props: CompanionOverlayProps) {
         color: "#f5f5f5",
       }}
     >
+      <CompanionSprite
+        spriteUrl={props.model.spriteUrl}
+        glyph={props.model.glyph}
+        label={props.model.title}
+        size={48}
+      />
       <Typography variant="h6">{summary.headline}</Typography>
       {props.model.stageText.length > 0 ? (
         <Typography variant="body2" sx={{ opacity: 0.75 }}>

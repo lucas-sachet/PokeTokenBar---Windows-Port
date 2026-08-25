@@ -3,6 +3,7 @@ import Typography from "@mui/material/Typography"
 import { CompanionOverlay } from "./CompanionOverlay.tsx"
 import { CompanionWindow } from "./CompanionWindow.tsx"
 import { presentCompanion } from "../src/ui/present-companion.ts"
+import { lookupCompanionSpeciesName } from "./lookup-companion-species-name.ts"
 import { startCompanionPoll } from "../src/ui/start-companion-poll.ts"
 import type { CompanionSnapshot } from "../src/progress/refresh-companion.ts"
 import type { CompanionWindowModel } from "../src/ui/present-companion.ts"
@@ -23,7 +24,7 @@ export function CompanionApp(props: CompanionAppProps) {
     function presentSnapshot(snapshot: CompanionSnapshot): void {
       if (cancelled) return
       setErrorMessage(null)
-      setModel(presentCompanion(snapshot))
+      setModel(presentCompanion(snapshot, { speciesName: lookupCompanionSpeciesName }))
     }
 
     void props.loadSnapshot().then(presentSnapshot).catch((error: unknown) => {

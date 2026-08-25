@@ -1,6 +1,7 @@
 import Box from "@mui/material/Box"
 import LinearProgress from "@mui/material/LinearProgress"
 import Typography from "@mui/material/Typography"
+import { CompanionSprite } from "./CompanionSprite.tsx"
 import type { CompanionWindowModel } from "../src/ui/present-companion.ts"
 
 export interface CompanionWindowProps {
@@ -24,9 +25,12 @@ export function CompanionWindow(props: CompanionWindowProps) {
         color: "#f5f5f5",
       }}
     >
-      <Typography aria-hidden="true" sx={{ fontSize: 64, lineHeight: 1 }}>
-        {props.model.glyph}
-      </Typography>
+      <CompanionSprite
+        spriteUrl={props.model.spriteUrl}
+        glyph={props.model.glyph}
+        label={props.model.title}
+        size={96}
+      />
       <Typography variant="h5" component="h1" sx={{ letterSpacing: 4, fontWeight: 700 }}>
         {props.model.title}
       </Typography>

@@ -1,7 +1,12 @@
 import assert from "node:assert/strict"
 import { test } from "node:test"
+import { getSpeciesName } from "@poketokenbar/pokemon-catalog"
 import type { CompanionSnapshot } from "../src/progress/refresh-companion.js"
 import { presentCompanion } from "../src/ui/present-companion.js"
+
+function present(snapshot: CompanionSnapshot) {
+  return presentCompanion(snapshot, { speciesName: getSpeciesName })
+}
 
 function eggSnapshot(): CompanionSnapshot {
   return {
@@ -22,7 +27,7 @@ function eggSnapshot(): CompanionSnapshot {
 }
 
 test("presenter maps TokenProgress onto the egg window copy", () => {
-  const view = presentCompanion(eggSnapshot())
+  const view = present(eggSnapshot())
   assert.equal(view.isEgg, true)
   assert.equal(view.glyph, "🥚")
   assert.equal(view.title, "EGG")
@@ -31,10 +36,14 @@ test("presenter maps TokenProgress onto the egg window copy", () => {
   assert.equal(view.remainingText, "2,680,332 to hatch")
   assert.equal(view.tokensText, "209,379,466 tokens")
   assert.equal(view.stageText, "")
+  assert.equal(
+    view.spriteUrl,
+    "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/egg.png"
+  )
 })
 
 test("hatch visual follows growth.active not TokenProgress.level", () => {
-  const eggDespiteLevel = presentCompanion({
+  const eggDespiteLevel = present({
     progress: {
       totalTokens: 10,
       xp: 40,
@@ -54,7 +63,7 @@ test("hatch visual follows growth.active not TokenProgress.level", () => {
   assert.equal(eggDespiteLevel.title, "EGG")
   assert.equal(eggDespiteLevel.remainingText, "249,999,960 to hatch")
 
-  const hatched = presentCompanion({
+  const hatched = present({
     progress: {
       totalTokens: 5_000_000,
       xp: 0,
@@ -80,14 +89,18 @@ test("hatch visual follows growth.active not TokenProgress.level", () => {
   })
   assert.equal(hatched.isEgg, false)
   assert.equal(hatched.glyph, "◆")
-  assert.equal(hatched.title, "RARE")
+  assert.equal(hatched.title, "Bulbasaur")
   assert.equal(hatched.remainingText, "125,000,000 to next")
   assert.equal(hatched.xpText, "0 XP")
   assert.equal(hatched.stageText, "1 / 3")
+  assert.equal(
+    hatched.spriteUrl,
+    "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/1.png"
+  )
 })
 
 test("evolution visual reads MonState.stageIndex not XP or path length", () => {
-  const view = presentCompanion({
+  const view = present({
     progress: {
       totalTokens: 10,
       xp: 40,
@@ -112,9 +125,13 @@ test("evolution visual reads MonState.stageIndex not XP or path length", () => {
     },
   })
   assert.equal(view.isEgg, false)
-  assert.equal(view.title, "COMMON")
+  assert.equal(view.title, "Metapod")
   assert.equal(view.stageText, "2 / 3")
   assert.equal(view.xpText, "40 XP")
   assert.equal(view.remainingText, "249,999,960 to next")
+  assert.equal(
+    view.spriteUrl,
+    "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/11.png"
+  )
 })
 
