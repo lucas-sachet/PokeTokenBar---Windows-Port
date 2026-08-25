@@ -184,19 +184,31 @@ test("hatch with a species path keeps baseID and evolves along real IDs", () => 
     totalForms: 3,
     baseID: 1,
     pathIDs: [1, 2, 3],
+    plannedPathIDs: [1, 2, 3],
+    shiny: true,
+    nature: "jolly",
   }
   const hatched = hatch(egg(eggHatchThreshold), bulbasaurLine)
   assert.equal(hatched.active?.baseID, 1)
-  assert.deepEqual(hatched.active?.pathIDs, [1, 2, 3])
+  assert.deepEqual(hatched.active?.pathIDs, [1])
+  assert.deepEqual(hatched.active?.plannedPathIDs, [1, 2, 3])
+  assert.equal(hatched.active?.shiny, true)
+  assert.equal(hatched.active?.nature, "jolly")
   assert.equal(currentSpeciesID(hatched.active!), 1)
 
   const ivysaur = applyGrowthUsage(hatched, phaseThreshold("rare", 3, 0))
   assert.equal(ivysaur.active?.stageIndex, 1)
   assert.equal(currentSpeciesID(ivysaur.active!), 2)
-  assert.deepEqual(ivysaur.active?.pathIDs, [1, 2, 3])
+  assert.deepEqual(ivysaur.active?.pathIDs, [1, 2])
+  assert.deepEqual(ivysaur.active?.plannedPathIDs, [1, 2, 3])
+  assert.equal(ivysaur.active?.shiny, true)
+  assert.equal(ivysaur.active?.nature, "jolly")
 
   const venusaur = applyGrowthUsage(ivysaur, phaseThreshold("rare", 3, 1))
   assert.equal(currentSpeciesID(venusaur.active!), 3)
+  assert.deepEqual(venusaur.active?.pathIDs, [1, 2, 3])
+  assert.equal(venusaur.active?.shiny, true)
+  assert.equal(venusaur.active?.nature, "jolly")
 
   const graduated = applyGrowthUsage(venusaur, phaseThreshold("rare", 3, 2))
   assert.equal(graduated.active, null)

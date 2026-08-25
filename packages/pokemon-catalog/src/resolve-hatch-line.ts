@@ -23,6 +23,7 @@ export function hatchLineFromSpecies(species: CatalogBaseSpecies): HatchLine {
     totalForms: totalFormsForTree(species.evolutionTree),
     baseID: species.id,
     pathIDs,
+    plannedPathIDs: [...pathIDs],
   }
 }
 

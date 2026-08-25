@@ -225,7 +225,10 @@ test("active companion with a species path round-trips", async () => {
         stageIndex: 1,
         usedAtStage: 1,
         baseID: 1,
-        pathIDs: [1, 2, 3],
+        pathIDs: [1, 2],
+        plannedPathIDs: [1, 2, 3],
+        shiny: true,
+        nature: "jolly",
       },
     },
   }

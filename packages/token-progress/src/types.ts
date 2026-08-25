@@ -1,3 +1,6 @@
+import type { PokemonNature } from "./natures.js"
+
+export type { PokemonNature } from "./natures.js"
 export type Rarity = "common" | "uncommon" | "rare" | "legendary"
 
 export interface UsageSnapshot {
@@ -20,6 +23,9 @@ export interface MonState {
   usedAtStage: number
   baseID?: number
   pathIDs?: number[]
+  plannedPathIDs?: number[]
+  shiny?: boolean
+  nature?: PokemonNature
 }
 
 export interface HatchLine {
@@ -27,6 +33,9 @@ export interface HatchLine {
   totalForms: number
   baseID?: number
   pathIDs?: number[]
+  plannedPathIDs?: number[]
+  shiny?: boolean
+  nature?: PokemonNature
 }
 
 /**

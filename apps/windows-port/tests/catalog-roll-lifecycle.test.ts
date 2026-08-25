@@ -79,7 +79,7 @@ function catalogRollDrawsForBase(baseId: number): (exclusiveMax: number) => numb
 
   let speciesOffset = 0
   for (const species of sameRaritySpecies) {
-    if (species.id === baseId) return queuedDraws([rarityOffset, speciesOffset])
+    if (species.id === baseId) return queuedDraws([rarityOffset, speciesOffset, 1, 0])
     speciesOffset += hatchSelectionWeight(species.captureRate)
   }
   throw new Error(`base ${baseId} was not in its rarity bucket`)
@@ -91,7 +91,10 @@ function hatchLineFromCatalogRoll(baseId: number): HatchLine {
   const expected = resolveHatchLine(baseId)
   assert.ok(hatchLine)
   assert.ok(expected)
-  assert.deepEqual(hatchLine, expected)
+  const { shiny, nature, ...species } = hatchLine
+  assert.deepEqual(species, expected)
+  assert.equal(shiny, false)
+  assert.equal(nature, "hardy")
   return hatchLine
 }
 
@@ -147,8 +150,13 @@ for (const catalogRollCase of catalogRollCases) {
     assert.equal(growth?.eggUsage, 0)
     assert.equal(growth?.active?.stageIndex, 0)
     assert.equal(growth?.active?.usedAtStage, 0)
+    const plannedPathIDs = hatchLine.plannedPathIDs ?? pathIDs
+    assert.deepEqual(plannedPathIDs, pathIDs)
     assert.equal(growth?.active?.baseID, catalogRollCase.baseId)
-    assert.deepEqual(growth?.active?.pathIDs, pathIDs)
+    assert.deepEqual(growth?.active?.pathIDs, [pathIDs[0]])
+    assert.deepEqual(growth?.active?.plannedPathIDs, plannedPathIDs)
+    assert.equal(growth?.active?.shiny, false)
+    assert.equal(growth?.active?.nature, "hardy")
     assert.equal(currentSpeciesID(growth!.active!), pathIDs[0])
     assert.equal(growth?.usedSinceInstall, eggHatchThreshold)
 
@@ -163,7 +171,10 @@ for (const catalogRollCase of catalogRollCases) {
       assert.equal(growth?.active?.stageIndex, stageIndex + 1)
       assert.equal(growth?.active?.usedAtStage, 0)
       assert.equal(currentSpeciesID(growth!.active!), pathIDs[stageIndex + 1])
-      assert.deepEqual(growth?.active?.pathIDs, pathIDs)
+      assert.deepEqual(growth?.active?.pathIDs, pathIDs.slice(0, stageIndex + 2))
+      assert.deepEqual(growth?.active?.plannedPathIDs, plannedPathIDs)
+      assert.equal(growth?.active?.shiny, false)
+      assert.equal(growth?.active?.nature, "hardy")
       assert.equal(growth?.usedSinceInstall, lifetime)
     }
 

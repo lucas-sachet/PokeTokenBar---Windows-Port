@@ -1,12 +1,14 @@
 import { hatchLineFromSpecies, rarityFrom } from "@poketokenbar/pokemon-catalog"
 import type { CatalogBaseSpecies } from "@poketokenbar/pokemon-catalog"
 import type { HatchLine, Rarity } from "@poketokenbar/token-progress"
+import { pokemonNatures } from "@poketokenbar/token-progress"
 import {
   hatchEventKind,
   hatchRarityRollOrder,
   hatchRarityWeightsForEvent,
   type HatchEventKind,
 } from "./rarity-economy.js"
+import { pickNature, rollsShiny, shinyCharmDenominator, shinyDenominator } from "./hatch-identity.js"
 import { pickWeightedIndex } from "./weighted-pick.js"
 
 /** Swift `max(1, captureRate)` — used only inside a rarity bucket. */
@@ -17,6 +19,7 @@ export function hatchSelectionWeight(captureRate: number): number {
 
 export interface RollHatchOptions {
   eventKind?: HatchEventKind
+  charmOwned?: boolean
 }
 
 function speciesRarity(species: CatalogBaseSpecies): Rarity {
@@ -74,5 +77,13 @@ export function rollHatch(
   if (speciesIndex === null) return null
   const species = pickedBucket.species[speciesIndex]
   if (species === undefined) return null
-  return hatchLineFromSpecies(species)
+  const hatchLine = hatchLineFromSpecies(species)
+  const shinyExclusiveMax = options?.charmOwned ? shinyCharmDenominator : shinyDenominator
+  const shinyRoll = randomIntegerExclusiveMax(shinyExclusiveMax)
+  const natureRoll = randomIntegerExclusiveMax(pokemonNatures.length)
+  return {
+    ...hatchLine,
+    shiny: rollsShiny(shinyRoll, options?.charmOwned ?? false),
+    nature: pickNature(natureRoll),
+  }
 }

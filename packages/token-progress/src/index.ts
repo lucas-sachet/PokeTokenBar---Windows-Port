@@ -4,12 +4,14 @@ export type {
   CompanionGrowthState,
   HatchLine,
   MonState,
+  PokemonNature,
   Rarity,
   TokenProgress,
   UsageDeltaResult,
   UsageObservation,
   UsageSnapshot,
 } from "./types.js"
+export { isPokemonNature, pokemonNatures } from "./natures.js"
 export { eggHatchThreshold, graduationTotals } from "./constants.js"
 export { graduationTotal, phaseThreshold } from "./growth.js"
 export { calculateTokenProgress } from "./token-progress.js"

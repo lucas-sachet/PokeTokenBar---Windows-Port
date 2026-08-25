@@ -98,8 +98,12 @@ test("live catalog RNG hatches a real species and survives restart", async () =>
   const active = document?.growth.active
   assert.ok(active)
   assert.ok(active.baseID !== undefined)
-  assert.deepEqual(active.pathIDs, resolveHatchLine(active.baseID)?.pathIDs)
-  assert.equal(active.rarity, resolveHatchLine(active.baseID)?.rarity)
+  const expectedLine = resolveHatchLine(active.baseID)
+  assert.deepEqual(active.plannedPathIDs, expectedLine?.plannedPathIDs)
+  assert.deepEqual(active.pathIDs, [active.baseID])
+  assert.equal(active.rarity, expectedLine?.rarity)
+  assert.equal(typeof active.shiny, "boolean")
+  assert.ok(active.nature !== undefined)
   assert.equal(currentSpeciesID(active), active.pathIDs?.[0])
   assert.equal(document?.growth.eggUsage, 0)
 

@@ -2,6 +2,7 @@ import { mkdir, readFile, rename, rm, writeFile } from "node:fs/promises"
 import { randomBytes } from "node:crypto"
 import path from "node:path"
 import type { ClaimedUsageLedger, CompanionGrowthState, MonState, Rarity } from "@poketokenbar/token-progress"
+import { isPokemonNature } from "@poketokenbar/token-progress"
 import type { ProgressState, ProgressStateStore } from "./progress-state.js"
 
 function cloneProgressState(state: ProgressState): ProgressState {
@@ -28,6 +29,9 @@ function cloneMonState(mon: MonState): MonState {
   }
   if (mon.baseID !== undefined) cloned.baseID = mon.baseID
   if (mon.pathIDs !== undefined) cloned.pathIDs = [...mon.pathIDs]
+  if (mon.plannedPathIDs !== undefined) cloned.plannedPathIDs = [...mon.plannedPathIDs]
+  if (mon.shiny !== undefined) cloned.shiny = mon.shiny
+  if (mon.nature !== undefined) cloned.nature = mon.nature
   return cloned
 }
 
@@ -94,6 +98,10 @@ function parseMonState(value: unknown): MonState | null {
   }
   const pathIDs = parseSpeciesIDList(value.pathIDs)
   if (pathIDs !== null) mon.pathIDs = pathIDs
+  const plannedPathIDs = parseSpeciesIDList(value.plannedPathIDs)
+  if (plannedPathIDs !== null) mon.plannedPathIDs = plannedPathIDs
+  if (typeof value.shiny === "boolean") mon.shiny = value.shiny
+  if (typeof value.nature === "string" && isPokemonNature(value.nature)) mon.nature = value.nature
   return mon
 }
 

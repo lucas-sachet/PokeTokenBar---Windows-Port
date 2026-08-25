@@ -13,13 +13,22 @@ export function cloneMonState(mon: MonState): MonState {
   }
   if (mon.baseID !== undefined) cloned.baseID = mon.baseID
   if (mon.pathIDs !== undefined) cloned.pathIDs = [...mon.pathIDs]
+  if (mon.plannedPathIDs !== undefined) cloned.plannedPathIDs = [...mon.plannedPathIDs]
+  if (mon.shiny !== undefined) cloned.shiny = mon.shiny
+  if (mon.nature !== undefined) cloned.nature = mon.nature
   return cloned
 }
 
 export function currentSpeciesID(mon: MonState): number | null {
-  if (mon.pathIDs === undefined || mon.pathIDs.length === 0) return null
-  const pathIndex = Math.min(Math.max(0, mon.stageIndex), mon.pathIDs.length - 1)
-  return mon.pathIDs[pathIndex] ?? null
+  const realized = mon.pathIDs
+  if (realized !== undefined && realized.length > 0) {
+    const pathIndex = Math.min(Math.max(0, mon.stageIndex), realized.length - 1)
+    return realized[pathIndex] ?? null
+  }
+  const planned = mon.plannedPathIDs
+  if (planned === undefined || planned.length === 0) return null
+  const plannedIndex = Math.min(Math.max(0, mon.stageIndex), planned.length - 1)
+  return planned[plannedIndex] ?? null
 }
 
 export function cloneCompanionGrowthState(growth: CompanionGrowthState): CompanionGrowthState {
@@ -66,8 +75,10 @@ export function applyActiveUsage(
 
   const rarity = growth.active.rarity
   const totalForms = normalizedFormCount(growth.active.totalForms)
+  const plannedPathIDs = growth.active.plannedPathIDs
   let stageIndex = Math.max(0, growth.active.stageIndex)
   let usedAtStage = Math.max(0, growth.active.usedAtStage) + increment
+  let pathIDs = growth.active.pathIDs !== undefined ? [...growth.active.pathIDs] : undefined
 
   for (let guardCount = 0; guardCount < evolveLoopGuardLimit; guardCount += 1) {
     const threshold = phaseThreshold(rarity, totalForms, stageIndex)
@@ -76,18 +87,22 @@ export function applyActiveUsage(
     if (isLastForm) return graduateToEgg(growth)
     usedAtStage -= threshold
     stageIndex += 1
+    if (plannedPathIDs !== undefined && plannedPathIDs.length > 0) {
+      pathIDs = plannedPathIDs.slice(0, stageIndex + 1)
+    }
   }
+
+  const active = cloneMonState(growth.active)
+  active.rarity = rarity
+  active.totalForms = totalForms
+  active.stageIndex = stageIndex
+  active.usedAtStage = usedAtStage
+  if (pathIDs !== undefined) active.pathIDs = pathIDs
 
   return {
     usedSinceInstall: growth.usedSinceInstall,
     eggUsage: growth.eggUsage,
-    active: {
-      ...cloneMonState(growth.active),
-      rarity,
-      totalForms,
-      stageIndex,
-      usedAtStage,
-    },
+    active,
   }
 }
 
@@ -114,10 +129,13 @@ export function hatch(growth: CompanionGrowthState, line: HatchLine): CompanionG
   }
 
   const overflow = growth.eggUsage - eggHatchThreshold
-  const pathIDs =
-    line.pathIDs !== undefined && line.pathIDs.length > 0 ? [...line.pathIDs] : undefined
-  const totalForms = pathIDs !== undefined ? pathIDs.length : normalizedFormCount(line.totalForms)
-  const baseID = line.baseID ?? pathIDs?.[0]
+  const plannedSource = line.plannedPathIDs ?? line.pathIDs
+  const plannedPathIDs =
+    plannedSource !== undefined && plannedSource.length > 0 ? [...plannedSource] : undefined
+  const totalForms =
+    plannedPathIDs !== undefined ? plannedPathIDs.length : normalizedFormCount(line.totalForms)
+  const baseID = line.baseID ?? plannedPathIDs?.[0]
+  const realizedPathIDs = plannedPathIDs !== undefined && baseID !== undefined ? [baseID] : undefined
   const hatched: CompanionGrowthState = {
     usedSinceInstall: growth.usedSinceInstall,
     eggUsage: 0,
@@ -127,7 +145,10 @@ export function hatch(growth: CompanionGrowthState, line: HatchLine): CompanionG
       stageIndex: 0,
       usedAtStage: 0,
       ...(baseID !== undefined ? { baseID } : {}),
-      ...(pathIDs !== undefined ? { pathIDs } : {}),
+      ...(realizedPathIDs !== undefined ? { pathIDs: realizedPathIDs } : {}),
+      ...(plannedPathIDs !== undefined ? { plannedPathIDs } : {}),
+      ...(line.shiny !== undefined ? { shiny: line.shiny } : {}),
+      ...(line.nature !== undefined ? { nature: line.nature } : {}),
     },
   }
 
