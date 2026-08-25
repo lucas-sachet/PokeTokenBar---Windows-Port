@@ -10,6 +10,7 @@ fn refresh_companion() -> Result<serde_json::Value, String> {
 #[cfg_attr(mobile, tauri::mobile_entry_point)]
 pub fn run() {
     tauri::Builder::default()
+        .plugin(tauri_plugin_notification::init())
         .invoke_handler(tauri::generate_handler![refresh_companion])
         .setup(|app| tray::install(app))
         .on_window_event(|window, event| {

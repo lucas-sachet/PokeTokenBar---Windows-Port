@@ -119,4 +119,6 @@ test("polling refreshCompanion does not double XP when usage is unchanged", asyn
   assert.equal(presented.length, 2)
   assert.equal(presented[0]?.progress.xp, 2_000_000)
   assert.equal(presented[1]?.progress.xp, 2_000_000)
+  assert.deepEqual(presented[0]?.events, [])
+  assert.deepEqual(presented[1]?.events, [])
 })

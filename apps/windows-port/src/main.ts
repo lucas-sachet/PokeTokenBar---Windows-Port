@@ -7,6 +7,7 @@ console.log(
     {
       progress: companion.progress,
       growth: companion.growth,
+      events: companion.events ?? [],
     },
     null,
     2

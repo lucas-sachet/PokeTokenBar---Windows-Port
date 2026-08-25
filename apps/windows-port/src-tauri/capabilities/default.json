@@ -3,5 +3,11 @@
   "identifier": "default",
   "description": "Companion window and tray overlay",
   "windows": ["main", "overlay"],
-  "permissions": ["core:default", "core:tray:default", "core:menu:default", "core:window:default"]
+  "permissions": [
+    "core:default",
+    "core:tray:default",
+    "core:menu:default",
+    "core:window:default",
+    "notification:default"
+  ]
 }

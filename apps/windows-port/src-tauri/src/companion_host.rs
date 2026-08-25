@@ -60,7 +60,8 @@ mod tests {
           "growth": {
             "usedSinceInstall": 2319668,
             "eggUsage": 2319668
-          }
+          },
+          "events": []
         }"#;
 
         let snapshot = parse_companion_stdout(stdout).expect("valid companion JSON");

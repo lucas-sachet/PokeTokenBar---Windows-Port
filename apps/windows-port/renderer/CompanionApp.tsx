@@ -4,7 +4,9 @@ import { CompanionOverlay } from "./CompanionOverlay.tsx"
 import { CompanionWindow } from "./CompanionWindow.tsx"
 import { presentCompanion } from "../src/ui/present-companion.ts"
 import { lookupCompanionSpeciesName } from "./lookup-companion-species-name.ts"
+import { notifyCompanionOnDesktop } from "./notify-companion-on-desktop.ts"
 import { startCompanionPoll } from "../src/ui/start-companion-poll.ts"
+import { deliverCompanionNotifications } from "../src/ui/deliver-companion-notifications.ts"
 import type { CompanionSnapshot } from "../src/progress/refresh-companion.ts"
 import type { CompanionWindowModel } from "../src/ui/present-companion.ts"
 
@@ -25,6 +27,12 @@ export function CompanionApp(props: CompanionAppProps) {
       if (cancelled) return
       setErrorMessage(null)
       setModel(presentCompanion(snapshot, { speciesName: lookupCompanionSpeciesName }))
+      if (!props.enablePoll) return
+      void deliverCompanionNotifications({
+        events: snapshot.events ?? [],
+        speciesName: lookupCompanionSpeciesName,
+        notify: notifyCompanionOnDesktop,
+      })
     }
 
     void props.loadSnapshot().then(presentSnapshot).catch((error: unknown) => {

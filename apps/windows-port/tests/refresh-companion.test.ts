@@ -44,6 +44,7 @@ test("refreshCompanion returns TokenProgress and growth without a hatch fixture"
   assert.equal(companion.progress.totalTokens, 100_000_000)
   assert.equal(companion.growth.eggUsage, 0)
   assert.equal(companion.growth.active ?? null, null)
+  assert.deepEqual(companion.events, [])
 })
 
 test("refreshCompanion hatches from selectHatchLine not a fixture line", async () => {
@@ -70,6 +71,7 @@ test("refreshCompanion hatches from selectHatchLine not a fixture line", async (
   assert.equal(companion.growth.active?.baseID, 10)
   assert.deepEqual(companion.growth.active?.pathIDs, [10])
   assert.deepEqual(companion.growth.active?.plannedPathIDs, [10, 11, 12])
+  assert.deepEqual(companion.events, [{ kind: "hatch", speciesId: 10, shiny: false }])
 })
 
 test("production refresh uses the live hatch selector and persists under PTB_STATE_DIR", async () => {

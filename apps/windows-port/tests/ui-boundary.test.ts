@@ -31,6 +31,7 @@ test("companion window uses Tauri invoke instead of Electron", () => {
   assert.equal(sources.includes("ipcRenderer"), false)
   assert.equal(sources.includes("@tauri-apps/api/core"), true)
   assert.equal(sources.includes("refresh_companion"), true)
+  assert.equal(sources.includes("@tauri-apps/plugin-notification"), true)
 })
 
 test("UI does not call the PokéAPI species JSON API", () => {
