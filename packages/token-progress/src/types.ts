@@ -13,6 +13,12 @@ export interface CompanionGrowthInput {
   stageIndex: number
 }
 
+/** Egg-only persisted meters. No species, Dex, or MonState. */
+export interface CompanionGrowthState {
+  usedSinceInstall: number
+  eggUsage: number
+}
+
 export interface TokenProgress {
   totalTokens: number
   xp: number
