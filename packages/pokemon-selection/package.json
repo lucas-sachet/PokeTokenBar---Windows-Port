@@ -1,0 +1,24 @@
+{
+  "name": "@poketokenbar/pokemon-selection",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "build": "tsc",
+    "test": "tsc && node --test dist/tests/*.test.js"
+  },
+  "exports": {
+    ".": "./dist/src/index.js"
+  },
+  "dependencies": {
+    "@poketokenbar/pokemon-catalog": "file:../pokemon-catalog",
+    "@poketokenbar/token-progress": "file:../token-progress"
+  },
+  "devDependencies": {
+    "@types/node": "^22.20.1",
+    "typescript": "^5.9.3"
+  }
+}
