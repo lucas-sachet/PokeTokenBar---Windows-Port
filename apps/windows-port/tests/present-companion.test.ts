@@ -30,6 +30,7 @@ test("presenter maps TokenProgress onto the egg window copy", () => {
   assert.equal(view.xpText, "2,319,668 XP")
   assert.equal(view.remainingText, "2,680,332 to hatch")
   assert.equal(view.tokensText, "209,379,466 tokens")
+  assert.equal(view.stageText, "")
 })
 
 test("hatch visual follows growth.active not TokenProgress.level", () => {
@@ -82,4 +83,38 @@ test("hatch visual follows growth.active not TokenProgress.level", () => {
   assert.equal(hatched.title, "RARE")
   assert.equal(hatched.remainingText, "125,000,000 to next")
   assert.equal(hatched.xpText, "0 XP")
+  assert.equal(hatched.stageText, "1 / 3")
 })
+
+test("evolution visual reads MonState.stageIndex not XP or path length", () => {
+  const view = presentCompanion({
+    progress: {
+      totalTokens: 10,
+      xp: 40,
+      level: 3,
+      currentLevelXp: 40,
+      nextLevelXp: 250_000_000,
+      progressPercent: 0,
+      tokensToNext: 249_999_960,
+    },
+    growth: {
+      usedSinceInstall: 130_000_000,
+      eggUsage: 0,
+      active: {
+        rarity: "common",
+        totalForms: 3,
+        stageIndex: 1,
+        usedAtStage: 40,
+        baseID: 10,
+        pathIDs: [10, 11, 12],
+        plannedPathIDs: [10, 11, 12],
+      },
+    },
+  })
+  assert.equal(view.isEgg, false)
+  assert.equal(view.title, "COMMON")
+  assert.equal(view.stageText, "2 / 3")
+  assert.equal(view.xpText, "40 XP")
+  assert.equal(view.remainingText, "249,999,960 to next")
+})
+

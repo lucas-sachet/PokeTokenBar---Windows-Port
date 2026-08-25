@@ -3,6 +3,7 @@ import type { CompanionSnapshot } from "../progress/refresh-companion.js"
 export interface CompanionWindowModel {
   glyph: string
   title: string
+  stageText: string
   progressPercent: number
   xpText: string
   remainingText: string
@@ -21,6 +22,7 @@ export function presentCompanion(snapshot: CompanionSnapshot): CompanionWindowMo
   return {
     glyph: isEgg ? "🥚" : "◆",
     title: isEgg ? "EGG" : active.rarity.toUpperCase(),
+    stageText: isEgg ? "" : `${active.stageIndex + 1} / ${active.totalForms}`,
     progressPercent,
     xpText: `${formatCount(snapshot.progress.xp)} XP`,
     remainingText: isEgg

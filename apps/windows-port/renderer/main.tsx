@@ -51,8 +51,34 @@ const demoHatchedSnapshot: CompanionSnapshot = {
   },
 }
 
+const demoEvolvedSnapshot: CompanionSnapshot = {
+  progress: {
+    totalTokens: 10,
+    xp: 40,
+    level: 3,
+    currentLevelXp: 40,
+    nextLevelXp: 250_000_000,
+    progressPercent: 0,
+    tokensToNext: 249_999_960,
+  },
+  growth: {
+    usedSinceInstall: 130_000_000,
+    eggUsage: 0,
+    active: {
+      rarity: "common",
+      totalForms: 3,
+      stageIndex: 1,
+      usedAtStage: 40,
+      baseID: 10,
+      pathIDs: [10, 11, 12],
+      plannedPathIDs: [10, 11, 12],
+    },
+  },
+}
+
 function demoSnapshot(): CompanionSnapshot {
   const params = new URLSearchParams(window.location.search)
+  if (params.get("evolved") === "1") return demoEvolvedSnapshot
   if (params.get("hatched") === "1") return demoHatchedSnapshot
   return demoEggSnapshot
 }

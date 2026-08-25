@@ -16,9 +16,10 @@ function readRendererSources(): string[] {
 
 test("companion window does not recompute XP or hatch rules", () => {
   const forbidden = ["phaseThreshold", "applyGrowthUsage", "eggHatchThreshold", "rollHatch", "ItemTable"]
-  for (const source of readRendererSources()) {
+  const presenter = fs.readFileSync(path.join(appRoot, "src", "ui", "present-companion.ts"), "utf8")
+  for (const source of [...readRendererSources(), presenter]) {
     for (const token of forbidden) {
-      assert.equal(source.includes(token), false, `renderer must not contain ${token}`)
+      assert.equal(source.includes(token), false, `UI must not contain ${token}`)
     }
   }
 })

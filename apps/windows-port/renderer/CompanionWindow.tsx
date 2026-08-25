@@ -30,6 +30,11 @@ export function CompanionWindow(props: CompanionWindowProps) {
       <Typography variant="h5" component="h1" sx={{ letterSpacing: 4, fontWeight: 700 }}>
         {props.model.title}
       </Typography>
+      {props.model.stageText.length > 0 ? (
+        <Typography variant="body2" sx={{ letterSpacing: 2, opacity: 0.75 }}>
+          {props.model.stageText}
+        </Typography>
+      ) : null}
       <Box sx={{ width: "100%", mt: 2 }}>
         <LinearProgress
           variant="determinate"
