@@ -16,6 +16,7 @@ test("Windows Port usage layer does not mention Cursor storage or Connect intern
     "usage/cursor-usage-service.ts",
     "fetch-cursor-usage-snapshot.ts",
     "main.ts",
+    "validate-progress.ts",
     "index.ts",
   ]
   const forbidden = [
