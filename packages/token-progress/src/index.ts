@@ -2,6 +2,8 @@ export type {
   ClaimedUsageLedger,
   CompanionGrowthInput,
   CompanionGrowthState,
+  HatchLine,
+  MonState,
   Rarity,
   TokenProgress,
   UsageDeltaResult,
@@ -17,3 +19,4 @@ export {
   emptyCompanionGrowthState,
   toCompanionGrowthInput,
 } from "./apply-usage-delta.js"
+export { applyGrowthUsage, hatch } from "./growth-machine.js"

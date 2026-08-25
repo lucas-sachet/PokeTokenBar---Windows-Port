@@ -1,3 +1,4 @@
+import { applyGrowthUsage } from "./growth-machine.js"
 import type { CompanionGrowthInput, CompanionGrowthState } from "./types.js"
 
 export function emptyCompanionGrowthState(): CompanionGrowthState {
@@ -13,22 +14,28 @@ function nonNegativeFinite(value: number): number {
 }
 
 /**
- * Apply a claimed-usage delta while the companion is an egg (`active == nil`).
- * Does not hatch, evolve, or write usedAtStage.
+ * Claimed-usage delta. Eggs incubate; an active companion grows via applyGrowthUsage.
+ * Does not hatch.
  */
 export function applyUsageDelta(
   growth: CompanionGrowthState,
   delta: number
 ): CompanionGrowthState {
-  const increment = Number.isFinite(delta) && delta > 0 ? delta : 0
-  return {
-    usedSinceInstall: nonNegativeFinite(growth.usedSinceInstall) + increment,
-    eggUsage: nonNegativeFinite(growth.eggUsage) + increment,
-  }
+  return applyGrowthUsage(growth, delta)
 }
 
-/** Map persisted egg meters to TokenProgress input. Pokémon fields are unused placeholders. */
 export function toCompanionGrowthInput(growth: CompanionGrowthState): CompanionGrowthInput {
+  if (growth.active != null) {
+    return {
+      isEgg: false,
+      eggUsage: nonNegativeFinite(growth.eggUsage),
+      usedAtStage: nonNegativeFinite(growth.active.usedAtStage),
+      rarity: growth.active.rarity,
+      totalForms: growth.active.totalForms,
+      stageIndex: growth.active.stageIndex,
+    }
+  }
+
   return {
     isEgg: true,
     eggUsage: nonNegativeFinite(growth.eggUsage),

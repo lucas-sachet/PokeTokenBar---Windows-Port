@@ -13,10 +13,26 @@ export interface CompanionGrowthInput {
   stageIndex: number
 }
 
-/** Egg-only persisted meters. No species, Dex, or MonState. */
+export interface MonState {
+  rarity: Rarity
+  totalForms: number
+  stageIndex: number
+  usedAtStage: number
+}
+
+export interface HatchLine {
+  rarity: Rarity
+  totalForms: number
+}
+
+/**
+ * Growth meters. Omitted or null `active` is an egg (`active == nil` in Swift).
+ * Species, Dex, and path IDs are out of this step.
+ */
 export interface CompanionGrowthState {
   usedSinceInstall: number
   eggUsage: number
+  active?: MonState | null
 }
 
 export interface TokenProgress {
