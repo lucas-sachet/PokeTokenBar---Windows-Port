@@ -1,13 +1,20 @@
+import { clampOverlaySpriteSize, defaultOverlaySpriteSize } from "./overlay-layout.js"
+
 export interface CompanionSettings {
   companionNotifications: boolean
   launchAtLogin: boolean
+  overlaySpriteSize: number
+  overlayVisible: boolean
 }
 
 export const companionSettingsStorageKey = "poketokenbar.companion-settings"
+export const companionSettingsBroadcastName = "poketokenbar.companion-settings"
 
 export const defaultCompanionSettings: CompanionSettings = {
   companionNotifications: true,
   launchAtLogin: false,
+  overlaySpriteSize: 80,
+  overlayVisible: false,
 }
 
 export function parseCompanionSettings(raw: string | null): CompanionSettings {
@@ -25,6 +32,14 @@ export function parseCompanionSettings(raw: string | null): CompanionSettings {
         typeof record.launchAtLogin === "boolean"
           ? record.launchAtLogin
           : defaultCompanionSettings.launchAtLogin,
+      overlaySpriteSize:
+        typeof record.overlaySpriteSize === "number"
+          ? clampOverlaySpriteSize(record.overlaySpriteSize)
+          : defaultOverlaySpriteSize,
+      overlayVisible:
+        typeof record.overlayVisible === "boolean"
+          ? record.overlayVisible
+          : defaultCompanionSettings.overlayVisible,
     }
   } catch {
     return { ...defaultCompanionSettings }
@@ -40,4 +55,8 @@ export function saveCompanionSettings(
   settings: CompanionSettings
 ): void {
   storage.setItem(companionSettingsStorageKey, JSON.stringify(settings))
+  if (typeof BroadcastChannel === "undefined") return
+  const channel = new BroadcastChannel(companionSettingsBroadcastName)
+  channel.postMessage(settings)
+  channel.close()
 }

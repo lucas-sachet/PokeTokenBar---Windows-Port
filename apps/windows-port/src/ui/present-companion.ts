@@ -1,5 +1,6 @@
 import type { CompanionSnapshot } from "../progress/refresh-companion.js"
 import { currentSpeciesID } from "@poketokenbar/token-progress"
+import { formatCompactCount, formatProgressPercentLabel } from "./format-compact-count.js"
 import { eggSpriteUrl, pokemonSpriteUrl } from "./pokeapi-sprite-url.js"
 
 export interface CompanionWindowModel {
@@ -10,7 +11,9 @@ export interface CompanionWindowModel {
   progressPercent: number
   xpText: string
   remainingText: string
+  compactRemainingText: string
   tokensText: string
+  progressPercentLabel: string
   isEgg: boolean
 }
 
@@ -37,6 +40,7 @@ export function presentCompanion(
   const speciesId = isEgg ? null : currentSpeciesID(active)
   const catalogName = speciesId == null ? null : (options.speciesName?.(speciesId) ?? null)
   const title = isEgg ? "EGG" : catalogName == null ? active.rarity.toUpperCase() : formatCatalogName(catalogName)
+  const remainingSuffix = isEgg ? "to hatch" : "to next"
   return {
     glyph: isEgg ? "🥚" : "◆",
     title,
@@ -47,10 +51,10 @@ export function presentCompanion(
         ? ""
         : pokemonSpriteUrl(speciesId, active.shiny === true),
     progressPercent,
+    progressPercentLabel: formatProgressPercentLabel(progressPercent),
     xpText: `${formatCount(snapshot.progress.xp)} XP`,
-    remainingText: isEgg
-      ? `${formatCount(snapshot.progress.tokensToNext)} to hatch`
-      : `${formatCount(snapshot.progress.tokensToNext)} to next`,
+    remainingText: `${formatCount(snapshot.progress.tokensToNext)} ${remainingSuffix}`,
+    compactRemainingText: `${formatCompactCount(snapshot.progress.tokensToNext)} ${remainingSuffix}`,
     tokensText: `${formatCount(snapshot.progress.totalTokens)} tokens`,
     isEgg,
   }

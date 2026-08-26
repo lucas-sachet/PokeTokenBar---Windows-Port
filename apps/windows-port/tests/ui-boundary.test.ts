@@ -20,7 +20,9 @@ test("companion window does not recompute XP or hatch rules", () => {
   const traySummary = fs.readFileSync(path.join(appRoot, "src", "ui", "present-tray-summary.ts"), "utf8")
   const refreshStatus = fs.readFileSync(path.join(appRoot, "src", "ui", "present-refresh-status.ts"), "utf8")
   const companionSettings = fs.readFileSync(path.join(appRoot, "src", "ui", "companion-settings.ts"), "utf8")
-  for (const source of [...readRendererSources(), presenter, traySummary, refreshStatus, companionSettings]) {
+  const overlayLayout = fs.readFileSync(path.join(appRoot, "src", "ui", "overlay-layout.ts"), "utf8")
+  const compactCount = fs.readFileSync(path.join(appRoot, "src", "ui", "format-compact-count.ts"), "utf8")
+  for (const source of [...readRendererSources(), presenter, traySummary, refreshStatus, companionSettings, overlayLayout, compactCount]) {
     for (const token of forbidden) {
       assert.equal(source.includes(token), false, `UI must not contain ${token}`)
     }
@@ -33,6 +35,9 @@ test("companion window uses Tauri invoke instead of Electron", () => {
   assert.equal(sources.includes("ipcRenderer"), false)
   assert.equal(sources.includes("@tauri-apps/api/core"), true)
   assert.equal(sources.includes("refresh_companion"), true)
+  assert.equal(sources.includes("set_overlay_size"), true)
+  assert.equal(sources.includes("set_overlay_visible"), true)
+  assert.equal(sources.includes("data-tauri-drag-region"), true)
   assert.equal(sources.includes("@tauri-apps/plugin-notification"), true)
   assert.equal(sources.includes("@tauri-apps/plugin-autostart"), true)
 })

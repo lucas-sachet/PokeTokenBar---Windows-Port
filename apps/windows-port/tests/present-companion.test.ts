@@ -34,6 +34,8 @@ test("presenter maps TokenProgress onto the egg window copy", () => {
   assert.equal(view.progressPercent, 46)
   assert.equal(view.xpText, "2,319,668 XP")
   assert.equal(view.remainingText, "2,680,332 to hatch")
+  assert.equal(view.compactRemainingText, "2.7M to hatch")
+  assert.equal(view.progressPercentLabel, "46")
   assert.equal(view.tokensText, "209,379,466 tokens")
   assert.equal(view.stageText, "")
   assert.equal(

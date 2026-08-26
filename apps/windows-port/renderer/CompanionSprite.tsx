@@ -10,16 +10,18 @@ export interface CompanionSpriteProps {
   label: string
   size: number
   celebration?: CompanionCelebration | null
+  enableBob?: boolean
 }
 
 export function CompanionSprite(props: CompanionSpriteProps) {
   const [hasFailed, setHasFailed] = useState(false)
   const shouldShowGlyph = props.spriteUrl.length === 0 || hasFailed
   const isCelebrating = props.celebration != null
+  const enableBob = props.enableBob !== false
   const motionSx = {
     "@keyframes companionBob": {
       "0%, 100%": { transform: "translateY(0)" },
-      "50%": { transform: "translateY(-6px)" },
+      "50%": { transform: "translateY(-4px)" },
     },
     "@keyframes companionCelebrate": {
       "0%": { transform: "scale(1)" },
@@ -28,7 +30,9 @@ export function CompanionSprite(props: CompanionSpriteProps) {
     },
     animation: isCelebrating
       ? "companionCelebrate 0.7s ease-out, companionBob 1.6s ease-in-out 0.7s infinite"
-      : "companionBob 1.6s ease-in-out infinite",
+      : enableBob
+        ? "companionBob 1.6s ease-in-out infinite"
+        : "none",
     filter: isCelebrating ? "drop-shadow(0 0 10px #ffd54f)" : "none",
   }
 

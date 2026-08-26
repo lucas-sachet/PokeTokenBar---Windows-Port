@@ -23,8 +23,8 @@
       {
         "label": "overlay",
         "title": "PokeTokenBar",
-        "width": 280,
-        "height": 200,
+        "width": 312,
+        "height": 116,
         "resizable": false,
         "decorations": false,
         "visible": false,
@@ -35,7 +35,7 @@
         "label": "settings",
         "title": "PokeTokenBar Settings",
         "width": 360,
-        "height": 360,
+        "height": 400,
         "resizable": false,
         "visible": false,
         "skipTaskbar": true

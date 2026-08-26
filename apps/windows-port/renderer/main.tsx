@@ -116,6 +116,9 @@ if (rootElement === null) throw new Error("root element is missing")
 
 async function startCompanionWindow(): Promise<void> {
   const surface = await resolveSurface()
+  if (surface === "overlay") {
+    document.documentElement.classList.add("overlay-surface")
+  }
   createRoot(rootElement).render(
     <StrictMode>
       <ThemeProvider theme={theme}>
