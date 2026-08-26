@@ -1,4 +1,5 @@
 mod companion_host;
+mod cursor_item_table;
 mod tray;
 mod tray_layout;
 

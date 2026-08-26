@@ -1,9 +1,13 @@
 //! Runs the TypeScript companion host (`dist/src/main.js`) for refresh.
-//! Cursor `state.vscdb` reads stay in that host today (`node:sqlite` read-only).
-//! The intended native replacement is rusqlite in this crate, still read-only.
+//! Cursor `ItemTable` is read here with rusqlite (read-only). The host receives the
+//! token through `PTB_CURSOR_ACCESS_TOKEN` and must not open `state.vscdb`.
 
 use std::path::{Path, PathBuf};
 use std::process::Command;
+
+use crate::cursor_item_table::{
+    read_cursor_access_token, resolve_cursor_state_database_path, CURSOR_ACCESS_TOKEN_ENVIRONMENT,
+};
 
 pub fn parse_companion_stdout(stdout: &[u8]) -> Result<serde_json::Value, String> {
     let text = std::str::from_utf8(stdout).map_err(|error| error.to_string())?;
@@ -27,9 +31,13 @@ pub fn refresh_companion_snapshot() -> Result<serde_json::Value, String> {
         return Err("companion host is not built; run tsc in apps/windows-port".into());
     }
 
+    let database_path = resolve_cursor_state_database_path()?;
+    let access_token = read_cursor_access_token(&database_path)?;
+
     let output = Command::new("node")
         .arg(&script)
         .current_dir(windows_port_root())
+        .env(CURSOR_ACCESS_TOKEN_ENVIRONMENT, access_token)
         .output()
         .map_err(|error| error.to_string())?;
 

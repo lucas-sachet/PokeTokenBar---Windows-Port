@@ -33,13 +33,17 @@ export class WindowsCursorUsageAdapter {
   }
 
   async fetchSnapshot(): Promise<UsageSnapshot> {
-    const databasePath = this.options.databasePath ?? defaultCursorStateDatabasePath()
-    if (!this.options.readAccessToken && !cursorStateDatabaseExists(databasePath)) {
-      throw new AuthMissingError("Cursor state.vscdb was not found")
+    const databasePath = this.options.databasePath
+    let accessToken: string
+    if (this.options.readAccessToken != null) {
+      accessToken = this.options.readAccessToken(databasePath ?? "")
+    } else {
+      const resolvedDatabasePath = databasePath ?? defaultCursorStateDatabasePath()
+      if (!cursorStateDatabaseExists(resolvedDatabasePath)) {
+        throw new AuthMissingError("Cursor state.vscdb was not found")
+      }
+      accessToken = readCursorAccessTokenFromItemTable(resolvedDatabasePath)
     }
-
-    const readAccessToken = this.options.readAccessToken ?? readCursorAccessTokenFromItemTable
-    const accessToken = readAccessToken(databasePath)
 
     const nowMs = this.options.now?.().getTime() ?? Date.now()
     if (this.lastCacheKey !== undefined) {

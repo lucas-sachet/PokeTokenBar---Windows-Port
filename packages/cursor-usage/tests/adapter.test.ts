@@ -169,3 +169,18 @@ test("adapter cache returns the snapshot within TTL without extra RPCs", async (
   await adapter.fetchSnapshot()
   assert.equal(transport.calls.length, callsAfterFirst)
 })
+
+test("injected access token does not require a state.vscdb file", async () => {
+  const transport = scriptedTransport({
+    "aiserver.v1.DashboardService/GetTeams": encodeTeam(11),
+    "aiserver.v1.DashboardService/IsOnNewPricing": encodeDashboardUserId(22),
+    "aiserver.v1.DashboardService/GetMonthlyBillingCycle": encodeBillingCycle(start, end),
+    "aiserver.v1.DashboardService/GetAggregatedUsageEvents": encodeUsage(),
+  })
+  const adapter = new WindowsCursorUsageAdapter({
+    readAccessToken: () => "fixture-access-token-not-real",
+    transport,
+  })
+  const snapshot = await adapter.fetchSnapshot()
+  assert.equal(snapshot.totalTokens, 100)
+})
