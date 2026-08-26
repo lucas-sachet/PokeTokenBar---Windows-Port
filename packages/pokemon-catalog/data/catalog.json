@@ -24,6 +24,54 @@
     }
   },
   {
+    "id": 4,
+    "name": "charmander",
+    "captureRate": 45,
+    "isLegendary": false,
+    "isMythical": false,
+    "evolutionTree": {
+      "id": 4,
+      "name": "charmander",
+      "evolvesTo": [
+        {
+          "id": 5,
+          "name": "charmeleon",
+          "evolvesTo": [
+            {
+              "id": 6,
+              "name": "charizard",
+              "evolvesTo": []
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": 7,
+    "name": "squirtle",
+    "captureRate": 45,
+    "isLegendary": false,
+    "isMythical": false,
+    "evolutionTree": {
+      "id": 7,
+      "name": "squirtle",
+      "evolvesTo": [
+        {
+          "id": 8,
+          "name": "wartortle",
+          "evolvesTo": [
+            {
+              "id": 9,
+              "name": "blastoise",
+              "evolvesTo": []
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
     "id": 10,
     "name": "caterpie",
     "captureRate": 255,
@@ -40,6 +88,54 @@
             {
               "id": 12,
               "name": "butterfree",
+              "evolvesTo": []
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": 13,
+    "name": "weedle",
+    "captureRate": 255,
+    "isLegendary": false,
+    "isMythical": false,
+    "evolutionTree": {
+      "id": 13,
+      "name": "weedle",
+      "evolvesTo": [
+        {
+          "id": 14,
+          "name": "kakuna",
+          "evolvesTo": [
+            {
+              "id": 15,
+              "name": "beedrill",
+              "evolvesTo": []
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": 16,
+    "name": "pidgey",
+    "captureRate": 255,
+    "isLegendary": false,
+    "isMythical": false,
+    "evolutionTree": {
+      "id": 16,
+      "name": "pidgey",
+      "evolvesTo": [
+        {
+          "id": 17,
+          "name": "pidgeotto",
+          "evolvesTo": [
+            {
+              "id": 18,
+              "name": "pidgeot",
               "evolvesTo": []
             }
           ]
@@ -66,6 +162,951 @@
     }
   },
   {
+    "id": 21,
+    "name": "spearow",
+    "captureRate": 255,
+    "isLegendary": false,
+    "isMythical": false,
+    "evolutionTree": {
+      "id": 21,
+      "name": "spearow",
+      "evolvesTo": [
+        {
+          "id": 22,
+          "name": "fearow",
+          "evolvesTo": []
+        }
+      ]
+    }
+  },
+  {
+    "id": 23,
+    "name": "ekans",
+    "captureRate": 255,
+    "isLegendary": false,
+    "isMythical": false,
+    "evolutionTree": {
+      "id": 23,
+      "name": "ekans",
+      "evolvesTo": [
+        {
+          "id": 24,
+          "name": "arbok",
+          "evolvesTo": []
+        }
+      ]
+    }
+  },
+  {
+    "id": 27,
+    "name": "sandshrew",
+    "captureRate": 255,
+    "isLegendary": false,
+    "isMythical": false,
+    "evolutionTree": {
+      "id": 27,
+      "name": "sandshrew",
+      "evolvesTo": [
+        {
+          "id": 28,
+          "name": "sandslash",
+          "evolvesTo": []
+        }
+      ]
+    }
+  },
+  {
+    "id": 29,
+    "name": "nidoran-f",
+    "captureRate": 235,
+    "isLegendary": false,
+    "isMythical": false,
+    "evolutionTree": {
+      "id": 29,
+      "name": "nidoran-f",
+      "evolvesTo": [
+        {
+          "id": 30,
+          "name": "nidorina",
+          "evolvesTo": [
+            {
+              "id": 31,
+              "name": "nidoqueen",
+              "evolvesTo": []
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": 32,
+    "name": "nidoran-m",
+    "captureRate": 235,
+    "isLegendary": false,
+    "isMythical": false,
+    "evolutionTree": {
+      "id": 32,
+      "name": "nidoran-m",
+      "evolvesTo": [
+        {
+          "id": 33,
+          "name": "nidorino",
+          "evolvesTo": [
+            {
+              "id": 34,
+              "name": "nidoking",
+              "evolvesTo": []
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": 37,
+    "name": "vulpix",
+    "captureRate": 190,
+    "isLegendary": false,
+    "isMythical": false,
+    "evolutionTree": {
+      "id": 37,
+      "name": "vulpix",
+      "evolvesTo": [
+        {
+          "id": 38,
+          "name": "ninetales",
+          "evolvesTo": []
+        }
+      ]
+    }
+  },
+  {
+    "id": 41,
+    "name": "zubat",
+    "captureRate": 255,
+    "isLegendary": false,
+    "isMythical": false,
+    "evolutionTree": {
+      "id": 41,
+      "name": "zubat",
+      "evolvesTo": [
+        {
+          "id": 42,
+          "name": "golbat",
+          "evolvesTo": [
+            {
+              "id": 169,
+              "name": "crobat",
+              "evolvesTo": []
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": 43,
+    "name": "oddish",
+    "captureRate": 255,
+    "isLegendary": false,
+    "isMythical": false,
+    "evolutionTree": {
+      "id": 43,
+      "name": "oddish",
+      "evolvesTo": [
+        {
+          "id": 44,
+          "name": "gloom",
+          "evolvesTo": [
+            {
+              "id": 45,
+              "name": "vileplume",
+              "evolvesTo": []
+            },
+            {
+              "id": 182,
+              "name": "bellossom",
+              "evolvesTo": []
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": 46,
+    "name": "paras",
+    "captureRate": 190,
+    "isLegendary": false,
+    "isMythical": false,
+    "evolutionTree": {
+      "id": 46,
+      "name": "paras",
+      "evolvesTo": [
+        {
+          "id": 47,
+          "name": "parasect",
+          "evolvesTo": []
+        }
+      ]
+    }
+  },
+  {
+    "id": 48,
+    "name": "venonat",
+    "captureRate": 190,
+    "isLegendary": false,
+    "isMythical": false,
+    "evolutionTree": {
+      "id": 48,
+      "name": "venonat",
+      "evolvesTo": [
+        {
+          "id": 49,
+          "name": "venomoth",
+          "evolvesTo": []
+        }
+      ]
+    }
+  },
+  {
+    "id": 50,
+    "name": "diglett",
+    "captureRate": 255,
+    "isLegendary": false,
+    "isMythical": false,
+    "evolutionTree": {
+      "id": 50,
+      "name": "diglett",
+      "evolvesTo": [
+        {
+          "id": 51,
+          "name": "dugtrio",
+          "evolvesTo": []
+        }
+      ]
+    }
+  },
+  {
+    "id": 52,
+    "name": "meowth",
+    "captureRate": 255,
+    "isLegendary": false,
+    "isMythical": false,
+    "evolutionTree": {
+      "id": 52,
+      "name": "meowth",
+      "evolvesTo": [
+        {
+          "id": 53,
+          "name": "persian",
+          "evolvesTo": []
+        }
+      ]
+    }
+  },
+  {
+    "id": 54,
+    "name": "psyduck",
+    "captureRate": 190,
+    "isLegendary": false,
+    "isMythical": false,
+    "evolutionTree": {
+      "id": 54,
+      "name": "psyduck",
+      "evolvesTo": [
+        {
+          "id": 55,
+          "name": "golduck",
+          "evolvesTo": []
+        }
+      ]
+    }
+  },
+  {
+    "id": 56,
+    "name": "mankey",
+    "captureRate": 190,
+    "isLegendary": false,
+    "isMythical": false,
+    "evolutionTree": {
+      "id": 56,
+      "name": "mankey",
+      "evolvesTo": [
+        {
+          "id": 57,
+          "name": "primeape",
+          "evolvesTo": []
+        }
+      ]
+    }
+  },
+  {
+    "id": 58,
+    "name": "growlithe",
+    "captureRate": 190,
+    "isLegendary": false,
+    "isMythical": false,
+    "evolutionTree": {
+      "id": 58,
+      "name": "growlithe",
+      "evolvesTo": [
+        {
+          "id": 59,
+          "name": "arcanine",
+          "evolvesTo": []
+        }
+      ]
+    }
+  },
+  {
+    "id": 60,
+    "name": "poliwag",
+    "captureRate": 255,
+    "isLegendary": false,
+    "isMythical": false,
+    "evolutionTree": {
+      "id": 60,
+      "name": "poliwag",
+      "evolvesTo": [
+        {
+          "id": 61,
+          "name": "poliwhirl",
+          "evolvesTo": [
+            {
+              "id": 62,
+              "name": "poliwrath",
+              "evolvesTo": []
+            },
+            {
+              "id": 186,
+              "name": "politoed",
+              "evolvesTo": []
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": 63,
+    "name": "abra",
+    "captureRate": 200,
+    "isLegendary": false,
+    "isMythical": false,
+    "evolutionTree": {
+      "id": 63,
+      "name": "abra",
+      "evolvesTo": [
+        {
+          "id": 64,
+          "name": "kadabra",
+          "evolvesTo": [
+            {
+              "id": 65,
+              "name": "alakazam",
+              "evolvesTo": []
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": 66,
+    "name": "machop",
+    "captureRate": 180,
+    "isLegendary": false,
+    "isMythical": false,
+    "evolutionTree": {
+      "id": 66,
+      "name": "machop",
+      "evolvesTo": [
+        {
+          "id": 67,
+          "name": "machoke",
+          "evolvesTo": [
+            {
+              "id": 68,
+              "name": "machamp",
+              "evolvesTo": []
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": 69,
+    "name": "bellsprout",
+    "captureRate": 255,
+    "isLegendary": false,
+    "isMythical": false,
+    "evolutionTree": {
+      "id": 69,
+      "name": "bellsprout",
+      "evolvesTo": [
+        {
+          "id": 70,
+          "name": "weepinbell",
+          "evolvesTo": [
+            {
+              "id": 71,
+              "name": "victreebel",
+              "evolvesTo": []
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": 72,
+    "name": "tentacool",
+    "captureRate": 190,
+    "isLegendary": false,
+    "isMythical": false,
+    "evolutionTree": {
+      "id": 72,
+      "name": "tentacool",
+      "evolvesTo": [
+        {
+          "id": 73,
+          "name": "tentacruel",
+          "evolvesTo": []
+        }
+      ]
+    }
+  },
+  {
+    "id": 74,
+    "name": "geodude",
+    "captureRate": 255,
+    "isLegendary": false,
+    "isMythical": false,
+    "evolutionTree": {
+      "id": 74,
+      "name": "geodude",
+      "evolvesTo": [
+        {
+          "id": 75,
+          "name": "graveler",
+          "evolvesTo": [
+            {
+              "id": 76,
+              "name": "golem",
+              "evolvesTo": []
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": 77,
+    "name": "ponyta",
+    "captureRate": 190,
+    "isLegendary": false,
+    "isMythical": false,
+    "evolutionTree": {
+      "id": 77,
+      "name": "ponyta",
+      "evolvesTo": [
+        {
+          "id": 78,
+          "name": "rapidash",
+          "evolvesTo": []
+        }
+      ]
+    }
+  },
+  {
+    "id": 79,
+    "name": "slowpoke",
+    "captureRate": 190,
+    "isLegendary": false,
+    "isMythical": false,
+    "evolutionTree": {
+      "id": 79,
+      "name": "slowpoke",
+      "evolvesTo": [
+        {
+          "id": 80,
+          "name": "slowbro",
+          "evolvesTo": []
+        },
+        {
+          "id": 199,
+          "name": "slowking",
+          "evolvesTo": []
+        }
+      ]
+    }
+  },
+  {
+    "id": 81,
+    "name": "magnemite",
+    "captureRate": 190,
+    "isLegendary": false,
+    "isMythical": false,
+    "evolutionTree": {
+      "id": 81,
+      "name": "magnemite",
+      "evolvesTo": [
+        {
+          "id": 82,
+          "name": "magneton",
+          "evolvesTo": [
+            {
+              "id": 462,
+              "name": "magnezone",
+              "evolvesTo": []
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": 83,
+    "name": "farfetchd",
+    "captureRate": 45,
+    "isLegendary": false,
+    "isMythical": false,
+    "evolutionTree": {
+      "id": 83,
+      "name": "farfetchd",
+      "evolvesTo": []
+    }
+  },
+  {
+    "id": 84,
+    "name": "doduo",
+    "captureRate": 190,
+    "isLegendary": false,
+    "isMythical": false,
+    "evolutionTree": {
+      "id": 84,
+      "name": "doduo",
+      "evolvesTo": [
+        {
+          "id": 85,
+          "name": "dodrio",
+          "evolvesTo": []
+        }
+      ]
+    }
+  },
+  {
+    "id": 86,
+    "name": "seel",
+    "captureRate": 190,
+    "isLegendary": false,
+    "isMythical": false,
+    "evolutionTree": {
+      "id": 86,
+      "name": "seel",
+      "evolvesTo": [
+        {
+          "id": 87,
+          "name": "dewgong",
+          "evolvesTo": []
+        }
+      ]
+    }
+  },
+  {
+    "id": 88,
+    "name": "grimer",
+    "captureRate": 190,
+    "isLegendary": false,
+    "isMythical": false,
+    "evolutionTree": {
+      "id": 88,
+      "name": "grimer",
+      "evolvesTo": [
+        {
+          "id": 89,
+          "name": "muk",
+          "evolvesTo": []
+        }
+      ]
+    }
+  },
+  {
+    "id": 90,
+    "name": "shellder",
+    "captureRate": 190,
+    "isLegendary": false,
+    "isMythical": false,
+    "evolutionTree": {
+      "id": 90,
+      "name": "shellder",
+      "evolvesTo": [
+        {
+          "id": 91,
+          "name": "cloyster",
+          "evolvesTo": []
+        }
+      ]
+    }
+  },
+  {
+    "id": 92,
+    "name": "gastly",
+    "captureRate": 190,
+    "isLegendary": false,
+    "isMythical": false,
+    "evolutionTree": {
+      "id": 92,
+      "name": "gastly",
+      "evolvesTo": [
+        {
+          "id": 93,
+          "name": "haunter",
+          "evolvesTo": [
+            {
+              "id": 94,
+              "name": "gengar",
+              "evolvesTo": []
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": 95,
+    "name": "onix",
+    "captureRate": 45,
+    "isLegendary": false,
+    "isMythical": false,
+    "evolutionTree": {
+      "id": 95,
+      "name": "onix",
+      "evolvesTo": [
+        {
+          "id": 208,
+          "name": "steelix",
+          "evolvesTo": []
+        }
+      ]
+    }
+  },
+  {
+    "id": 96,
+    "name": "drowzee",
+    "captureRate": 190,
+    "isLegendary": false,
+    "isMythical": false,
+    "evolutionTree": {
+      "id": 96,
+      "name": "drowzee",
+      "evolvesTo": [
+        {
+          "id": 97,
+          "name": "hypno",
+          "evolvesTo": []
+        }
+      ]
+    }
+  },
+  {
+    "id": 98,
+    "name": "krabby",
+    "captureRate": 225,
+    "isLegendary": false,
+    "isMythical": false,
+    "evolutionTree": {
+      "id": 98,
+      "name": "krabby",
+      "evolvesTo": [
+        {
+          "id": 99,
+          "name": "kingler",
+          "evolvesTo": []
+        }
+      ]
+    }
+  },
+  {
+    "id": 100,
+    "name": "voltorb",
+    "captureRate": 190,
+    "isLegendary": false,
+    "isMythical": false,
+    "evolutionTree": {
+      "id": 100,
+      "name": "voltorb",
+      "evolvesTo": [
+        {
+          "id": 101,
+          "name": "electrode",
+          "evolvesTo": []
+        }
+      ]
+    }
+  },
+  {
+    "id": 102,
+    "name": "exeggcute",
+    "captureRate": 90,
+    "isLegendary": false,
+    "isMythical": false,
+    "evolutionTree": {
+      "id": 102,
+      "name": "exeggcute",
+      "evolvesTo": [
+        {
+          "id": 103,
+          "name": "exeggutor",
+          "evolvesTo": []
+        }
+      ]
+    }
+  },
+  {
+    "id": 104,
+    "name": "cubone",
+    "captureRate": 190,
+    "isLegendary": false,
+    "isMythical": false,
+    "evolutionTree": {
+      "id": 104,
+      "name": "cubone",
+      "evolvesTo": [
+        {
+          "id": 105,
+          "name": "marowak",
+          "evolvesTo": []
+        }
+      ]
+    }
+  },
+  {
+    "id": 108,
+    "name": "lickitung",
+    "captureRate": 45,
+    "isLegendary": false,
+    "isMythical": false,
+    "evolutionTree": {
+      "id": 108,
+      "name": "lickitung",
+      "evolvesTo": [
+        {
+          "id": 463,
+          "name": "lickilicky",
+          "evolvesTo": []
+        }
+      ]
+    }
+  },
+  {
+    "id": 109,
+    "name": "koffing",
+    "captureRate": 190,
+    "isLegendary": false,
+    "isMythical": false,
+    "evolutionTree": {
+      "id": 109,
+      "name": "koffing",
+      "evolvesTo": [
+        {
+          "id": 110,
+          "name": "weezing",
+          "evolvesTo": []
+        }
+      ]
+    }
+  },
+  {
+    "id": 111,
+    "name": "rhyhorn",
+    "captureRate": 120,
+    "isLegendary": false,
+    "isMythical": false,
+    "evolutionTree": {
+      "id": 111,
+      "name": "rhyhorn",
+      "evolvesTo": [
+        {
+          "id": 112,
+          "name": "rhydon",
+          "evolvesTo": [
+            {
+              "id": 464,
+              "name": "rhyperior",
+              "evolvesTo": []
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": 114,
+    "name": "tangela",
+    "captureRate": 45,
+    "isLegendary": false,
+    "isMythical": false,
+    "evolutionTree": {
+      "id": 114,
+      "name": "tangela",
+      "evolvesTo": [
+        {
+          "id": 465,
+          "name": "tangrowth",
+          "evolvesTo": []
+        }
+      ]
+    }
+  },
+  {
+    "id": 115,
+    "name": "kangaskhan",
+    "captureRate": 45,
+    "isLegendary": false,
+    "isMythical": false,
+    "evolutionTree": {
+      "id": 115,
+      "name": "kangaskhan",
+      "evolvesTo": []
+    }
+  },
+  {
+    "id": 116,
+    "name": "horsea",
+    "captureRate": 225,
+    "isLegendary": false,
+    "isMythical": false,
+    "evolutionTree": {
+      "id": 116,
+      "name": "horsea",
+      "evolvesTo": [
+        {
+          "id": 117,
+          "name": "seadra",
+          "evolvesTo": [
+            {
+              "id": 230,
+              "name": "kingdra",
+              "evolvesTo": []
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": 118,
+    "name": "goldeen",
+    "captureRate": 225,
+    "isLegendary": false,
+    "isMythical": false,
+    "evolutionTree": {
+      "id": 118,
+      "name": "goldeen",
+      "evolvesTo": [
+        {
+          "id": 119,
+          "name": "seaking",
+          "evolvesTo": []
+        }
+      ]
+    }
+  },
+  {
+    "id": 120,
+    "name": "staryu",
+    "captureRate": 225,
+    "isLegendary": false,
+    "isMythical": false,
+    "evolutionTree": {
+      "id": 120,
+      "name": "staryu",
+      "evolvesTo": [
+        {
+          "id": 121,
+          "name": "starmie",
+          "evolvesTo": []
+        }
+      ]
+    }
+  },
+  {
+    "id": 123,
+    "name": "scyther",
+    "captureRate": 45,
+    "isLegendary": false,
+    "isMythical": false,
+    "evolutionTree": {
+      "id": 123,
+      "name": "scyther",
+      "evolvesTo": [
+        {
+          "id": 212,
+          "name": "scizor",
+          "evolvesTo": []
+        }
+      ]
+    }
+  },
+  {
+    "id": 127,
+    "name": "pinsir",
+    "captureRate": 45,
+    "isLegendary": false,
+    "isMythical": false,
+    "evolutionTree": {
+      "id": 127,
+      "name": "pinsir",
+      "evolvesTo": []
+    }
+  },
+  {
+    "id": 128,
+    "name": "tauros",
+    "captureRate": 45,
+    "isLegendary": false,
+    "isMythical": false,
+    "evolutionTree": {
+      "id": 128,
+      "name": "tauros",
+      "evolvesTo": []
+    }
+  },
+  {
+    "id": 129,
+    "name": "magikarp",
+    "captureRate": 255,
+    "isLegendary": false,
+    "isMythical": false,
+    "evolutionTree": {
+      "id": 129,
+      "name": "magikarp",
+      "evolvesTo": [
+        {
+          "id": 130,
+          "name": "gyarados",
+          "evolvesTo": []
+        }
+      ]
+    }
+  },
+  {
+    "id": 131,
+    "name": "lapras",
+    "captureRate": 45,
+    "isLegendary": false,
+    "isMythical": false,
+    "evolutionTree": {
+      "id": 131,
+      "name": "lapras",
+      "evolvesTo": []
+    }
+  },
+  {
     "id": 133,
     "name": "eevee",
     "captureRate": 45,
@@ -75,9 +1116,173 @@
       "id": 133,
       "name": "eevee",
       "evolvesTo": [
-        { "id": 134, "name": "vaporeon", "evolvesTo": [] },
-        { "id": 135, "name": "jolteon", "evolvesTo": [] },
-        { "id": 136, "name": "flareon", "evolvesTo": [] }
+        {
+          "id": 134,
+          "name": "vaporeon",
+          "evolvesTo": []
+        },
+        {
+          "id": 135,
+          "name": "jolteon",
+          "evolvesTo": []
+        },
+        {
+          "id": 136,
+          "name": "flareon",
+          "evolvesTo": []
+        },
+        {
+          "id": 196,
+          "name": "espeon",
+          "evolvesTo": []
+        },
+        {
+          "id": 197,
+          "name": "umbreon",
+          "evolvesTo": []
+        },
+        {
+          "id": 470,
+          "name": "leafeon",
+          "evolvesTo": []
+        },
+        {
+          "id": 471,
+          "name": "glaceon",
+          "evolvesTo": []
+        }
+      ]
+    }
+  },
+  {
+    "id": 137,
+    "name": "porygon",
+    "captureRate": 45,
+    "isLegendary": false,
+    "isMythical": false,
+    "evolutionTree": {
+      "id": 137,
+      "name": "porygon",
+      "evolvesTo": [
+        {
+          "id": 233,
+          "name": "porygon2",
+          "evolvesTo": [
+            {
+              "id": 474,
+              "name": "porygon-z",
+              "evolvesTo": []
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": 138,
+    "name": "omanyte",
+    "captureRate": 45,
+    "isLegendary": false,
+    "isMythical": false,
+    "evolutionTree": {
+      "id": 138,
+      "name": "omanyte",
+      "evolvesTo": [
+        {
+          "id": 139,
+          "name": "omastar",
+          "evolvesTo": []
+        }
+      ]
+    }
+  },
+  {
+    "id": 140,
+    "name": "kabuto",
+    "captureRate": 45,
+    "isLegendary": false,
+    "isMythical": false,
+    "evolutionTree": {
+      "id": 140,
+      "name": "kabuto",
+      "evolvesTo": [
+        {
+          "id": 141,
+          "name": "kabutops",
+          "evolvesTo": []
+        }
+      ]
+    }
+  },
+  {
+    "id": 142,
+    "name": "aerodactyl",
+    "captureRate": 45,
+    "isLegendary": false,
+    "isMythical": false,
+    "evolutionTree": {
+      "id": 142,
+      "name": "aerodactyl",
+      "evolvesTo": []
+    }
+  },
+  {
+    "id": 144,
+    "name": "articuno",
+    "captureRate": 3,
+    "isLegendary": true,
+    "isMythical": false,
+    "evolutionTree": {
+      "id": 144,
+      "name": "articuno",
+      "evolvesTo": []
+    }
+  },
+  {
+    "id": 145,
+    "name": "zapdos",
+    "captureRate": 3,
+    "isLegendary": true,
+    "isMythical": false,
+    "evolutionTree": {
+      "id": 145,
+      "name": "zapdos",
+      "evolvesTo": []
+    }
+  },
+  {
+    "id": 146,
+    "name": "moltres",
+    "captureRate": 3,
+    "isLegendary": true,
+    "isMythical": false,
+    "evolutionTree": {
+      "id": 146,
+      "name": "moltres",
+      "evolvesTo": []
+    }
+  },
+  {
+    "id": 147,
+    "name": "dratini",
+    "captureRate": 45,
+    "isLegendary": false,
+    "isMythical": false,
+    "evolutionTree": {
+      "id": 147,
+      "name": "dratini",
+      "evolvesTo": [
+        {
+          "id": 148,
+          "name": "dragonair",
+          "evolvesTo": [
+            {
+              "id": 149,
+              "name": "dragonite",
+              "evolvesTo": []
+            }
+          ]
+        }
       ]
     }
   },
@@ -94,6 +1299,450 @@
     }
   },
   {
+    "id": 151,
+    "name": "mew",
+    "captureRate": 45,
+    "isLegendary": false,
+    "isMythical": true,
+    "evolutionTree": {
+      "id": 151,
+      "name": "mew",
+      "evolvesTo": []
+    }
+  },
+  {
+    "id": 152,
+    "name": "chikorita",
+    "captureRate": 45,
+    "isLegendary": false,
+    "isMythical": false,
+    "evolutionTree": {
+      "id": 152,
+      "name": "chikorita",
+      "evolvesTo": [
+        {
+          "id": 153,
+          "name": "bayleef",
+          "evolvesTo": [
+            {
+              "id": 154,
+              "name": "meganium",
+              "evolvesTo": []
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": 155,
+    "name": "cyndaquil",
+    "captureRate": 45,
+    "isLegendary": false,
+    "isMythical": false,
+    "evolutionTree": {
+      "id": 155,
+      "name": "cyndaquil",
+      "evolvesTo": [
+        {
+          "id": 156,
+          "name": "quilava",
+          "evolvesTo": [
+            {
+              "id": 157,
+              "name": "typhlosion",
+              "evolvesTo": []
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": 158,
+    "name": "totodile",
+    "captureRate": 45,
+    "isLegendary": false,
+    "isMythical": false,
+    "evolutionTree": {
+      "id": 158,
+      "name": "totodile",
+      "evolvesTo": [
+        {
+          "id": 159,
+          "name": "croconaw",
+          "evolvesTo": [
+            {
+              "id": 160,
+              "name": "feraligatr",
+              "evolvesTo": []
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": 161,
+    "name": "sentret",
+    "captureRate": 255,
+    "isLegendary": false,
+    "isMythical": false,
+    "evolutionTree": {
+      "id": 161,
+      "name": "sentret",
+      "evolvesTo": [
+        {
+          "id": 162,
+          "name": "furret",
+          "evolvesTo": []
+        }
+      ]
+    }
+  },
+  {
+    "id": 163,
+    "name": "hoothoot",
+    "captureRate": 255,
+    "isLegendary": false,
+    "isMythical": false,
+    "evolutionTree": {
+      "id": 163,
+      "name": "hoothoot",
+      "evolvesTo": [
+        {
+          "id": 164,
+          "name": "noctowl",
+          "evolvesTo": []
+        }
+      ]
+    }
+  },
+  {
+    "id": 165,
+    "name": "ledyba",
+    "captureRate": 255,
+    "isLegendary": false,
+    "isMythical": false,
+    "evolutionTree": {
+      "id": 165,
+      "name": "ledyba",
+      "evolvesTo": [
+        {
+          "id": 166,
+          "name": "ledian",
+          "evolvesTo": []
+        }
+      ]
+    }
+  },
+  {
+    "id": 167,
+    "name": "spinarak",
+    "captureRate": 255,
+    "isLegendary": false,
+    "isMythical": false,
+    "evolutionTree": {
+      "id": 167,
+      "name": "spinarak",
+      "evolvesTo": [
+        {
+          "id": 168,
+          "name": "ariados",
+          "evolvesTo": []
+        }
+      ]
+    }
+  },
+  {
+    "id": 170,
+    "name": "chinchou",
+    "captureRate": 190,
+    "isLegendary": false,
+    "isMythical": false,
+    "evolutionTree": {
+      "id": 170,
+      "name": "chinchou",
+      "evolvesTo": [
+        {
+          "id": 171,
+          "name": "lanturn",
+          "evolvesTo": []
+        }
+      ]
+    }
+  },
+  {
+    "id": 172,
+    "name": "pichu",
+    "captureRate": 190,
+    "isLegendary": false,
+    "isMythical": false,
+    "evolutionTree": {
+      "id": 172,
+      "name": "pichu",
+      "evolvesTo": [
+        {
+          "id": 25,
+          "name": "pikachu",
+          "evolvesTo": [
+            {
+              "id": 26,
+              "name": "raichu",
+              "evolvesTo": []
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": 173,
+    "name": "cleffa",
+    "captureRate": 150,
+    "isLegendary": false,
+    "isMythical": false,
+    "evolutionTree": {
+      "id": 173,
+      "name": "cleffa",
+      "evolvesTo": [
+        {
+          "id": 35,
+          "name": "clefairy",
+          "evolvesTo": [
+            {
+              "id": 36,
+              "name": "clefable",
+              "evolvesTo": []
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": 174,
+    "name": "igglybuff",
+    "captureRate": 170,
+    "isLegendary": false,
+    "isMythical": false,
+    "evolutionTree": {
+      "id": 174,
+      "name": "igglybuff",
+      "evolvesTo": [
+        {
+          "id": 39,
+          "name": "jigglypuff",
+          "evolvesTo": [
+            {
+              "id": 40,
+              "name": "wigglytuff",
+              "evolvesTo": []
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": 175,
+    "name": "togepi",
+    "captureRate": 190,
+    "isLegendary": false,
+    "isMythical": false,
+    "evolutionTree": {
+      "id": 175,
+      "name": "togepi",
+      "evolvesTo": [
+        {
+          "id": 176,
+          "name": "togetic",
+          "evolvesTo": [
+            {
+              "id": 468,
+              "name": "togekiss",
+              "evolvesTo": []
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": 177,
+    "name": "natu",
+    "captureRate": 190,
+    "isLegendary": false,
+    "isMythical": false,
+    "evolutionTree": {
+      "id": 177,
+      "name": "natu",
+      "evolvesTo": [
+        {
+          "id": 178,
+          "name": "xatu",
+          "evolvesTo": []
+        }
+      ]
+    }
+  },
+  {
+    "id": 179,
+    "name": "mareep",
+    "captureRate": 235,
+    "isLegendary": false,
+    "isMythical": false,
+    "evolutionTree": {
+      "id": 179,
+      "name": "mareep",
+      "evolvesTo": [
+        {
+          "id": 180,
+          "name": "flaaffy",
+          "evolvesTo": [
+            {
+              "id": 181,
+              "name": "ampharos",
+              "evolvesTo": []
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": 187,
+    "name": "hoppip",
+    "captureRate": 255,
+    "isLegendary": false,
+    "isMythical": false,
+    "evolutionTree": {
+      "id": 187,
+      "name": "hoppip",
+      "evolvesTo": [
+        {
+          "id": 188,
+          "name": "skiploom",
+          "evolvesTo": [
+            {
+              "id": 189,
+              "name": "jumpluff",
+              "evolvesTo": []
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": 190,
+    "name": "aipom",
+    "captureRate": 45,
+    "isLegendary": false,
+    "isMythical": false,
+    "evolutionTree": {
+      "id": 190,
+      "name": "aipom",
+      "evolvesTo": [
+        {
+          "id": 424,
+          "name": "ambipom",
+          "evolvesTo": []
+        }
+      ]
+    }
+  },
+  {
+    "id": 191,
+    "name": "sunkern",
+    "captureRate": 235,
+    "isLegendary": false,
+    "isMythical": false,
+    "evolutionTree": {
+      "id": 191,
+      "name": "sunkern",
+      "evolvesTo": [
+        {
+          "id": 192,
+          "name": "sunflora",
+          "evolvesTo": []
+        }
+      ]
+    }
+  },
+  {
+    "id": 193,
+    "name": "yanma",
+    "captureRate": 75,
+    "isLegendary": false,
+    "isMythical": false,
+    "evolutionTree": {
+      "id": 193,
+      "name": "yanma",
+      "evolvesTo": [
+        {
+          "id": 469,
+          "name": "yanmega",
+          "evolvesTo": []
+        }
+      ]
+    }
+  },
+  {
+    "id": 194,
+    "name": "wooper",
+    "captureRate": 255,
+    "isLegendary": false,
+    "isMythical": false,
+    "evolutionTree": {
+      "id": 194,
+      "name": "wooper",
+      "evolvesTo": [
+        {
+          "id": 195,
+          "name": "quagsire",
+          "evolvesTo": []
+        }
+      ]
+    }
+  },
+  {
+    "id": 198,
+    "name": "murkrow",
+    "captureRate": 30,
+    "isLegendary": false,
+    "isMythical": false,
+    "evolutionTree": {
+      "id": 198,
+      "name": "murkrow",
+      "evolvesTo": [
+        {
+          "id": 430,
+          "name": "honchkrow",
+          "evolvesTo": []
+        }
+      ]
+    }
+  },
+  {
+    "id": 200,
+    "name": "misdreavus",
+    "captureRate": 45,
+    "isLegendary": false,
+    "isMythical": false,
+    "evolutionTree": {
+      "id": 200,
+      "name": "misdreavus",
+      "evolvesTo": [
+        {
+          "id": 429,
+          "name": "mismagius",
+          "evolvesTo": []
+        }
+      ]
+    }
+  },
+  {
     "id": 201,
     "name": "unown",
     "captureRate": 225,
@@ -103,6 +1752,622 @@
       "id": 201,
       "name": "unown",
       "evolvesTo": []
+    }
+  },
+  {
+    "id": 203,
+    "name": "girafarig",
+    "captureRate": 60,
+    "isLegendary": false,
+    "isMythical": false,
+    "evolutionTree": {
+      "id": 203,
+      "name": "girafarig",
+      "evolvesTo": []
+    }
+  },
+  {
+    "id": 204,
+    "name": "pineco",
+    "captureRate": 190,
+    "isLegendary": false,
+    "isMythical": false,
+    "evolutionTree": {
+      "id": 204,
+      "name": "pineco",
+      "evolvesTo": [
+        {
+          "id": 205,
+          "name": "forretress",
+          "evolvesTo": []
+        }
+      ]
+    }
+  },
+  {
+    "id": 206,
+    "name": "dunsparce",
+    "captureRate": 190,
+    "isLegendary": false,
+    "isMythical": false,
+    "evolutionTree": {
+      "id": 206,
+      "name": "dunsparce",
+      "evolvesTo": []
+    }
+  },
+  {
+    "id": 207,
+    "name": "gligar",
+    "captureRate": 60,
+    "isLegendary": false,
+    "isMythical": false,
+    "evolutionTree": {
+      "id": 207,
+      "name": "gligar",
+      "evolvesTo": [
+        {
+          "id": 472,
+          "name": "gliscor",
+          "evolvesTo": []
+        }
+      ]
+    }
+  },
+  {
+    "id": 209,
+    "name": "snubbull",
+    "captureRate": 190,
+    "isLegendary": false,
+    "isMythical": false,
+    "evolutionTree": {
+      "id": 209,
+      "name": "snubbull",
+      "evolvesTo": [
+        {
+          "id": 210,
+          "name": "granbull",
+          "evolvesTo": []
+        }
+      ]
+    }
+  },
+  {
+    "id": 211,
+    "name": "qwilfish",
+    "captureRate": 45,
+    "isLegendary": false,
+    "isMythical": false,
+    "evolutionTree": {
+      "id": 211,
+      "name": "qwilfish",
+      "evolvesTo": []
+    }
+  },
+  {
+    "id": 213,
+    "name": "shuckle",
+    "captureRate": 190,
+    "isLegendary": false,
+    "isMythical": false,
+    "evolutionTree": {
+      "id": 213,
+      "name": "shuckle",
+      "evolvesTo": []
+    }
+  },
+  {
+    "id": 214,
+    "name": "heracross",
+    "captureRate": 45,
+    "isLegendary": false,
+    "isMythical": false,
+    "evolutionTree": {
+      "id": 214,
+      "name": "heracross",
+      "evolvesTo": []
+    }
+  },
+  {
+    "id": 215,
+    "name": "sneasel",
+    "captureRate": 60,
+    "isLegendary": false,
+    "isMythical": false,
+    "evolutionTree": {
+      "id": 215,
+      "name": "sneasel",
+      "evolvesTo": [
+        {
+          "id": 461,
+          "name": "weavile",
+          "evolvesTo": []
+        }
+      ]
+    }
+  },
+  {
+    "id": 216,
+    "name": "teddiursa",
+    "captureRate": 120,
+    "isLegendary": false,
+    "isMythical": false,
+    "evolutionTree": {
+      "id": 216,
+      "name": "teddiursa",
+      "evolvesTo": [
+        {
+          "id": 217,
+          "name": "ursaring",
+          "evolvesTo": []
+        }
+      ]
+    }
+  },
+  {
+    "id": 218,
+    "name": "slugma",
+    "captureRate": 190,
+    "isLegendary": false,
+    "isMythical": false,
+    "evolutionTree": {
+      "id": 218,
+      "name": "slugma",
+      "evolvesTo": [
+        {
+          "id": 219,
+          "name": "magcargo",
+          "evolvesTo": []
+        }
+      ]
+    }
+  },
+  {
+    "id": 220,
+    "name": "swinub",
+    "captureRate": 225,
+    "isLegendary": false,
+    "isMythical": false,
+    "evolutionTree": {
+      "id": 220,
+      "name": "swinub",
+      "evolvesTo": [
+        {
+          "id": 221,
+          "name": "piloswine",
+          "evolvesTo": [
+            {
+              "id": 473,
+              "name": "mamoswine",
+              "evolvesTo": []
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": 222,
+    "name": "corsola",
+    "captureRate": 60,
+    "isLegendary": false,
+    "isMythical": false,
+    "evolutionTree": {
+      "id": 222,
+      "name": "corsola",
+      "evolvesTo": []
+    }
+  },
+  {
+    "id": 223,
+    "name": "remoraid",
+    "captureRate": 190,
+    "isLegendary": false,
+    "isMythical": false,
+    "evolutionTree": {
+      "id": 223,
+      "name": "remoraid",
+      "evolvesTo": [
+        {
+          "id": 224,
+          "name": "octillery",
+          "evolvesTo": []
+        }
+      ]
+    }
+  },
+  {
+    "id": 225,
+    "name": "delibird",
+    "captureRate": 45,
+    "isLegendary": false,
+    "isMythical": false,
+    "evolutionTree": {
+      "id": 225,
+      "name": "delibird",
+      "evolvesTo": []
+    }
+  },
+  {
+    "id": 227,
+    "name": "skarmory",
+    "captureRate": 25,
+    "isLegendary": false,
+    "isMythical": false,
+    "evolutionTree": {
+      "id": 227,
+      "name": "skarmory",
+      "evolvesTo": []
+    }
+  },
+  {
+    "id": 228,
+    "name": "houndour",
+    "captureRate": 120,
+    "isLegendary": false,
+    "isMythical": false,
+    "evolutionTree": {
+      "id": 228,
+      "name": "houndour",
+      "evolvesTo": [
+        {
+          "id": 229,
+          "name": "houndoom",
+          "evolvesTo": []
+        }
+      ]
+    }
+  },
+  {
+    "id": 231,
+    "name": "phanpy",
+    "captureRate": 120,
+    "isLegendary": false,
+    "isMythical": false,
+    "evolutionTree": {
+      "id": 231,
+      "name": "phanpy",
+      "evolvesTo": [
+        {
+          "id": 232,
+          "name": "donphan",
+          "evolvesTo": []
+        }
+      ]
+    }
+  },
+  {
+    "id": 234,
+    "name": "stantler",
+    "captureRate": 45,
+    "isLegendary": false,
+    "isMythical": false,
+    "evolutionTree": {
+      "id": 234,
+      "name": "stantler",
+      "evolvesTo": []
+    }
+  },
+  {
+    "id": 235,
+    "name": "smeargle",
+    "captureRate": 45,
+    "isLegendary": false,
+    "isMythical": false,
+    "evolutionTree": {
+      "id": 235,
+      "name": "smeargle",
+      "evolvesTo": []
+    }
+  },
+  {
+    "id": 236,
+    "name": "tyrogue",
+    "captureRate": 75,
+    "isLegendary": false,
+    "isMythical": false,
+    "evolutionTree": {
+      "id": 236,
+      "name": "tyrogue",
+      "evolvesTo": [
+        {
+          "id": 106,
+          "name": "hitmonlee",
+          "evolvesTo": []
+        },
+        {
+          "id": 107,
+          "name": "hitmonchan",
+          "evolvesTo": []
+        },
+        {
+          "id": 237,
+          "name": "hitmontop",
+          "evolvesTo": []
+        }
+      ]
+    }
+  },
+  {
+    "id": 238,
+    "name": "smoochum",
+    "captureRate": 45,
+    "isLegendary": false,
+    "isMythical": false,
+    "evolutionTree": {
+      "id": 238,
+      "name": "smoochum",
+      "evolvesTo": [
+        {
+          "id": 124,
+          "name": "jynx",
+          "evolvesTo": []
+        }
+      ]
+    }
+  },
+  {
+    "id": 239,
+    "name": "elekid",
+    "captureRate": 45,
+    "isLegendary": false,
+    "isMythical": false,
+    "evolutionTree": {
+      "id": 239,
+      "name": "elekid",
+      "evolvesTo": [
+        {
+          "id": 125,
+          "name": "electabuzz",
+          "evolvesTo": [
+            {
+              "id": 466,
+              "name": "electivire",
+              "evolvesTo": []
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": 240,
+    "name": "magby",
+    "captureRate": 45,
+    "isLegendary": false,
+    "isMythical": false,
+    "evolutionTree": {
+      "id": 240,
+      "name": "magby",
+      "evolvesTo": [
+        {
+          "id": 126,
+          "name": "magmar",
+          "evolvesTo": [
+            {
+              "id": 467,
+              "name": "magmortar",
+              "evolvesTo": []
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": 241,
+    "name": "miltank",
+    "captureRate": 45,
+    "isLegendary": false,
+    "isMythical": false,
+    "evolutionTree": {
+      "id": 241,
+      "name": "miltank",
+      "evolvesTo": []
+    }
+  },
+  {
+    "id": 243,
+    "name": "raikou",
+    "captureRate": 3,
+    "isLegendary": true,
+    "isMythical": false,
+    "evolutionTree": {
+      "id": 243,
+      "name": "raikou",
+      "evolvesTo": []
+    }
+  },
+  {
+    "id": 244,
+    "name": "entei",
+    "captureRate": 3,
+    "isLegendary": true,
+    "isMythical": false,
+    "evolutionTree": {
+      "id": 244,
+      "name": "entei",
+      "evolvesTo": []
+    }
+  },
+  {
+    "id": 245,
+    "name": "suicune",
+    "captureRate": 3,
+    "isLegendary": true,
+    "isMythical": false,
+    "evolutionTree": {
+      "id": 245,
+      "name": "suicune",
+      "evolvesTo": []
+    }
+  },
+  {
+    "id": 246,
+    "name": "larvitar",
+    "captureRate": 45,
+    "isLegendary": false,
+    "isMythical": false,
+    "evolutionTree": {
+      "id": 246,
+      "name": "larvitar",
+      "evolvesTo": [
+        {
+          "id": 247,
+          "name": "pupitar",
+          "evolvesTo": [
+            {
+              "id": 248,
+              "name": "tyranitar",
+              "evolvesTo": []
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": 249,
+    "name": "lugia",
+    "captureRate": 3,
+    "isLegendary": true,
+    "isMythical": false,
+    "evolutionTree": {
+      "id": 249,
+      "name": "lugia",
+      "evolvesTo": []
+    }
+  },
+  {
+    "id": 250,
+    "name": "ho-oh",
+    "captureRate": 3,
+    "isLegendary": true,
+    "isMythical": false,
+    "evolutionTree": {
+      "id": 250,
+      "name": "ho-oh",
+      "evolvesTo": []
+    }
+  },
+  {
+    "id": 251,
+    "name": "celebi",
+    "captureRate": 45,
+    "isLegendary": false,
+    "isMythical": true,
+    "evolutionTree": {
+      "id": 251,
+      "name": "celebi",
+      "evolvesTo": []
+    }
+  },
+  {
+    "id": 252,
+    "name": "treecko",
+    "captureRate": 45,
+    "isLegendary": false,
+    "isMythical": false,
+    "evolutionTree": {
+      "id": 252,
+      "name": "treecko",
+      "evolvesTo": [
+        {
+          "id": 253,
+          "name": "grovyle",
+          "evolvesTo": [
+            {
+              "id": 254,
+              "name": "sceptile",
+              "evolvesTo": []
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": 255,
+    "name": "torchic",
+    "captureRate": 45,
+    "isLegendary": false,
+    "isMythical": false,
+    "evolutionTree": {
+      "id": 255,
+      "name": "torchic",
+      "evolvesTo": [
+        {
+          "id": 256,
+          "name": "combusken",
+          "evolvesTo": [
+            {
+              "id": 257,
+              "name": "blaziken",
+              "evolvesTo": []
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": 258,
+    "name": "mudkip",
+    "captureRate": 45,
+    "isLegendary": false,
+    "isMythical": false,
+    "evolutionTree": {
+      "id": 258,
+      "name": "mudkip",
+      "evolvesTo": [
+        {
+          "id": 259,
+          "name": "marshtomp",
+          "evolvesTo": [
+            {
+              "id": 260,
+              "name": "swampert",
+              "evolvesTo": []
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": 261,
+    "name": "poochyena",
+    "captureRate": 255,
+    "isLegendary": false,
+    "isMythical": false,
+    "evolutionTree": {
+      "id": 261,
+      "name": "poochyena",
+      "evolvesTo": [
+        {
+          "id": 262,
+          "name": "mightyena",
+          "evolvesTo": []
+        }
+      ]
+    }
+  },
+  {
+    "id": 263,
+    "name": "zigzagoon",
+    "captureRate": 255,
+    "isLegendary": false,
+    "isMythical": false,
+    "evolutionTree": {
+      "id": 263,
+      "name": "zigzagoon",
+      "evolvesTo": [
+        {
+          "id": 264,
+          "name": "linoone",
+          "evolvesTo": []
+        }
+      ]
     }
   },
   {
@@ -138,6 +2403,3439 @@
           ]
         }
       ]
+    }
+  },
+  {
+    "id": 270,
+    "name": "lotad",
+    "captureRate": 255,
+    "isLegendary": false,
+    "isMythical": false,
+    "evolutionTree": {
+      "id": 270,
+      "name": "lotad",
+      "evolvesTo": [
+        {
+          "id": 271,
+          "name": "lombre",
+          "evolvesTo": [
+            {
+              "id": 272,
+              "name": "ludicolo",
+              "evolvesTo": []
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": 273,
+    "name": "seedot",
+    "captureRate": 255,
+    "isLegendary": false,
+    "isMythical": false,
+    "evolutionTree": {
+      "id": 273,
+      "name": "seedot",
+      "evolvesTo": [
+        {
+          "id": 274,
+          "name": "nuzleaf",
+          "evolvesTo": [
+            {
+              "id": 275,
+              "name": "shiftry",
+              "evolvesTo": []
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": 276,
+    "name": "taillow",
+    "captureRate": 200,
+    "isLegendary": false,
+    "isMythical": false,
+    "evolutionTree": {
+      "id": 276,
+      "name": "taillow",
+      "evolvesTo": [
+        {
+          "id": 277,
+          "name": "swellow",
+          "evolvesTo": []
+        }
+      ]
+    }
+  },
+  {
+    "id": 278,
+    "name": "wingull",
+    "captureRate": 190,
+    "isLegendary": false,
+    "isMythical": false,
+    "evolutionTree": {
+      "id": 278,
+      "name": "wingull",
+      "evolvesTo": [
+        {
+          "id": 279,
+          "name": "pelipper",
+          "evolvesTo": []
+        }
+      ]
+    }
+  },
+  {
+    "id": 280,
+    "name": "ralts",
+    "captureRate": 235,
+    "isLegendary": false,
+    "isMythical": false,
+    "evolutionTree": {
+      "id": 280,
+      "name": "ralts",
+      "evolvesTo": [
+        {
+          "id": 281,
+          "name": "kirlia",
+          "evolvesTo": [
+            {
+              "id": 282,
+              "name": "gardevoir",
+              "evolvesTo": []
+            },
+            {
+              "id": 475,
+              "name": "gallade",
+              "evolvesTo": []
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": 283,
+    "name": "surskit",
+    "captureRate": 200,
+    "isLegendary": false,
+    "isMythical": false,
+    "evolutionTree": {
+      "id": 283,
+      "name": "surskit",
+      "evolvesTo": [
+        {
+          "id": 284,
+          "name": "masquerain",
+          "evolvesTo": []
+        }
+      ]
+    }
+  },
+  {
+    "id": 285,
+    "name": "shroomish",
+    "captureRate": 255,
+    "isLegendary": false,
+    "isMythical": false,
+    "evolutionTree": {
+      "id": 285,
+      "name": "shroomish",
+      "evolvesTo": [
+        {
+          "id": 286,
+          "name": "breloom",
+          "evolvesTo": []
+        }
+      ]
+    }
+  },
+  {
+    "id": 287,
+    "name": "slakoth",
+    "captureRate": 255,
+    "isLegendary": false,
+    "isMythical": false,
+    "evolutionTree": {
+      "id": 287,
+      "name": "slakoth",
+      "evolvesTo": [
+        {
+          "id": 288,
+          "name": "vigoroth",
+          "evolvesTo": [
+            {
+              "id": 289,
+              "name": "slaking",
+              "evolvesTo": []
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": 290,
+    "name": "nincada",
+    "captureRate": 255,
+    "isLegendary": false,
+    "isMythical": false,
+    "evolutionTree": {
+      "id": 290,
+      "name": "nincada",
+      "evolvesTo": [
+        {
+          "id": 291,
+          "name": "ninjask",
+          "evolvesTo": []
+        },
+        {
+          "id": 292,
+          "name": "shedinja",
+          "evolvesTo": []
+        }
+      ]
+    }
+  },
+  {
+    "id": 293,
+    "name": "whismur",
+    "captureRate": 190,
+    "isLegendary": false,
+    "isMythical": false,
+    "evolutionTree": {
+      "id": 293,
+      "name": "whismur",
+      "evolvesTo": [
+        {
+          "id": 294,
+          "name": "loudred",
+          "evolvesTo": [
+            {
+              "id": 295,
+              "name": "exploud",
+              "evolvesTo": []
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": 296,
+    "name": "makuhita",
+    "captureRate": 180,
+    "isLegendary": false,
+    "isMythical": false,
+    "evolutionTree": {
+      "id": 296,
+      "name": "makuhita",
+      "evolvesTo": [
+        {
+          "id": 297,
+          "name": "hariyama",
+          "evolvesTo": []
+        }
+      ]
+    }
+  },
+  {
+    "id": 298,
+    "name": "azurill",
+    "captureRate": 150,
+    "isLegendary": false,
+    "isMythical": false,
+    "evolutionTree": {
+      "id": 298,
+      "name": "azurill",
+      "evolvesTo": [
+        {
+          "id": 183,
+          "name": "marill",
+          "evolvesTo": [
+            {
+              "id": 184,
+              "name": "azumarill",
+              "evolvesTo": []
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": 299,
+    "name": "nosepass",
+    "captureRate": 255,
+    "isLegendary": false,
+    "isMythical": false,
+    "evolutionTree": {
+      "id": 299,
+      "name": "nosepass",
+      "evolvesTo": [
+        {
+          "id": 476,
+          "name": "probopass",
+          "evolvesTo": []
+        }
+      ]
+    }
+  },
+  {
+    "id": 300,
+    "name": "skitty",
+    "captureRate": 255,
+    "isLegendary": false,
+    "isMythical": false,
+    "evolutionTree": {
+      "id": 300,
+      "name": "skitty",
+      "evolvesTo": [
+        {
+          "id": 301,
+          "name": "delcatty",
+          "evolvesTo": []
+        }
+      ]
+    }
+  },
+  {
+    "id": 302,
+    "name": "sableye",
+    "captureRate": 45,
+    "isLegendary": false,
+    "isMythical": false,
+    "evolutionTree": {
+      "id": 302,
+      "name": "sableye",
+      "evolvesTo": []
+    }
+  },
+  {
+    "id": 303,
+    "name": "mawile",
+    "captureRate": 45,
+    "isLegendary": false,
+    "isMythical": false,
+    "evolutionTree": {
+      "id": 303,
+      "name": "mawile",
+      "evolvesTo": []
+    }
+  },
+  {
+    "id": 304,
+    "name": "aron",
+    "captureRate": 180,
+    "isLegendary": false,
+    "isMythical": false,
+    "evolutionTree": {
+      "id": 304,
+      "name": "aron",
+      "evolvesTo": [
+        {
+          "id": 305,
+          "name": "lairon",
+          "evolvesTo": [
+            {
+              "id": 306,
+              "name": "aggron",
+              "evolvesTo": []
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": 307,
+    "name": "meditite",
+    "captureRate": 180,
+    "isLegendary": false,
+    "isMythical": false,
+    "evolutionTree": {
+      "id": 307,
+      "name": "meditite",
+      "evolvesTo": [
+        {
+          "id": 308,
+          "name": "medicham",
+          "evolvesTo": []
+        }
+      ]
+    }
+  },
+  {
+    "id": 309,
+    "name": "electrike",
+    "captureRate": 120,
+    "isLegendary": false,
+    "isMythical": false,
+    "evolutionTree": {
+      "id": 309,
+      "name": "electrike",
+      "evolvesTo": [
+        {
+          "id": 310,
+          "name": "manectric",
+          "evolvesTo": []
+        }
+      ]
+    }
+  },
+  {
+    "id": 311,
+    "name": "plusle",
+    "captureRate": 200,
+    "isLegendary": false,
+    "isMythical": false,
+    "evolutionTree": {
+      "id": 311,
+      "name": "plusle",
+      "evolvesTo": []
+    }
+  },
+  {
+    "id": 312,
+    "name": "minun",
+    "captureRate": 200,
+    "isLegendary": false,
+    "isMythical": false,
+    "evolutionTree": {
+      "id": 312,
+      "name": "minun",
+      "evolvesTo": []
+    }
+  },
+  {
+    "id": 313,
+    "name": "volbeat",
+    "captureRate": 150,
+    "isLegendary": false,
+    "isMythical": false,
+    "evolutionTree": {
+      "id": 313,
+      "name": "volbeat",
+      "evolvesTo": []
+    }
+  },
+  {
+    "id": 314,
+    "name": "illumise",
+    "captureRate": 150,
+    "isLegendary": false,
+    "isMythical": false,
+    "evolutionTree": {
+      "id": 314,
+      "name": "illumise",
+      "evolvesTo": []
+    }
+  },
+  {
+    "id": 316,
+    "name": "gulpin",
+    "captureRate": 225,
+    "isLegendary": false,
+    "isMythical": false,
+    "evolutionTree": {
+      "id": 316,
+      "name": "gulpin",
+      "evolvesTo": [
+        {
+          "id": 317,
+          "name": "swalot",
+          "evolvesTo": []
+        }
+      ]
+    }
+  },
+  {
+    "id": 318,
+    "name": "carvanha",
+    "captureRate": 225,
+    "isLegendary": false,
+    "isMythical": false,
+    "evolutionTree": {
+      "id": 318,
+      "name": "carvanha",
+      "evolvesTo": [
+        {
+          "id": 319,
+          "name": "sharpedo",
+          "evolvesTo": []
+        }
+      ]
+    }
+  },
+  {
+    "id": 320,
+    "name": "wailmer",
+    "captureRate": 125,
+    "isLegendary": false,
+    "isMythical": false,
+    "evolutionTree": {
+      "id": 320,
+      "name": "wailmer",
+      "evolvesTo": [
+        {
+          "id": 321,
+          "name": "wailord",
+          "evolvesTo": []
+        }
+      ]
+    }
+  },
+  {
+    "id": 322,
+    "name": "numel",
+    "captureRate": 255,
+    "isLegendary": false,
+    "isMythical": false,
+    "evolutionTree": {
+      "id": 322,
+      "name": "numel",
+      "evolvesTo": [
+        {
+          "id": 323,
+          "name": "camerupt",
+          "evolvesTo": []
+        }
+      ]
+    }
+  },
+  {
+    "id": 324,
+    "name": "torkoal",
+    "captureRate": 90,
+    "isLegendary": false,
+    "isMythical": false,
+    "evolutionTree": {
+      "id": 324,
+      "name": "torkoal",
+      "evolvesTo": []
+    }
+  },
+  {
+    "id": 325,
+    "name": "spoink",
+    "captureRate": 255,
+    "isLegendary": false,
+    "isMythical": false,
+    "evolutionTree": {
+      "id": 325,
+      "name": "spoink",
+      "evolvesTo": [
+        {
+          "id": 326,
+          "name": "grumpig",
+          "evolvesTo": []
+        }
+      ]
+    }
+  },
+  {
+    "id": 327,
+    "name": "spinda",
+    "captureRate": 255,
+    "isLegendary": false,
+    "isMythical": false,
+    "evolutionTree": {
+      "id": 327,
+      "name": "spinda",
+      "evolvesTo": []
+    }
+  },
+  {
+    "id": 328,
+    "name": "trapinch",
+    "captureRate": 255,
+    "isLegendary": false,
+    "isMythical": false,
+    "evolutionTree": {
+      "id": 328,
+      "name": "trapinch",
+      "evolvesTo": [
+        {
+          "id": 329,
+          "name": "vibrava",
+          "evolvesTo": [
+            {
+              "id": 330,
+              "name": "flygon",
+              "evolvesTo": []
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": 331,
+    "name": "cacnea",
+    "captureRate": 190,
+    "isLegendary": false,
+    "isMythical": false,
+    "evolutionTree": {
+      "id": 331,
+      "name": "cacnea",
+      "evolvesTo": [
+        {
+          "id": 332,
+          "name": "cacturne",
+          "evolvesTo": []
+        }
+      ]
+    }
+  },
+  {
+    "id": 333,
+    "name": "swablu",
+    "captureRate": 255,
+    "isLegendary": false,
+    "isMythical": false,
+    "evolutionTree": {
+      "id": 333,
+      "name": "swablu",
+      "evolvesTo": [
+        {
+          "id": 334,
+          "name": "altaria",
+          "evolvesTo": []
+        }
+      ]
+    }
+  },
+  {
+    "id": 335,
+    "name": "zangoose",
+    "captureRate": 90,
+    "isLegendary": false,
+    "isMythical": false,
+    "evolutionTree": {
+      "id": 335,
+      "name": "zangoose",
+      "evolvesTo": []
+    }
+  },
+  {
+    "id": 336,
+    "name": "seviper",
+    "captureRate": 90,
+    "isLegendary": false,
+    "isMythical": false,
+    "evolutionTree": {
+      "id": 336,
+      "name": "seviper",
+      "evolvesTo": []
+    }
+  },
+  {
+    "id": 337,
+    "name": "lunatone",
+    "captureRate": 45,
+    "isLegendary": false,
+    "isMythical": false,
+    "evolutionTree": {
+      "id": 337,
+      "name": "lunatone",
+      "evolvesTo": []
+    }
+  },
+  {
+    "id": 338,
+    "name": "solrock",
+    "captureRate": 45,
+    "isLegendary": false,
+    "isMythical": false,
+    "evolutionTree": {
+      "id": 338,
+      "name": "solrock",
+      "evolvesTo": []
+    }
+  },
+  {
+    "id": 339,
+    "name": "barboach",
+    "captureRate": 190,
+    "isLegendary": false,
+    "isMythical": false,
+    "evolutionTree": {
+      "id": 339,
+      "name": "barboach",
+      "evolvesTo": [
+        {
+          "id": 340,
+          "name": "whiscash",
+          "evolvesTo": []
+        }
+      ]
+    }
+  },
+  {
+    "id": 341,
+    "name": "corphish",
+    "captureRate": 205,
+    "isLegendary": false,
+    "isMythical": false,
+    "evolutionTree": {
+      "id": 341,
+      "name": "corphish",
+      "evolvesTo": [
+        {
+          "id": 342,
+          "name": "crawdaunt",
+          "evolvesTo": []
+        }
+      ]
+    }
+  },
+  {
+    "id": 343,
+    "name": "baltoy",
+    "captureRate": 255,
+    "isLegendary": false,
+    "isMythical": false,
+    "evolutionTree": {
+      "id": 343,
+      "name": "baltoy",
+      "evolvesTo": [
+        {
+          "id": 344,
+          "name": "claydol",
+          "evolvesTo": []
+        }
+      ]
+    }
+  },
+  {
+    "id": 345,
+    "name": "lileep",
+    "captureRate": 45,
+    "isLegendary": false,
+    "isMythical": false,
+    "evolutionTree": {
+      "id": 345,
+      "name": "lileep",
+      "evolvesTo": [
+        {
+          "id": 346,
+          "name": "cradily",
+          "evolvesTo": []
+        }
+      ]
+    }
+  },
+  {
+    "id": 347,
+    "name": "anorith",
+    "captureRate": 45,
+    "isLegendary": false,
+    "isMythical": false,
+    "evolutionTree": {
+      "id": 347,
+      "name": "anorith",
+      "evolvesTo": [
+        {
+          "id": 348,
+          "name": "armaldo",
+          "evolvesTo": []
+        }
+      ]
+    }
+  },
+  {
+    "id": 349,
+    "name": "feebas",
+    "captureRate": 255,
+    "isLegendary": false,
+    "isMythical": false,
+    "evolutionTree": {
+      "id": 349,
+      "name": "feebas",
+      "evolvesTo": [
+        {
+          "id": 350,
+          "name": "milotic",
+          "evolvesTo": []
+        }
+      ]
+    }
+  },
+  {
+    "id": 351,
+    "name": "castform",
+    "captureRate": 45,
+    "isLegendary": false,
+    "isMythical": false,
+    "evolutionTree": {
+      "id": 351,
+      "name": "castform",
+      "evolvesTo": []
+    }
+  },
+  {
+    "id": 352,
+    "name": "kecleon",
+    "captureRate": 200,
+    "isLegendary": false,
+    "isMythical": false,
+    "evolutionTree": {
+      "id": 352,
+      "name": "kecleon",
+      "evolvesTo": []
+    }
+  },
+  {
+    "id": 353,
+    "name": "shuppet",
+    "captureRate": 225,
+    "isLegendary": false,
+    "isMythical": false,
+    "evolutionTree": {
+      "id": 353,
+      "name": "shuppet",
+      "evolvesTo": [
+        {
+          "id": 354,
+          "name": "banette",
+          "evolvesTo": []
+        }
+      ]
+    }
+  },
+  {
+    "id": 355,
+    "name": "duskull",
+    "captureRate": 190,
+    "isLegendary": false,
+    "isMythical": false,
+    "evolutionTree": {
+      "id": 355,
+      "name": "duskull",
+      "evolvesTo": [
+        {
+          "id": 356,
+          "name": "dusclops",
+          "evolvesTo": [
+            {
+              "id": 477,
+              "name": "dusknoir",
+              "evolvesTo": []
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": 357,
+    "name": "tropius",
+    "captureRate": 200,
+    "isLegendary": false,
+    "isMythical": false,
+    "evolutionTree": {
+      "id": 357,
+      "name": "tropius",
+      "evolvesTo": []
+    }
+  },
+  {
+    "id": 359,
+    "name": "absol",
+    "captureRate": 30,
+    "isLegendary": false,
+    "isMythical": false,
+    "evolutionTree": {
+      "id": 359,
+      "name": "absol",
+      "evolvesTo": []
+    }
+  },
+  {
+    "id": 360,
+    "name": "wynaut",
+    "captureRate": 125,
+    "isLegendary": false,
+    "isMythical": false,
+    "evolutionTree": {
+      "id": 360,
+      "name": "wynaut",
+      "evolvesTo": [
+        {
+          "id": 202,
+          "name": "wobbuffet",
+          "evolvesTo": []
+        }
+      ]
+    }
+  },
+  {
+    "id": 361,
+    "name": "snorunt",
+    "captureRate": 190,
+    "isLegendary": false,
+    "isMythical": false,
+    "evolutionTree": {
+      "id": 361,
+      "name": "snorunt",
+      "evolvesTo": [
+        {
+          "id": 362,
+          "name": "glalie",
+          "evolvesTo": []
+        },
+        {
+          "id": 478,
+          "name": "froslass",
+          "evolvesTo": []
+        }
+      ]
+    }
+  },
+  {
+    "id": 363,
+    "name": "spheal",
+    "captureRate": 255,
+    "isLegendary": false,
+    "isMythical": false,
+    "evolutionTree": {
+      "id": 363,
+      "name": "spheal",
+      "evolvesTo": [
+        {
+          "id": 364,
+          "name": "sealeo",
+          "evolvesTo": [
+            {
+              "id": 365,
+              "name": "walrein",
+              "evolvesTo": []
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": 366,
+    "name": "clamperl",
+    "captureRate": 255,
+    "isLegendary": false,
+    "isMythical": false,
+    "evolutionTree": {
+      "id": 366,
+      "name": "clamperl",
+      "evolvesTo": [
+        {
+          "id": 367,
+          "name": "huntail",
+          "evolvesTo": []
+        },
+        {
+          "id": 368,
+          "name": "gorebyss",
+          "evolvesTo": []
+        }
+      ]
+    }
+  },
+  {
+    "id": 369,
+    "name": "relicanth",
+    "captureRate": 25,
+    "isLegendary": false,
+    "isMythical": false,
+    "evolutionTree": {
+      "id": 369,
+      "name": "relicanth",
+      "evolvesTo": []
+    }
+  },
+  {
+    "id": 370,
+    "name": "luvdisc",
+    "captureRate": 225,
+    "isLegendary": false,
+    "isMythical": false,
+    "evolutionTree": {
+      "id": 370,
+      "name": "luvdisc",
+      "evolvesTo": []
+    }
+  },
+  {
+    "id": 371,
+    "name": "bagon",
+    "captureRate": 45,
+    "isLegendary": false,
+    "isMythical": false,
+    "evolutionTree": {
+      "id": 371,
+      "name": "bagon",
+      "evolvesTo": [
+        {
+          "id": 372,
+          "name": "shelgon",
+          "evolvesTo": [
+            {
+              "id": 373,
+              "name": "salamence",
+              "evolvesTo": []
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": 374,
+    "name": "beldum",
+    "captureRate": 3,
+    "isLegendary": false,
+    "isMythical": false,
+    "evolutionTree": {
+      "id": 374,
+      "name": "beldum",
+      "evolvesTo": [
+        {
+          "id": 375,
+          "name": "metang",
+          "evolvesTo": [
+            {
+              "id": 376,
+              "name": "metagross",
+              "evolvesTo": []
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": 377,
+    "name": "regirock",
+    "captureRate": 3,
+    "isLegendary": true,
+    "isMythical": false,
+    "evolutionTree": {
+      "id": 377,
+      "name": "regirock",
+      "evolvesTo": []
+    }
+  },
+  {
+    "id": 378,
+    "name": "regice",
+    "captureRate": 3,
+    "isLegendary": true,
+    "isMythical": false,
+    "evolutionTree": {
+      "id": 378,
+      "name": "regice",
+      "evolvesTo": []
+    }
+  },
+  {
+    "id": 379,
+    "name": "registeel",
+    "captureRate": 3,
+    "isLegendary": true,
+    "isMythical": false,
+    "evolutionTree": {
+      "id": 379,
+      "name": "registeel",
+      "evolvesTo": []
+    }
+  },
+  {
+    "id": 380,
+    "name": "latias",
+    "captureRate": 3,
+    "isLegendary": true,
+    "isMythical": false,
+    "evolutionTree": {
+      "id": 380,
+      "name": "latias",
+      "evolvesTo": []
+    }
+  },
+  {
+    "id": 381,
+    "name": "latios",
+    "captureRate": 3,
+    "isLegendary": true,
+    "isMythical": false,
+    "evolutionTree": {
+      "id": 381,
+      "name": "latios",
+      "evolvesTo": []
+    }
+  },
+  {
+    "id": 382,
+    "name": "kyogre",
+    "captureRate": 3,
+    "isLegendary": true,
+    "isMythical": false,
+    "evolutionTree": {
+      "id": 382,
+      "name": "kyogre",
+      "evolvesTo": []
+    }
+  },
+  {
+    "id": 383,
+    "name": "groudon",
+    "captureRate": 3,
+    "isLegendary": true,
+    "isMythical": false,
+    "evolutionTree": {
+      "id": 383,
+      "name": "groudon",
+      "evolvesTo": []
+    }
+  },
+  {
+    "id": 384,
+    "name": "rayquaza",
+    "captureRate": 45,
+    "isLegendary": true,
+    "isMythical": false,
+    "evolutionTree": {
+      "id": 384,
+      "name": "rayquaza",
+      "evolvesTo": []
+    }
+  },
+  {
+    "id": 385,
+    "name": "jirachi",
+    "captureRate": 3,
+    "isLegendary": false,
+    "isMythical": true,
+    "evolutionTree": {
+      "id": 385,
+      "name": "jirachi",
+      "evolvesTo": []
+    }
+  },
+  {
+    "id": 386,
+    "name": "deoxys",
+    "captureRate": 3,
+    "isLegendary": false,
+    "isMythical": true,
+    "evolutionTree": {
+      "id": 386,
+      "name": "deoxys",
+      "evolvesTo": []
+    }
+  },
+  {
+    "id": 387,
+    "name": "turtwig",
+    "captureRate": 45,
+    "isLegendary": false,
+    "isMythical": false,
+    "evolutionTree": {
+      "id": 387,
+      "name": "turtwig",
+      "evolvesTo": [
+        {
+          "id": 388,
+          "name": "grotle",
+          "evolvesTo": [
+            {
+              "id": 389,
+              "name": "torterra",
+              "evolvesTo": []
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": 390,
+    "name": "chimchar",
+    "captureRate": 45,
+    "isLegendary": false,
+    "isMythical": false,
+    "evolutionTree": {
+      "id": 390,
+      "name": "chimchar",
+      "evolvesTo": [
+        {
+          "id": 391,
+          "name": "monferno",
+          "evolvesTo": [
+            {
+              "id": 392,
+              "name": "infernape",
+              "evolvesTo": []
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": 393,
+    "name": "piplup",
+    "captureRate": 45,
+    "isLegendary": false,
+    "isMythical": false,
+    "evolutionTree": {
+      "id": 393,
+      "name": "piplup",
+      "evolvesTo": [
+        {
+          "id": 394,
+          "name": "prinplup",
+          "evolvesTo": [
+            {
+              "id": 395,
+              "name": "empoleon",
+              "evolvesTo": []
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": 396,
+    "name": "starly",
+    "captureRate": 255,
+    "isLegendary": false,
+    "isMythical": false,
+    "evolutionTree": {
+      "id": 396,
+      "name": "starly",
+      "evolvesTo": [
+        {
+          "id": 397,
+          "name": "staravia",
+          "evolvesTo": [
+            {
+              "id": 398,
+              "name": "staraptor",
+              "evolvesTo": []
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": 399,
+    "name": "bidoof",
+    "captureRate": 255,
+    "isLegendary": false,
+    "isMythical": false,
+    "evolutionTree": {
+      "id": 399,
+      "name": "bidoof",
+      "evolvesTo": [
+        {
+          "id": 400,
+          "name": "bibarel",
+          "evolvesTo": []
+        }
+      ]
+    }
+  },
+  {
+    "id": 401,
+    "name": "kricketot",
+    "captureRate": 255,
+    "isLegendary": false,
+    "isMythical": false,
+    "evolutionTree": {
+      "id": 401,
+      "name": "kricketot",
+      "evolvesTo": [
+        {
+          "id": 402,
+          "name": "kricketune",
+          "evolvesTo": []
+        }
+      ]
+    }
+  },
+  {
+    "id": 403,
+    "name": "shinx",
+    "captureRate": 235,
+    "isLegendary": false,
+    "isMythical": false,
+    "evolutionTree": {
+      "id": 403,
+      "name": "shinx",
+      "evolvesTo": [
+        {
+          "id": 404,
+          "name": "luxio",
+          "evolvesTo": [
+            {
+              "id": 405,
+              "name": "luxray",
+              "evolvesTo": []
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": 406,
+    "name": "budew",
+    "captureRate": 255,
+    "isLegendary": false,
+    "isMythical": false,
+    "evolutionTree": {
+      "id": 406,
+      "name": "budew",
+      "evolvesTo": [
+        {
+          "id": 315,
+          "name": "roselia",
+          "evolvesTo": [
+            {
+              "id": 407,
+              "name": "roserade",
+              "evolvesTo": []
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": 408,
+    "name": "cranidos",
+    "captureRate": 45,
+    "isLegendary": false,
+    "isMythical": false,
+    "evolutionTree": {
+      "id": 408,
+      "name": "cranidos",
+      "evolvesTo": [
+        {
+          "id": 409,
+          "name": "rampardos",
+          "evolvesTo": []
+        }
+      ]
+    }
+  },
+  {
+    "id": 410,
+    "name": "shieldon",
+    "captureRate": 45,
+    "isLegendary": false,
+    "isMythical": false,
+    "evolutionTree": {
+      "id": 410,
+      "name": "shieldon",
+      "evolvesTo": [
+        {
+          "id": 411,
+          "name": "bastiodon",
+          "evolvesTo": []
+        }
+      ]
+    }
+  },
+  {
+    "id": 412,
+    "name": "burmy",
+    "captureRate": 120,
+    "isLegendary": false,
+    "isMythical": false,
+    "evolutionTree": {
+      "id": 412,
+      "name": "burmy",
+      "evolvesTo": [
+        {
+          "id": 413,
+          "name": "wormadam",
+          "evolvesTo": []
+        },
+        {
+          "id": 414,
+          "name": "mothim",
+          "evolvesTo": []
+        }
+      ]
+    }
+  },
+  {
+    "id": 415,
+    "name": "combee",
+    "captureRate": 120,
+    "isLegendary": false,
+    "isMythical": false,
+    "evolutionTree": {
+      "id": 415,
+      "name": "combee",
+      "evolvesTo": [
+        {
+          "id": 416,
+          "name": "vespiquen",
+          "evolvesTo": []
+        }
+      ]
+    }
+  },
+  {
+    "id": 417,
+    "name": "pachirisu",
+    "captureRate": 200,
+    "isLegendary": false,
+    "isMythical": false,
+    "evolutionTree": {
+      "id": 417,
+      "name": "pachirisu",
+      "evolvesTo": []
+    }
+  },
+  {
+    "id": 418,
+    "name": "buizel",
+    "captureRate": 190,
+    "isLegendary": false,
+    "isMythical": false,
+    "evolutionTree": {
+      "id": 418,
+      "name": "buizel",
+      "evolvesTo": [
+        {
+          "id": 419,
+          "name": "floatzel",
+          "evolvesTo": []
+        }
+      ]
+    }
+  },
+  {
+    "id": 420,
+    "name": "cherubi",
+    "captureRate": 190,
+    "isLegendary": false,
+    "isMythical": false,
+    "evolutionTree": {
+      "id": 420,
+      "name": "cherubi",
+      "evolvesTo": [
+        {
+          "id": 421,
+          "name": "cherrim",
+          "evolvesTo": []
+        }
+      ]
+    }
+  },
+  {
+    "id": 422,
+    "name": "shellos",
+    "captureRate": 190,
+    "isLegendary": false,
+    "isMythical": false,
+    "evolutionTree": {
+      "id": 422,
+      "name": "shellos",
+      "evolvesTo": [
+        {
+          "id": 423,
+          "name": "gastrodon",
+          "evolvesTo": []
+        }
+      ]
+    }
+  },
+  {
+    "id": 425,
+    "name": "drifloon",
+    "captureRate": 125,
+    "isLegendary": false,
+    "isMythical": false,
+    "evolutionTree": {
+      "id": 425,
+      "name": "drifloon",
+      "evolvesTo": [
+        {
+          "id": 426,
+          "name": "drifblim",
+          "evolvesTo": []
+        }
+      ]
+    }
+  },
+  {
+    "id": 427,
+    "name": "buneary",
+    "captureRate": 190,
+    "isLegendary": false,
+    "isMythical": false,
+    "evolutionTree": {
+      "id": 427,
+      "name": "buneary",
+      "evolvesTo": [
+        {
+          "id": 428,
+          "name": "lopunny",
+          "evolvesTo": []
+        }
+      ]
+    }
+  },
+  {
+    "id": 431,
+    "name": "glameow",
+    "captureRate": 190,
+    "isLegendary": false,
+    "isMythical": false,
+    "evolutionTree": {
+      "id": 431,
+      "name": "glameow",
+      "evolvesTo": [
+        {
+          "id": 432,
+          "name": "purugly",
+          "evolvesTo": []
+        }
+      ]
+    }
+  },
+  {
+    "id": 433,
+    "name": "chingling",
+    "captureRate": 120,
+    "isLegendary": false,
+    "isMythical": false,
+    "evolutionTree": {
+      "id": 433,
+      "name": "chingling",
+      "evolvesTo": [
+        {
+          "id": 358,
+          "name": "chimecho",
+          "evolvesTo": []
+        }
+      ]
+    }
+  },
+  {
+    "id": 434,
+    "name": "stunky",
+    "captureRate": 225,
+    "isLegendary": false,
+    "isMythical": false,
+    "evolutionTree": {
+      "id": 434,
+      "name": "stunky",
+      "evolvesTo": [
+        {
+          "id": 435,
+          "name": "skuntank",
+          "evolvesTo": []
+        }
+      ]
+    }
+  },
+  {
+    "id": 436,
+    "name": "bronzor",
+    "captureRate": 255,
+    "isLegendary": false,
+    "isMythical": false,
+    "evolutionTree": {
+      "id": 436,
+      "name": "bronzor",
+      "evolvesTo": [
+        {
+          "id": 437,
+          "name": "bronzong",
+          "evolvesTo": []
+        }
+      ]
+    }
+  },
+  {
+    "id": 438,
+    "name": "bonsly",
+    "captureRate": 255,
+    "isLegendary": false,
+    "isMythical": false,
+    "evolutionTree": {
+      "id": 438,
+      "name": "bonsly",
+      "evolvesTo": [
+        {
+          "id": 185,
+          "name": "sudowoodo",
+          "evolvesTo": []
+        }
+      ]
+    }
+  },
+  {
+    "id": 439,
+    "name": "mime-jr",
+    "captureRate": 145,
+    "isLegendary": false,
+    "isMythical": false,
+    "evolutionTree": {
+      "id": 439,
+      "name": "mime-jr",
+      "evolvesTo": [
+        {
+          "id": 122,
+          "name": "mr-mime",
+          "evolvesTo": []
+        }
+      ]
+    }
+  },
+  {
+    "id": 440,
+    "name": "happiny",
+    "captureRate": 130,
+    "isLegendary": false,
+    "isMythical": false,
+    "evolutionTree": {
+      "id": 440,
+      "name": "happiny",
+      "evolvesTo": [
+        {
+          "id": 113,
+          "name": "chansey",
+          "evolvesTo": [
+            {
+              "id": 242,
+              "name": "blissey",
+              "evolvesTo": []
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": 441,
+    "name": "chatot",
+    "captureRate": 30,
+    "isLegendary": false,
+    "isMythical": false,
+    "evolutionTree": {
+      "id": 441,
+      "name": "chatot",
+      "evolvesTo": []
+    }
+  },
+  {
+    "id": 442,
+    "name": "spiritomb",
+    "captureRate": 100,
+    "isLegendary": false,
+    "isMythical": false,
+    "evolutionTree": {
+      "id": 442,
+      "name": "spiritomb",
+      "evolvesTo": []
+    }
+  },
+  {
+    "id": 443,
+    "name": "gible",
+    "captureRate": 45,
+    "isLegendary": false,
+    "isMythical": false,
+    "evolutionTree": {
+      "id": 443,
+      "name": "gible",
+      "evolvesTo": [
+        {
+          "id": 444,
+          "name": "gabite",
+          "evolvesTo": [
+            {
+              "id": 445,
+              "name": "garchomp",
+              "evolvesTo": []
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": 446,
+    "name": "munchlax",
+    "captureRate": 50,
+    "isLegendary": false,
+    "isMythical": false,
+    "evolutionTree": {
+      "id": 446,
+      "name": "munchlax",
+      "evolvesTo": [
+        {
+          "id": 143,
+          "name": "snorlax",
+          "evolvesTo": []
+        }
+      ]
+    }
+  },
+  {
+    "id": 447,
+    "name": "riolu",
+    "captureRate": 75,
+    "isLegendary": false,
+    "isMythical": false,
+    "evolutionTree": {
+      "id": 447,
+      "name": "riolu",
+      "evolvesTo": [
+        {
+          "id": 448,
+          "name": "lucario",
+          "evolvesTo": []
+        }
+      ]
+    }
+  },
+  {
+    "id": 449,
+    "name": "hippopotas",
+    "captureRate": 140,
+    "isLegendary": false,
+    "isMythical": false,
+    "evolutionTree": {
+      "id": 449,
+      "name": "hippopotas",
+      "evolvesTo": [
+        {
+          "id": 450,
+          "name": "hippowdon",
+          "evolvesTo": []
+        }
+      ]
+    }
+  },
+  {
+    "id": 451,
+    "name": "skorupi",
+    "captureRate": 120,
+    "isLegendary": false,
+    "isMythical": false,
+    "evolutionTree": {
+      "id": 451,
+      "name": "skorupi",
+      "evolvesTo": [
+        {
+          "id": 452,
+          "name": "drapion",
+          "evolvesTo": []
+        }
+      ]
+    }
+  },
+  {
+    "id": 453,
+    "name": "croagunk",
+    "captureRate": 140,
+    "isLegendary": false,
+    "isMythical": false,
+    "evolutionTree": {
+      "id": 453,
+      "name": "croagunk",
+      "evolvesTo": [
+        {
+          "id": 454,
+          "name": "toxicroak",
+          "evolvesTo": []
+        }
+      ]
+    }
+  },
+  {
+    "id": 455,
+    "name": "carnivine",
+    "captureRate": 200,
+    "isLegendary": false,
+    "isMythical": false,
+    "evolutionTree": {
+      "id": 455,
+      "name": "carnivine",
+      "evolvesTo": []
+    }
+  },
+  {
+    "id": 456,
+    "name": "finneon",
+    "captureRate": 190,
+    "isLegendary": false,
+    "isMythical": false,
+    "evolutionTree": {
+      "id": 456,
+      "name": "finneon",
+      "evolvesTo": [
+        {
+          "id": 457,
+          "name": "lumineon",
+          "evolvesTo": []
+        }
+      ]
+    }
+  },
+  {
+    "id": 458,
+    "name": "mantyke",
+    "captureRate": 25,
+    "isLegendary": false,
+    "isMythical": false,
+    "evolutionTree": {
+      "id": 458,
+      "name": "mantyke",
+      "evolvesTo": [
+        {
+          "id": 226,
+          "name": "mantine",
+          "evolvesTo": []
+        }
+      ]
+    }
+  },
+  {
+    "id": 459,
+    "name": "snover",
+    "captureRate": 120,
+    "isLegendary": false,
+    "isMythical": false,
+    "evolutionTree": {
+      "id": 459,
+      "name": "snover",
+      "evolvesTo": [
+        {
+          "id": 460,
+          "name": "abomasnow",
+          "evolvesTo": []
+        }
+      ]
+    }
+  },
+  {
+    "id": 479,
+    "name": "rotom",
+    "captureRate": 45,
+    "isLegendary": false,
+    "isMythical": false,
+    "evolutionTree": {
+      "id": 479,
+      "name": "rotom",
+      "evolvesTo": []
+    }
+  },
+  {
+    "id": 480,
+    "name": "uxie",
+    "captureRate": 3,
+    "isLegendary": true,
+    "isMythical": false,
+    "evolutionTree": {
+      "id": 480,
+      "name": "uxie",
+      "evolvesTo": []
+    }
+  },
+  {
+    "id": 481,
+    "name": "mesprit",
+    "captureRate": 3,
+    "isLegendary": true,
+    "isMythical": false,
+    "evolutionTree": {
+      "id": 481,
+      "name": "mesprit",
+      "evolvesTo": []
+    }
+  },
+  {
+    "id": 482,
+    "name": "azelf",
+    "captureRate": 3,
+    "isLegendary": true,
+    "isMythical": false,
+    "evolutionTree": {
+      "id": 482,
+      "name": "azelf",
+      "evolvesTo": []
+    }
+  },
+  {
+    "id": 483,
+    "name": "dialga",
+    "captureRate": 3,
+    "isLegendary": true,
+    "isMythical": false,
+    "evolutionTree": {
+      "id": 483,
+      "name": "dialga",
+      "evolvesTo": []
+    }
+  },
+  {
+    "id": 484,
+    "name": "palkia",
+    "captureRate": 3,
+    "isLegendary": true,
+    "isMythical": false,
+    "evolutionTree": {
+      "id": 484,
+      "name": "palkia",
+      "evolvesTo": []
+    }
+  },
+  {
+    "id": 485,
+    "name": "heatran",
+    "captureRate": 3,
+    "isLegendary": true,
+    "isMythical": false,
+    "evolutionTree": {
+      "id": 485,
+      "name": "heatran",
+      "evolvesTo": []
+    }
+  },
+  {
+    "id": 486,
+    "name": "regigigas",
+    "captureRate": 3,
+    "isLegendary": true,
+    "isMythical": false,
+    "evolutionTree": {
+      "id": 486,
+      "name": "regigigas",
+      "evolvesTo": []
+    }
+  },
+  {
+    "id": 487,
+    "name": "giratina",
+    "captureRate": 3,
+    "isLegendary": true,
+    "isMythical": false,
+    "evolutionTree": {
+      "id": 487,
+      "name": "giratina",
+      "evolvesTo": []
+    }
+  },
+  {
+    "id": 488,
+    "name": "cresselia",
+    "captureRate": 3,
+    "isLegendary": true,
+    "isMythical": false,
+    "evolutionTree": {
+      "id": 488,
+      "name": "cresselia",
+      "evolvesTo": []
+    }
+  },
+  {
+    "id": 489,
+    "name": "phione",
+    "captureRate": 30,
+    "isLegendary": false,
+    "isMythical": true,
+    "evolutionTree": {
+      "id": 489,
+      "name": "phione",
+      "evolvesTo": []
+    }
+  },
+  {
+    "id": 490,
+    "name": "manaphy",
+    "captureRate": 3,
+    "isLegendary": false,
+    "isMythical": true,
+    "evolutionTree": {
+      "id": 490,
+      "name": "manaphy",
+      "evolvesTo": []
+    }
+  },
+  {
+    "id": 491,
+    "name": "darkrai",
+    "captureRate": 3,
+    "isLegendary": false,
+    "isMythical": true,
+    "evolutionTree": {
+      "id": 491,
+      "name": "darkrai",
+      "evolvesTo": []
+    }
+  },
+  {
+    "id": 492,
+    "name": "shaymin",
+    "captureRate": 45,
+    "isLegendary": false,
+    "isMythical": true,
+    "evolutionTree": {
+      "id": 492,
+      "name": "shaymin",
+      "evolvesTo": []
+    }
+  },
+  {
+    "id": 493,
+    "name": "arceus",
+    "captureRate": 3,
+    "isLegendary": false,
+    "isMythical": true,
+    "evolutionTree": {
+      "id": 493,
+      "name": "arceus",
+      "evolvesTo": []
+    }
+  },
+  {
+    "id": 494,
+    "name": "victini",
+    "captureRate": 3,
+    "isLegendary": false,
+    "isMythical": true,
+    "evolutionTree": {
+      "id": 494,
+      "name": "victini",
+      "evolvesTo": []
+    }
+  },
+  {
+    "id": 495,
+    "name": "snivy",
+    "captureRate": 45,
+    "isLegendary": false,
+    "isMythical": false,
+    "evolutionTree": {
+      "id": 495,
+      "name": "snivy",
+      "evolvesTo": [
+        {
+          "id": 496,
+          "name": "servine",
+          "evolvesTo": [
+            {
+              "id": 497,
+              "name": "serperior",
+              "evolvesTo": []
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": 498,
+    "name": "tepig",
+    "captureRate": 45,
+    "isLegendary": false,
+    "isMythical": false,
+    "evolutionTree": {
+      "id": 498,
+      "name": "tepig",
+      "evolvesTo": [
+        {
+          "id": 499,
+          "name": "pignite",
+          "evolvesTo": [
+            {
+              "id": 500,
+              "name": "emboar",
+              "evolvesTo": []
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": 501,
+    "name": "oshawott",
+    "captureRate": 45,
+    "isLegendary": false,
+    "isMythical": false,
+    "evolutionTree": {
+      "id": 501,
+      "name": "oshawott",
+      "evolvesTo": [
+        {
+          "id": 502,
+          "name": "dewott",
+          "evolvesTo": [
+            {
+              "id": 503,
+              "name": "samurott",
+              "evolvesTo": []
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": 504,
+    "name": "patrat",
+    "captureRate": 255,
+    "isLegendary": false,
+    "isMythical": false,
+    "evolutionTree": {
+      "id": 504,
+      "name": "patrat",
+      "evolvesTo": [
+        {
+          "id": 505,
+          "name": "watchog",
+          "evolvesTo": []
+        }
+      ]
+    }
+  },
+  {
+    "id": 506,
+    "name": "lillipup",
+    "captureRate": 255,
+    "isLegendary": false,
+    "isMythical": false,
+    "evolutionTree": {
+      "id": 506,
+      "name": "lillipup",
+      "evolvesTo": [
+        {
+          "id": 507,
+          "name": "herdier",
+          "evolvesTo": [
+            {
+              "id": 508,
+              "name": "stoutland",
+              "evolvesTo": []
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": 509,
+    "name": "purrloin",
+    "captureRate": 255,
+    "isLegendary": false,
+    "isMythical": false,
+    "evolutionTree": {
+      "id": 509,
+      "name": "purrloin",
+      "evolvesTo": [
+        {
+          "id": 510,
+          "name": "liepard",
+          "evolvesTo": []
+        }
+      ]
+    }
+  },
+  {
+    "id": 511,
+    "name": "pansage",
+    "captureRate": 190,
+    "isLegendary": false,
+    "isMythical": false,
+    "evolutionTree": {
+      "id": 511,
+      "name": "pansage",
+      "evolvesTo": [
+        {
+          "id": 512,
+          "name": "simisage",
+          "evolvesTo": []
+        }
+      ]
+    }
+  },
+  {
+    "id": 513,
+    "name": "pansear",
+    "captureRate": 190,
+    "isLegendary": false,
+    "isMythical": false,
+    "evolutionTree": {
+      "id": 513,
+      "name": "pansear",
+      "evolvesTo": [
+        {
+          "id": 514,
+          "name": "simisear",
+          "evolvesTo": []
+        }
+      ]
+    }
+  },
+  {
+    "id": 515,
+    "name": "panpour",
+    "captureRate": 190,
+    "isLegendary": false,
+    "isMythical": false,
+    "evolutionTree": {
+      "id": 515,
+      "name": "panpour",
+      "evolvesTo": [
+        {
+          "id": 516,
+          "name": "simipour",
+          "evolvesTo": []
+        }
+      ]
+    }
+  },
+  {
+    "id": 517,
+    "name": "munna",
+    "captureRate": 190,
+    "isLegendary": false,
+    "isMythical": false,
+    "evolutionTree": {
+      "id": 517,
+      "name": "munna",
+      "evolvesTo": [
+        {
+          "id": 518,
+          "name": "musharna",
+          "evolvesTo": []
+        }
+      ]
+    }
+  },
+  {
+    "id": 519,
+    "name": "pidove",
+    "captureRate": 255,
+    "isLegendary": false,
+    "isMythical": false,
+    "evolutionTree": {
+      "id": 519,
+      "name": "pidove",
+      "evolvesTo": [
+        {
+          "id": 520,
+          "name": "tranquill",
+          "evolvesTo": [
+            {
+              "id": 521,
+              "name": "unfezant",
+              "evolvesTo": []
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": 522,
+    "name": "blitzle",
+    "captureRate": 190,
+    "isLegendary": false,
+    "isMythical": false,
+    "evolutionTree": {
+      "id": 522,
+      "name": "blitzle",
+      "evolvesTo": [
+        {
+          "id": 523,
+          "name": "zebstrika",
+          "evolvesTo": []
+        }
+      ]
+    }
+  },
+  {
+    "id": 524,
+    "name": "roggenrola",
+    "captureRate": 255,
+    "isLegendary": false,
+    "isMythical": false,
+    "evolutionTree": {
+      "id": 524,
+      "name": "roggenrola",
+      "evolvesTo": [
+        {
+          "id": 525,
+          "name": "boldore",
+          "evolvesTo": [
+            {
+              "id": 526,
+              "name": "gigalith",
+              "evolvesTo": []
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": 527,
+    "name": "woobat",
+    "captureRate": 190,
+    "isLegendary": false,
+    "isMythical": false,
+    "evolutionTree": {
+      "id": 527,
+      "name": "woobat",
+      "evolvesTo": [
+        {
+          "id": 528,
+          "name": "swoobat",
+          "evolvesTo": []
+        }
+      ]
+    }
+  },
+  {
+    "id": 529,
+    "name": "drilbur",
+    "captureRate": 120,
+    "isLegendary": false,
+    "isMythical": false,
+    "evolutionTree": {
+      "id": 529,
+      "name": "drilbur",
+      "evolvesTo": [
+        {
+          "id": 530,
+          "name": "excadrill",
+          "evolvesTo": []
+        }
+      ]
+    }
+  },
+  {
+    "id": 531,
+    "name": "audino",
+    "captureRate": 255,
+    "isLegendary": false,
+    "isMythical": false,
+    "evolutionTree": {
+      "id": 531,
+      "name": "audino",
+      "evolvesTo": []
+    }
+  },
+  {
+    "id": 532,
+    "name": "timburr",
+    "captureRate": 180,
+    "isLegendary": false,
+    "isMythical": false,
+    "evolutionTree": {
+      "id": 532,
+      "name": "timburr",
+      "evolvesTo": [
+        {
+          "id": 533,
+          "name": "gurdurr",
+          "evolvesTo": [
+            {
+              "id": 534,
+              "name": "conkeldurr",
+              "evolvesTo": []
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": 535,
+    "name": "tympole",
+    "captureRate": 255,
+    "isLegendary": false,
+    "isMythical": false,
+    "evolutionTree": {
+      "id": 535,
+      "name": "tympole",
+      "evolvesTo": [
+        {
+          "id": 536,
+          "name": "palpitoad",
+          "evolvesTo": [
+            {
+              "id": 537,
+              "name": "seismitoad",
+              "evolvesTo": []
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": 538,
+    "name": "throh",
+    "captureRate": 45,
+    "isLegendary": false,
+    "isMythical": false,
+    "evolutionTree": {
+      "id": 538,
+      "name": "throh",
+      "evolvesTo": []
+    }
+  },
+  {
+    "id": 539,
+    "name": "sawk",
+    "captureRate": 45,
+    "isLegendary": false,
+    "isMythical": false,
+    "evolutionTree": {
+      "id": 539,
+      "name": "sawk",
+      "evolvesTo": []
+    }
+  },
+  {
+    "id": 540,
+    "name": "sewaddle",
+    "captureRate": 255,
+    "isLegendary": false,
+    "isMythical": false,
+    "evolutionTree": {
+      "id": 540,
+      "name": "sewaddle",
+      "evolvesTo": [
+        {
+          "id": 541,
+          "name": "swadloon",
+          "evolvesTo": [
+            {
+              "id": 542,
+              "name": "leavanny",
+              "evolvesTo": []
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": 543,
+    "name": "venipede",
+    "captureRate": 255,
+    "isLegendary": false,
+    "isMythical": false,
+    "evolutionTree": {
+      "id": 543,
+      "name": "venipede",
+      "evolvesTo": [
+        {
+          "id": 544,
+          "name": "whirlipede",
+          "evolvesTo": [
+            {
+              "id": 545,
+              "name": "scolipede",
+              "evolvesTo": []
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": 546,
+    "name": "cottonee",
+    "captureRate": 190,
+    "isLegendary": false,
+    "isMythical": false,
+    "evolutionTree": {
+      "id": 546,
+      "name": "cottonee",
+      "evolvesTo": [
+        {
+          "id": 547,
+          "name": "whimsicott",
+          "evolvesTo": []
+        }
+      ]
+    }
+  },
+  {
+    "id": 548,
+    "name": "petilil",
+    "captureRate": 190,
+    "isLegendary": false,
+    "isMythical": false,
+    "evolutionTree": {
+      "id": 548,
+      "name": "petilil",
+      "evolvesTo": [
+        {
+          "id": 549,
+          "name": "lilligant",
+          "evolvesTo": []
+        }
+      ]
+    }
+  },
+  {
+    "id": 550,
+    "name": "basculin",
+    "captureRate": 25,
+    "isLegendary": false,
+    "isMythical": false,
+    "evolutionTree": {
+      "id": 550,
+      "name": "basculin",
+      "evolvesTo": []
+    }
+  },
+  {
+    "id": 551,
+    "name": "sandile",
+    "captureRate": 180,
+    "isLegendary": false,
+    "isMythical": false,
+    "evolutionTree": {
+      "id": 551,
+      "name": "sandile",
+      "evolvesTo": [
+        {
+          "id": 552,
+          "name": "krokorok",
+          "evolvesTo": [
+            {
+              "id": 553,
+              "name": "krookodile",
+              "evolvesTo": []
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": 554,
+    "name": "darumaka",
+    "captureRate": 120,
+    "isLegendary": false,
+    "isMythical": false,
+    "evolutionTree": {
+      "id": 554,
+      "name": "darumaka",
+      "evolvesTo": [
+        {
+          "id": 555,
+          "name": "darmanitan",
+          "evolvesTo": []
+        }
+      ]
+    }
+  },
+  {
+    "id": 556,
+    "name": "maractus",
+    "captureRate": 255,
+    "isLegendary": false,
+    "isMythical": false,
+    "evolutionTree": {
+      "id": 556,
+      "name": "maractus",
+      "evolvesTo": []
+    }
+  },
+  {
+    "id": 557,
+    "name": "dwebble",
+    "captureRate": 190,
+    "isLegendary": false,
+    "isMythical": false,
+    "evolutionTree": {
+      "id": 557,
+      "name": "dwebble",
+      "evolvesTo": [
+        {
+          "id": 558,
+          "name": "crustle",
+          "evolvesTo": []
+        }
+      ]
+    }
+  },
+  {
+    "id": 559,
+    "name": "scraggy",
+    "captureRate": 180,
+    "isLegendary": false,
+    "isMythical": false,
+    "evolutionTree": {
+      "id": 559,
+      "name": "scraggy",
+      "evolvesTo": [
+        {
+          "id": 560,
+          "name": "scrafty",
+          "evolvesTo": []
+        }
+      ]
+    }
+  },
+  {
+    "id": 561,
+    "name": "sigilyph",
+    "captureRate": 45,
+    "isLegendary": false,
+    "isMythical": false,
+    "evolutionTree": {
+      "id": 561,
+      "name": "sigilyph",
+      "evolvesTo": []
+    }
+  },
+  {
+    "id": 562,
+    "name": "yamask",
+    "captureRate": 190,
+    "isLegendary": false,
+    "isMythical": false,
+    "evolutionTree": {
+      "id": 562,
+      "name": "yamask",
+      "evolvesTo": [
+        {
+          "id": 563,
+          "name": "cofagrigus",
+          "evolvesTo": []
+        }
+      ]
+    }
+  },
+  {
+    "id": 564,
+    "name": "tirtouga",
+    "captureRate": 45,
+    "isLegendary": false,
+    "isMythical": false,
+    "evolutionTree": {
+      "id": 564,
+      "name": "tirtouga",
+      "evolvesTo": [
+        {
+          "id": 565,
+          "name": "carracosta",
+          "evolvesTo": []
+        }
+      ]
+    }
+  },
+  {
+    "id": 566,
+    "name": "archen",
+    "captureRate": 45,
+    "isLegendary": false,
+    "isMythical": false,
+    "evolutionTree": {
+      "id": 566,
+      "name": "archen",
+      "evolvesTo": [
+        {
+          "id": 567,
+          "name": "archeops",
+          "evolvesTo": []
+        }
+      ]
+    }
+  },
+  {
+    "id": 568,
+    "name": "trubbish",
+    "captureRate": 190,
+    "isLegendary": false,
+    "isMythical": false,
+    "evolutionTree": {
+      "id": 568,
+      "name": "trubbish",
+      "evolvesTo": [
+        {
+          "id": 569,
+          "name": "garbodor",
+          "evolvesTo": []
+        }
+      ]
+    }
+  },
+  {
+    "id": 570,
+    "name": "zorua",
+    "captureRate": 75,
+    "isLegendary": false,
+    "isMythical": false,
+    "evolutionTree": {
+      "id": 570,
+      "name": "zorua",
+      "evolvesTo": [
+        {
+          "id": 571,
+          "name": "zoroark",
+          "evolvesTo": []
+        }
+      ]
+    }
+  },
+  {
+    "id": 572,
+    "name": "minccino",
+    "captureRate": 255,
+    "isLegendary": false,
+    "isMythical": false,
+    "evolutionTree": {
+      "id": 572,
+      "name": "minccino",
+      "evolvesTo": [
+        {
+          "id": 573,
+          "name": "cinccino",
+          "evolvesTo": []
+        }
+      ]
+    }
+  },
+  {
+    "id": 574,
+    "name": "gothita",
+    "captureRate": 200,
+    "isLegendary": false,
+    "isMythical": false,
+    "evolutionTree": {
+      "id": 574,
+      "name": "gothita",
+      "evolvesTo": [
+        {
+          "id": 575,
+          "name": "gothorita",
+          "evolvesTo": [
+            {
+              "id": 576,
+              "name": "gothitelle",
+              "evolvesTo": []
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": 577,
+    "name": "solosis",
+    "captureRate": 200,
+    "isLegendary": false,
+    "isMythical": false,
+    "evolutionTree": {
+      "id": 577,
+      "name": "solosis",
+      "evolvesTo": [
+        {
+          "id": 578,
+          "name": "duosion",
+          "evolvesTo": [
+            {
+              "id": 579,
+              "name": "reuniclus",
+              "evolvesTo": []
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": 580,
+    "name": "ducklett",
+    "captureRate": 190,
+    "isLegendary": false,
+    "isMythical": false,
+    "evolutionTree": {
+      "id": 580,
+      "name": "ducklett",
+      "evolvesTo": [
+        {
+          "id": 581,
+          "name": "swanna",
+          "evolvesTo": []
+        }
+      ]
+    }
+  },
+  {
+    "id": 582,
+    "name": "vanillite",
+    "captureRate": 255,
+    "isLegendary": false,
+    "isMythical": false,
+    "evolutionTree": {
+      "id": 582,
+      "name": "vanillite",
+      "evolvesTo": [
+        {
+          "id": 583,
+          "name": "vanillish",
+          "evolvesTo": [
+            {
+              "id": 584,
+              "name": "vanilluxe",
+              "evolvesTo": []
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": 585,
+    "name": "deerling",
+    "captureRate": 190,
+    "isLegendary": false,
+    "isMythical": false,
+    "evolutionTree": {
+      "id": 585,
+      "name": "deerling",
+      "evolvesTo": [
+        {
+          "id": 586,
+          "name": "sawsbuck",
+          "evolvesTo": []
+        }
+      ]
+    }
+  },
+  {
+    "id": 587,
+    "name": "emolga",
+    "captureRate": 200,
+    "isLegendary": false,
+    "isMythical": false,
+    "evolutionTree": {
+      "id": 587,
+      "name": "emolga",
+      "evolvesTo": []
+    }
+  },
+  {
+    "id": 588,
+    "name": "karrablast",
+    "captureRate": 200,
+    "isLegendary": false,
+    "isMythical": false,
+    "evolutionTree": {
+      "id": 588,
+      "name": "karrablast",
+      "evolvesTo": [
+        {
+          "id": 589,
+          "name": "escavalier",
+          "evolvesTo": []
+        }
+      ]
+    }
+  },
+  {
+    "id": 590,
+    "name": "foongus",
+    "captureRate": 190,
+    "isLegendary": false,
+    "isMythical": false,
+    "evolutionTree": {
+      "id": 590,
+      "name": "foongus",
+      "evolvesTo": [
+        {
+          "id": 591,
+          "name": "amoonguss",
+          "evolvesTo": []
+        }
+      ]
+    }
+  },
+  {
+    "id": 592,
+    "name": "frillish",
+    "captureRate": 190,
+    "isLegendary": false,
+    "isMythical": false,
+    "evolutionTree": {
+      "id": 592,
+      "name": "frillish",
+      "evolvesTo": [
+        {
+          "id": 593,
+          "name": "jellicent",
+          "evolvesTo": []
+        }
+      ]
+    }
+  },
+  {
+    "id": 594,
+    "name": "alomomola",
+    "captureRate": 75,
+    "isLegendary": false,
+    "isMythical": false,
+    "evolutionTree": {
+      "id": 594,
+      "name": "alomomola",
+      "evolvesTo": []
+    }
+  },
+  {
+    "id": 595,
+    "name": "joltik",
+    "captureRate": 190,
+    "isLegendary": false,
+    "isMythical": false,
+    "evolutionTree": {
+      "id": 595,
+      "name": "joltik",
+      "evolvesTo": [
+        {
+          "id": 596,
+          "name": "galvantula",
+          "evolvesTo": []
+        }
+      ]
+    }
+  },
+  {
+    "id": 597,
+    "name": "ferroseed",
+    "captureRate": 255,
+    "isLegendary": false,
+    "isMythical": false,
+    "evolutionTree": {
+      "id": 597,
+      "name": "ferroseed",
+      "evolvesTo": [
+        {
+          "id": 598,
+          "name": "ferrothorn",
+          "evolvesTo": []
+        }
+      ]
+    }
+  },
+  {
+    "id": 599,
+    "name": "klink",
+    "captureRate": 130,
+    "isLegendary": false,
+    "isMythical": false,
+    "evolutionTree": {
+      "id": 599,
+      "name": "klink",
+      "evolvesTo": [
+        {
+          "id": 600,
+          "name": "klang",
+          "evolvesTo": [
+            {
+              "id": 601,
+              "name": "klinklang",
+              "evolvesTo": []
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": 602,
+    "name": "tynamo",
+    "captureRate": 190,
+    "isLegendary": false,
+    "isMythical": false,
+    "evolutionTree": {
+      "id": 602,
+      "name": "tynamo",
+      "evolvesTo": [
+        {
+          "id": 603,
+          "name": "eelektrik",
+          "evolvesTo": [
+            {
+              "id": 604,
+              "name": "eelektross",
+              "evolvesTo": []
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": 605,
+    "name": "elgyem",
+    "captureRate": 255,
+    "isLegendary": false,
+    "isMythical": false,
+    "evolutionTree": {
+      "id": 605,
+      "name": "elgyem",
+      "evolvesTo": [
+        {
+          "id": 606,
+          "name": "beheeyem",
+          "evolvesTo": []
+        }
+      ]
+    }
+  },
+  {
+    "id": 607,
+    "name": "litwick",
+    "captureRate": 190,
+    "isLegendary": false,
+    "isMythical": false,
+    "evolutionTree": {
+      "id": 607,
+      "name": "litwick",
+      "evolvesTo": [
+        {
+          "id": 608,
+          "name": "lampent",
+          "evolvesTo": [
+            {
+              "id": 609,
+              "name": "chandelure",
+              "evolvesTo": []
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": 610,
+    "name": "axew",
+    "captureRate": 75,
+    "isLegendary": false,
+    "isMythical": false,
+    "evolutionTree": {
+      "id": 610,
+      "name": "axew",
+      "evolvesTo": [
+        {
+          "id": 611,
+          "name": "fraxure",
+          "evolvesTo": [
+            {
+              "id": 612,
+              "name": "haxorus",
+              "evolvesTo": []
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": 613,
+    "name": "cubchoo",
+    "captureRate": 120,
+    "isLegendary": false,
+    "isMythical": false,
+    "evolutionTree": {
+      "id": 613,
+      "name": "cubchoo",
+      "evolvesTo": [
+        {
+          "id": 614,
+          "name": "beartic",
+          "evolvesTo": []
+        }
+      ]
+    }
+  },
+  {
+    "id": 615,
+    "name": "cryogonal",
+    "captureRate": 25,
+    "isLegendary": false,
+    "isMythical": false,
+    "evolutionTree": {
+      "id": 615,
+      "name": "cryogonal",
+      "evolvesTo": []
+    }
+  },
+  {
+    "id": 616,
+    "name": "shelmet",
+    "captureRate": 200,
+    "isLegendary": false,
+    "isMythical": false,
+    "evolutionTree": {
+      "id": 616,
+      "name": "shelmet",
+      "evolvesTo": [
+        {
+          "id": 617,
+          "name": "accelgor",
+          "evolvesTo": []
+        }
+      ]
+    }
+  },
+  {
+    "id": 618,
+    "name": "stunfisk",
+    "captureRate": 75,
+    "isLegendary": false,
+    "isMythical": false,
+    "evolutionTree": {
+      "id": 618,
+      "name": "stunfisk",
+      "evolvesTo": []
+    }
+  },
+  {
+    "id": 619,
+    "name": "mienfoo",
+    "captureRate": 180,
+    "isLegendary": false,
+    "isMythical": false,
+    "evolutionTree": {
+      "id": 619,
+      "name": "mienfoo",
+      "evolvesTo": [
+        {
+          "id": 620,
+          "name": "mienshao",
+          "evolvesTo": []
+        }
+      ]
+    }
+  },
+  {
+    "id": 621,
+    "name": "druddigon",
+    "captureRate": 45,
+    "isLegendary": false,
+    "isMythical": false,
+    "evolutionTree": {
+      "id": 621,
+      "name": "druddigon",
+      "evolvesTo": []
+    }
+  },
+  {
+    "id": 622,
+    "name": "golett",
+    "captureRate": 190,
+    "isLegendary": false,
+    "isMythical": false,
+    "evolutionTree": {
+      "id": 622,
+      "name": "golett",
+      "evolvesTo": [
+        {
+          "id": 623,
+          "name": "golurk",
+          "evolvesTo": []
+        }
+      ]
+    }
+  },
+  {
+    "id": 624,
+    "name": "pawniard",
+    "captureRate": 120,
+    "isLegendary": false,
+    "isMythical": false,
+    "evolutionTree": {
+      "id": 624,
+      "name": "pawniard",
+      "evolvesTo": [
+        {
+          "id": 625,
+          "name": "bisharp",
+          "evolvesTo": []
+        }
+      ]
+    }
+  },
+  {
+    "id": 626,
+    "name": "bouffalant",
+    "captureRate": 45,
+    "isLegendary": false,
+    "isMythical": false,
+    "evolutionTree": {
+      "id": 626,
+      "name": "bouffalant",
+      "evolvesTo": []
+    }
+  },
+  {
+    "id": 627,
+    "name": "rufflet",
+    "captureRate": 190,
+    "isLegendary": false,
+    "isMythical": false,
+    "evolutionTree": {
+      "id": 627,
+      "name": "rufflet",
+      "evolvesTo": [
+        {
+          "id": 628,
+          "name": "braviary",
+          "evolvesTo": []
+        }
+      ]
+    }
+  },
+  {
+    "id": 629,
+    "name": "vullaby",
+    "captureRate": 190,
+    "isLegendary": false,
+    "isMythical": false,
+    "evolutionTree": {
+      "id": 629,
+      "name": "vullaby",
+      "evolvesTo": [
+        {
+          "id": 630,
+          "name": "mandibuzz",
+          "evolvesTo": []
+        }
+      ]
+    }
+  },
+  {
+    "id": 631,
+    "name": "heatmor",
+    "captureRate": 90,
+    "isLegendary": false,
+    "isMythical": false,
+    "evolutionTree": {
+      "id": 631,
+      "name": "heatmor",
+      "evolvesTo": []
+    }
+  },
+  {
+    "id": 632,
+    "name": "durant",
+    "captureRate": 90,
+    "isLegendary": false,
+    "isMythical": false,
+    "evolutionTree": {
+      "id": 632,
+      "name": "durant",
+      "evolvesTo": []
+    }
+  },
+  {
+    "id": 633,
+    "name": "deino",
+    "captureRate": 45,
+    "isLegendary": false,
+    "isMythical": false,
+    "evolutionTree": {
+      "id": 633,
+      "name": "deino",
+      "evolvesTo": [
+        {
+          "id": 634,
+          "name": "zweilous",
+          "evolvesTo": [
+            {
+              "id": 635,
+              "name": "hydreigon",
+              "evolvesTo": []
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": 636,
+    "name": "larvesta",
+    "captureRate": 45,
+    "isLegendary": false,
+    "isMythical": false,
+    "evolutionTree": {
+      "id": 636,
+      "name": "larvesta",
+      "evolvesTo": [
+        {
+          "id": 637,
+          "name": "volcarona",
+          "evolvesTo": []
+        }
+      ]
+    }
+  },
+  {
+    "id": 638,
+    "name": "cobalion",
+    "captureRate": 3,
+    "isLegendary": true,
+    "isMythical": false,
+    "evolutionTree": {
+      "id": 638,
+      "name": "cobalion",
+      "evolvesTo": []
+    }
+  },
+  {
+    "id": 639,
+    "name": "terrakion",
+    "captureRate": 3,
+    "isLegendary": true,
+    "isMythical": false,
+    "evolutionTree": {
+      "id": 639,
+      "name": "terrakion",
+      "evolvesTo": []
+    }
+  },
+  {
+    "id": 640,
+    "name": "virizion",
+    "captureRate": 3,
+    "isLegendary": true,
+    "isMythical": false,
+    "evolutionTree": {
+      "id": 640,
+      "name": "virizion",
+      "evolvesTo": []
+    }
+  },
+  {
+    "id": 641,
+    "name": "tornadus",
+    "captureRate": 3,
+    "isLegendary": true,
+    "isMythical": false,
+    "evolutionTree": {
+      "id": 641,
+      "name": "tornadus",
+      "evolvesTo": []
+    }
+  },
+  {
+    "id": 642,
+    "name": "thundurus",
+    "captureRate": 3,
+    "isLegendary": true,
+    "isMythical": false,
+    "evolutionTree": {
+      "id": 642,
+      "name": "thundurus",
+      "evolvesTo": []
+    }
+  },
+  {
+    "id": 643,
+    "name": "reshiram",
+    "captureRate": 3,
+    "isLegendary": true,
+    "isMythical": false,
+    "evolutionTree": {
+      "id": 643,
+      "name": "reshiram",
+      "evolvesTo": []
+    }
+  },
+  {
+    "id": 644,
+    "name": "zekrom",
+    "captureRate": 3,
+    "isLegendary": true,
+    "isMythical": false,
+    "evolutionTree": {
+      "id": 644,
+      "name": "zekrom",
+      "evolvesTo": []
+    }
+  },
+  {
+    "id": 645,
+    "name": "landorus",
+    "captureRate": 3,
+    "isLegendary": true,
+    "isMythical": false,
+    "evolutionTree": {
+      "id": 645,
+      "name": "landorus",
+      "evolvesTo": []
+    }
+  },
+  {
+    "id": 646,
+    "name": "kyurem",
+    "captureRate": 3,
+    "isLegendary": true,
+    "isMythical": false,
+    "evolutionTree": {
+      "id": 646,
+      "name": "kyurem",
+      "evolvesTo": []
+    }
+  },
+  {
+    "id": 647,
+    "name": "keldeo",
+    "captureRate": 3,
+    "isLegendary": false,
+    "isMythical": true,
+    "evolutionTree": {
+      "id": 647,
+      "name": "keldeo",
+      "evolvesTo": []
+    }
+  },
+  {
+    "id": 648,
+    "name": "meloetta",
+    "captureRate": 3,
+    "isLegendary": false,
+    "isMythical": true,
+    "evolutionTree": {
+      "id": 648,
+      "name": "meloetta",
+      "evolvesTo": []
+    }
+  },
+  {
+    "id": 649,
+    "name": "genesect",
+    "captureRate": 3,
+    "isLegendary": false,
+    "isMythical": true,
+    "evolutionTree": {
+      "id": 649,
+      "name": "genesect",
+      "evolvesTo": []
     }
   }
 ]

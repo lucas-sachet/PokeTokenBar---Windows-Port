@@ -1,7 +1,7 @@
 import assert from "node:assert/strict"
 import { test } from "node:test"
 import { evolutionTreeDepth, firstEvolutionPath, totalFormsForTree } from "../src/evolution.js"
-import { getBaseSpecies, listBaseSpecies, loadCatalog } from "../src/index.js"
+import { getBaseSpecies, getSpeciesName, listBaseSpecies, loadCatalog } from "../src/index.js"
 import type { CatalogEvolutionNode } from "../src/types.js"
 
 test("catalog loads unique bases in the Gen-V sprite range", () => {
@@ -40,7 +40,16 @@ test("wurmple branch depth is the longest path not the node count", () => {
 test("eevee branch depth is two not the number of evolutions", () => {
   const eevee = getBaseSpecies(133)
   assert.equal(evolutionTreeDepth(eevee!.evolutionTree), 2)
-  assert.equal(eevee!.evolutionTree.evolvesTo.length, 3)
+  assert.equal(eevee!.evolutionTree.evolvesTo.length, 7)
+})
+
+test("hatch pool is Gen-V bases without Ditto", () => {
+  const bases = listBaseSpecies()
+  assert.ok(bases.length >= 150)
+  assert.equal(bases.some((species) => species.id === 132), false)
+  assert.ok(getBaseSpecies(172))
+  assert.equal(getBaseSpecies(25), null)
+  assert.equal(getSpeciesName(25), "pikachu")
 })
 
 test("first evolution path is linear for bulbasaur and the first branch for wurmple", () => {

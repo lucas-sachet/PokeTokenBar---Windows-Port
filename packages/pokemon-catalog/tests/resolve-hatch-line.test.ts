@@ -75,5 +75,6 @@ test("mewtwo is legendary from the flag not from looking like a high capture_rat
 test("unknown base id returns null so the caller can keep the egg", () => {
   assert.equal(resolveHatchLine(0), null)
   assert.equal(resolveHatchLine(9999), null)
-  assert.equal(getBaseSpecies(4), null)
+  assert.equal(resolveHatchLine(132), null)
+  assert.equal(getBaseSpecies(25), null)
 })
